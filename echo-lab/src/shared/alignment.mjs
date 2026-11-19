@@ -1,8 +1,6 @@
 // Monotonic token alignment used to transfer word-level ASR timings onto
 // human-authored captions (which only carry cue-level timing).
 
-import { alignKey } from './text.mjs';
-
 const MATCH = 30;
 const FUZZY = 15;
 const MISMATCH = -12;

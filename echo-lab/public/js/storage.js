@@ -4,6 +4,13 @@
 const SESSION_KEY = 'echo.session.v1';
 const RECENT_KEY = 'echo.recent.v1';
 const SETTINGS_KEY = 'echo.settings.v1';
+const NOTEBOOK_KEY = 'echo.notebook.v1';
+const STATS_KEY = 'echo.stats.v1';
+const ANKI_KEY = 'echo.anki.v1';
+const PROFILE_KEY = 'echo.profile.v1';
+const SAVED_KEY = 'echo.saved.v1';
+const CLIPS_KEY = 'echo.clips.v1';
+const POV_KEY = 'echo.pov.v1';
 const MAX_RECENT = 8;
 
 function read(key, fallback) {
@@ -61,13 +68,6 @@ export function addRecent(entry) {
   write(RECENT_KEY, list.slice(0, MAX_RECENT));
 }
 
-export function removeRecent(videoId) {
-  write(
-    RECENT_KEY,
-    loadRecent().filter((item) => item.videoId !== videoId),
-  );
-}
-
 export function loadSettings() {
   const value = read(SETTINGS_KEY, null);
   return value && typeof value === 'object' ? value : null;
@@ -75,4 +75,77 @@ export function loadSettings() {
 
 export function saveSettings(settings) {
   return write(SETTINGS_KEY, settings);
+}
+
+export function loadNotebook() {
+  const value = read(NOTEBOOK_KEY, []);
+  return Array.isArray(value) ? value : [];
+}
+
+export function saveNotebook(entries) {
+  return write(NOTEBOOK_KEY, Array.isArray(entries) ? entries.slice(-400) : []);
+}
+
+export function loadStats() {
+  const value = read(STATS_KEY, null);
+  return value && typeof value === 'object' && value.days ? value : null;
+}
+
+export function saveStats(stats) {
+  return write(STATS_KEY, stats);
+}
+
+export function loadAnki() {
+  const value = read(ANKI_KEY, null);
+  return value && typeof value === 'object' && Array.isArray(value.decks) ? value : null;
+}
+
+export function saveAnki(anki) {
+  return write(ANKI_KEY, anki);
+}
+
+export function loadProfile() {
+  const value = read(PROFILE_KEY, null);
+  return value && typeof value === 'object' && !Array.isArray(value) ? value : null;
+}
+
+export function saveProfile(profile) {
+  return write(PROFILE_KEY, profile);
+}
+
+export function loadSavedVideos() {
+  const value = read(SAVED_KEY, null);
+  if (!value || typeof value !== 'object' || !Array.isArray(value.items)) {
+    return { version: 1, items: [] };
+  }
+  return value;
+}
+
+export function saveSavedVideos(value) {
+  return write(SAVED_KEY, value);
+}
+
+
+export function loadClips() {
+  const value = read(CLIPS_KEY, null);
+  if (!value || typeof value !== 'object' || !Array.isArray(value.items)) {
+    return { version: 1, items: [] };
+  }
+  return value;
+}
+
+export function saveClips(value) {
+  return write(CLIPS_KEY, value);
+}
+
+export function loadPov() {
+  const value = read(POV_KEY, null);
+  if (!value || typeof value !== 'object' || typeof value.stories !== 'object') {
+    return { version: 1, stories: {} };
+  }
+  return value;
+}
+
+export function savePov(value) {
+  return write(POV_KEY, value);
 }

@@ -3,240 +3,448 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Echo Lab — ditado e shadowing com YouTube</title>
+    <title>Echo Lab · ditado e shadowing com YouTube</title>
     <meta
       name="description"
-      content="Pratique english dictation e shadowing com trechos exatos de vídeos do YouTube. O vídeo pausa sozinho, você escreve e recebe a correção palavra por palavra."
+      content="Ditado e shadowing com o corte exato do player. O campo de escrita fica aberto enquanto você ouve; a correção usa a transcrição do intervalo real, palavra por palavra."
     />
-    <meta name="theme-color" content="#0a0d10" />
+    <meta name="theme-color" content="#f2f1ed" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/theme-v2.css" />
   </head>
   <body>
-    <div class="ambient" aria-hidden="true"></div>
+    <div class="page">
+      <header class="site-head">
+        <a class="brand" href="/" aria-label="Echo Lab, início">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <rect x="5" y="7" width="22" height="18" rx="2" stroke="currentColor" stroke-width="2.2" />
+              <rect x="8" y="10" width="16" height="6" fill="currentColor" />
+              <circle cx="12" cy="21" r="2.4" stroke="currentColor" stroke-width="2" />
+              <circle cx="20" cy="21" r="2.4" stroke="currentColor" stroke-width="2" />
+            </svg>
+          </span>
+          <span class="brand-word">echo<span class="brand-slash">/</span>lab</span>
+        </a>
+        <div class="site-head-meta">
+          <span class="head-note">estudo local · sem conta</span>
+          <button class="ghost-btn" type="button" data-action="help">Como funciona</button>
+        </div>
+      </header>
 
-    <header class="topbar">
-      <a class="brand" href="/" aria-label="Echo Lab, início">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" fill="none">
-            <path d="M6 18v-4M11 23V9M16 27V5M21 22V10M26 18v-4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
-          </svg>
-        </span>
-        <span class="brand-text"><strong>Echo</strong><span>lab</span></span>
-      </a>
-      <div class="topbar-actions">
-        <span class="local-pill" title="Tudo roda no seu computador">
-          <span class="dot" aria-hidden="true"></span> local
-        </span>
-        <button class="ghost-btn" type="button" data-action="help">
-          Como funciona
+      <main id="main">
+        <section id="setup-view" class="setup">
+          <div class="setup-work">
+            <section class="home-hub" aria-label="Escolha a prática">
+              <div class="home-hub-head">
+                <div class="home-hub-title">
+                  <span class="mono-label">seu estudo</span>
+                  <h1>Pratique agora</h1>
+                </div>
+                <span class="home-hub-note">vídeo, POV stories e Anki</span>
+              </div>
+              <div class="home-grid" role="group" aria-label="Escolha a prática">
+                <label class="mode-card home-mode-card" data-mode="dictation">
+                  <input type="radio" name="mode" value="dictation" checked />
+                  <span class="mode-inner">
+                    <span class="mode-copy">
+                      <strong>Ditado</strong>
+                      <small>Ouça e escreva.</small>
+                    </span>
+                  </span>
+                </label>
+                <label class="mode-card home-mode-card" data-mode="cloze">
+                  <input type="radio" name="mode" value="cloze" />
+                  <span class="mode-inner">
+                    <span class="mode-copy">
+                      <strong>Lacunas</strong>
+                      <small>Preencha as lacunas.</small>
+                    </span>
+                  </span>
+                </label>
+                <label class="mode-card home-mode-card" data-mode="shadowing">
+                  <input type="radio" name="mode" value="shadowing" />
+                  <span class="mode-inner">
+                    <span class="mode-copy">
+                      <strong>Shadowing</strong>
+                      <small>Fale junto.</small>
+                    </span>
+                  </span>
+                </label>
+                <button class="mode-card home-mode-card is-anki" type="button" data-action="anki">
+                  <span class="mode-inner">
+                    <span class="mode-copy">
+                      <strong>Anki</strong>
+                      <small><span id="home-anki-count">0</span> cartões devidos</small>
+                    </span>
+                  </span>
+                </button>
+                <label class="mode-card home-mode-card is-roleplay" data-mode="roleplay">
+                  <input type="radio" name="mode" value="roleplay" />
+                  <span class="mode-inner">
+                    <span class="mode-copy">
+                      <strong>Roleplay</strong>
+                      <small>Pause e responda; a IA corrige.</small>
+                    </span>
+                  </span>
+                </label>
+                <button class="mode-card home-mode-card is-pov" type="button" data-action="pov">
+                  <span class="mode-inner">
+                    <span class="mode-copy">
+                      <strong>POV Stories</strong>
+                      <small><span id="home-pov-progress">0 de 9</span> versões · A.J. Hoge</small>
+                    </span>
+                  </span>
+                </button>
+
+                <button class="home-discover" type="button" data-action="discover">
+                  <span class="home-discover-copy">
+                    <span class="home-discover-kicker">a partir dos seus erros</span>
+                    <strong>Descobrir conteúdos</strong>
+                    <small>vídeos e artigos sugeridos pela IA</small>
+                  </span>
+                  <span class="home-discover-arrow" aria-hidden="true">→</span>
+                </button>
+              </div>
+
+              <section id="home-progress" class="home-progress" aria-label="Progresso recente">
+                <div class="home-progress-head">
+                  <div>
+                    <span class="mono-label">constância</span>
+                    <strong id="home-streak">0 dias seguidos</strong>
+                  </div>
+                  <button class="text-link" type="button" data-action="progress">ver detalhes</button>
+                </div>
+                <div id="home-heatmap"></div>
+                <div class="home-progress-stats">
+                  <span><b id="home-minutes">0</b> min</span>
+                  <span><b id="home-segments">0</b> trechos</span>
+                  <span><b id="home-anki-due">0</b> para revisar</span>
+                </div>
+              </section>
+            </section>
+
+            <div class="home-lower">
+              <div id="resume-card" class="resume-card" hidden></div>
+
+              <section id="recent-block" class="recent-block" hidden>
+                <div class="section-head">
+                  <h2>Sessões recentes</h2>
+                </div>
+                <ul id="recent-list" class="recent-list"></ul>
+              </section>
+            </div>
+
+            <section id="saved-block" class="saved-block" hidden>
+              <div class="section-head saved-block-head">
+                <h2>Vídeos salvos</h2>
+                <span class="mono-label">tente de novo e bata o recorde</span>
+              </div>
+              <div id="saved-list" class="saved-list"></div>
+            </section>
+
+            <section id="clips-block" class="saved-block clips-block" hidden>
+              <div class="section-head saved-block-head">
+                <h2>Trechos salvos</h2>
+                <span class="mono-label">frases para revisar quando quiser</span>
+              </div>
+              <div id="clips-list" class="clip-list"></div>
+            </section>
+
+            <div id="load-head" class="page-head" hidden>
+              <div class="page-head-copy">
+                <div class="page-head-top">
+                  <button
+                    class="icon-btn page-back-icon"
+                    type="button"
+                    data-action="back-home"
+                    aria-label="Voltar ao início"
+                    title="Voltar ao início"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  </button>
+                  <span class="tag tag-ink" id="load-mode-tag">Ditado</span>
+                </div>
+                <h2>Carregar vídeo</h2>
+                <p id="load-mode-help">Escolha um vídeo para começar a praticar.</p>
+              </div>
+            </div>
+
+            <div class="load-body">
+              <aside class="load-aside" aria-label="Como funciona">
+                <span class="mono-label">como funciona</span>
+                <h3>Um vídeo, três passos.</h3>
+                <ol class="load-steps">
+                  <li><span>01</span><div><strong>Cole o link</strong><small>YouTube, youtu.be, shorts ou o ID.</small></div></li>
+                  <li><span>02</span><div><strong>Ajuste o corte</strong><small>Escolha a pausa e onde começar.</small></div></li>
+                  <li><span>03</span><div><strong>Pratique</strong><small>Ouça, escreva e compare palavra por palavra.</small></div></li>
+                </ol>
+                <p class="load-note">O corte é lido do player. Sem conta. O progresso fica neste navegador.</p>
+              </aside>
+
+              <form id="setup-form" class="form-card" hidden novalidate>
+                <div class="form-head">
+                  <h2>Vídeo e corte</h2>
+                  <span class="tag tag-ink">YouTube</span>
+                </div>
+
+                <div class="selected-mode-row">
+                  <span class="mono-label">modo escolhido</span>
+                  <strong id="selected-mode-label">Ditado</strong>
+                  <small id="selected-mode-copy">Ouça e escreva o que entendeu.</small>
+                </div>
+
+                <label class="field field-source">
+                  <span>Link do vídeo</span>
+                  <input
+                    id="video-url"
+                    name="video-url"
+                    type="url"
+                    inputmode="url"
+                    autocomplete="off"
+                    spellcheck="false"
+                    placeholder="https://www.youtube.com/watch?v=..."
+                    aria-describedby="url-hint url-error"
+                  />
+                  <small id="url-hint" class="hint">Link completo, youtu.be, shorts ou só o ID.</small>
+                  <small id="url-error" class="error" role="alert" hidden></small>
+                </label>
+
+                <div class="field-row">
+                  <label class="field field-interval">
+                    <span>Intervalo <output id="interval-output" for="interval">12 s</output></span>
+                    <input id="interval" name="interval" type="range" min="4" max="60" step="1" value="12" />
+                    <small class="hint">O vídeo pausa a cada <span id="interval-inline">12</span> segundos.</small>
+                  </label>
+
+                  <label class="field">
+                    <span>Começar em <em>opcional</em></span>
+                    <input id="start-time" name="start-time" type="text" inputmode="numeric" placeholder="auto" autocomplete="off" />
+                    <small class="hint">mm:ss. Em branco é a primeira fala.</small>
+                  </label>
+                </div>
+
+                <button id="load-btn" class="btn btn-primary btn-load" type="submit">
+                  <span class="btn-label">Carregar vídeo</span>
+                  <span class="spinner" aria-hidden="true"></span>
+                </button>
+                <p class="form-note">A gravação fica no navegador. O reconhecimento ao vivo é opcional e usa o serviço de fala do navegador.</p>
+              </form>
+            </div>
+
+            <div id="ready-card" class="ready-card" hidden></div>
+          </div>
+        </section>
+
+        <section id="session-view" class="session" hidden>
+          <div class="session-head">
+            <div class="session-title">
+              <span class="tag tag-ink" id="mode-label">Ditado</span>
+              <h1 id="video-title">Vídeo</h1>
+              <p id="video-subtitle" class="meta">—</p>
+            </div>
+            <div class="session-metrics">
+              <div class="metric">
+                <span>Média</span>
+                <strong id="metric-average">—</strong>
+              </div>
+              <div class="metric">
+                <span>Trechos</span>
+                <strong id="metric-count">0</strong>
+              </div>
+              <div class="metric" id="smart-metric" hidden>
+                <span>Treino</span>
+                <strong id="smart-timer">10:00</strong>
+              </div>
+            </div>
+            <div class="session-actions">
+              <button class="icon-btn notebook-btn" id="anki-btn" type="button" data-action="anki" aria-label="Anki" title="Anki — revisão espaçada">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v18H7.5A2.5 2.5 0 0 1 5 18.5v-13Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 7h6M9 11h6M9 15h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <span class="history-count" id="anki-count" hidden>0</span>
+              </button>
+              <button class="icon-btn" type="button" data-action="settings" aria-label="Configurações da sessão" title="Configurações">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="13" y="4.5" width="4" height="5" rx="1" stroke="currentColor" stroke-width="2"/><rect x="7" y="14.5" width="4" height="5" rx="1" stroke="currentColor" stroke-width="2"/></svg>
+              </button>
+              <button class="icon-btn history-btn" type="button" data-action="history" aria-label="Trechos da sessão" title="Trechos da sessão">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+                <span class="history-label">Trechos</span>
+                <span class="history-count" id="history-count" hidden>0</span>
+              </button>
+              <button class="text-link" type="button" data-action="exit">Sair</button>
+            </div>
+          </div>
+
+          <div class="workspace">
+            <section class="stage" aria-label="Vídeo e controles">
+              <div class="player-frame">
+                <div class="player-mount" id="player-mount"></div>
+                <div id="player-status" class="player-status" hidden></div>
+              </div>
+
+              <div class="transport">
+                <button id="play-toggle" class="transport-btn transport-primary" type="button" data-action="toggle-play" aria-label="Reproduzir">
+                  <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+                  <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+                </button>
+                <div class="transport-time"><span id="time-current">0:00</span><span class="dim">/</span><span id="time-total">0:00</span></div>
+                <div class="ruler" role="presentation">
+                  <div class="progress-fill" id="progress-fill"></div>
+                  <div class="progress-segment" id="progress-segment"></div>
+                </div>
+                <div class="transport-range" id="segment-range">—</div>
+                <button class="transport-btn" type="button" data-action="mute" id="mute-btn" aria-label="Silenciar">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5v5h3l4 3v-11l-4 3H4Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+                </button>
+              </div>
+
+              <div class="transport-foot">
+                <div class="now-playing"><span class="status-dot" aria-hidden="true"></span><span id="now-label">Pronto para começar</span></div>
+                <div class="stage-controls">
+                  <label class="volume-control" title="Volume do vídeo">
+                    <span class="volume-label">Volume</span>
+                    <input id="volume-range" type="range" min="0" max="100" step="1" value="100" aria-label="Volume do vídeo" />
+                    <span class="volume-value" id="volume-value">100%</span>
+                  </label>
+                  <label class="mini-select speed-select"><span class="speed-label">Velocidade</span>
+                    <select id="speed-select" aria-label="Velocidade de reprodução">
+                      <option value="1">1×</option>
+                      <option value="0.85">0,85×</option>
+                      <option value="0.75">0,75×</option>
+                      <option value="0.6">0,6×</option>
+                      <option value="0.5">0,5×</option>
+                    </select>
+                  </label>
+                  <button class="text-link" type="button" data-action="replay">Repetir trecho</button>
+                  <button class="text-link" type="button" data-action="skip">Pular trecho</button>
+                  <button class="text-link" type="button" data-action="focus-mode" id="focus-toggle">Modo foco</button>
+                  <button class="text-link" type="button" data-action="finish-exercise">Finalizar</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="practice-panel" id="practice-panel" aria-label="Exercício">
+              <div id="panel-content" class="panel-content"></div>
+            </section>
+          </div>
+
+          <div id="phase-live" class="sr-only" aria-live="polite"></div>
+        </section>
+
+        <section id="anki-view" class="anki-view" hidden>
+          <div class="page-head">
+            <div class="page-head-row">
+              <div class="page-head-copy">
+                <div class="page-head-top">
+                  <button
+                    class="icon-btn page-back-icon"
+                    type="button"
+                    data-action="back-from-anki"
+                    aria-label="Voltar"
+                    title="Voltar"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  </button>
+                  <span class="tag tag-yellow">Anki</span>
+                </div>
+                <h1>Revisão espaçada</h1>
+                <p>Baralhos, cartões e a fila do dia — tudo neste navegador.</p>
+              </div>
+              <button class="text-link page-head-action" type="button" data-action="progress">ver progresso</button>
+            </div>
+          </div>
+          <div class="anki-tabs" role="tablist" aria-label="Seções do Anki">
+            <button class="anki-tab" type="button" data-action="anki-tab" data-tab="review">Revisar</button>
+            <button class="anki-tab" type="button" data-action="anki-tab" data-tab="decks">Baralhos</button>
+            <button class="anki-tab" type="button" data-action="anki-tab" data-tab="cards">Cartões</button>
+            <button class="anki-tab" type="button" data-action="anki-tab" data-tab="stats">Estatísticas</button>
+          </div>
+          <div id="anki-body" class="anki-body"></div>
+        </section>
+
+        <section id="discover-view" class="discover-view" hidden>
+          <div class="page-head">
+            <div class="page-head-row">
+              <div class="page-head-copy">
+                <div class="page-head-top">
+                  <button
+                    class="icon-btn page-back-icon"
+                    type="button"
+                    data-action="back-from-discover"
+                    aria-label="Voltar"
+                    title="Voltar"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  </button>
+                  <span class="tag tag-lime">Descobrir</span>
+                </div>
+                <h1>O que praticar agora</h1>
+                <p>Vídeos e artigos a partir dos seus erros e dificuldades.</p>
+              </div>
+            </div>
+          </div>
+          <div id="discover-body" class="discover-body"></div>
+        </section>
+
+        <section id="pov-view" class="pov-view" hidden>
+          <div class="page-head pov-page-head">
+            <div class="page-head-row">
+              <div class="page-head-copy">
+                <div class="page-head-top">
+                  <button
+                    class="icon-btn page-back-icon"
+                    type="button"
+                    data-action="back-from-pov"
+                    aria-label="Voltar"
+                    title="Voltar"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  </button>
+                  <span class="tag tag-lime">POV</span>
+                </div>
+                <h1>POV Stories</h1>
+                <p>A mesma história no presente, no passado e no futuro — ouça, reescreva e compare.</p>
+              </div>
+            </div>
+          </div>
+          <div id="pov-body" class="pov-body"></div>
+        </section>
+      </main>
+
+      <footer class="site-foot">
+        <span class="mono-label">echo lab</span>
+        <span class="mono-label">local · sem conta · microfone opcional</span>
+        <button class="text-link" type="button" data-action="help">Limites e atalhos</button>
+      </footer>
+    </div>
+
+    <div
+      id="anki-bulk"
+      class="anki-bulk"
+      role="region"
+      aria-label="Ações em massa dos cartões"
+      hidden
+    >
+      <span class="anki-bulk-count" aria-live="polite"><b id="anki-bulk-count">0</b> selecionados</span>
+      <div class="anki-bulk-actions">
+        <button class="anki-bulk-btn" type="button" data-action="anki-select-all" id="anki-select-all">Selecionar todos</button>
+        <button class="anki-bulk-btn" type="button" data-action="anki-bulk-suspend">Suspender</button>
+        <button class="anki-bulk-btn" type="button" data-action="anki-bulk-reactivate">Reativar</button>
+        <button class="anki-bulk-btn" type="button" data-action="anki-bulk-reset">Reiniciar</button>
+        <button class="anki-bulk-btn is-danger" type="button" data-action="anki-bulk-delete">Excluir</button>
+        <button class="anki-bulk-close" type="button" data-action="anki-bulk-clear" aria-label="Limpar seleção" title="Limpar seleção">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
         </button>
       </div>
-    </header>
+    </div>
 
-    <main id="main">
-      <section id="setup-view" class="view setup-view">
-        <div class="hero">
-          <p class="eyebrow">Ditado + shadowing</p>
-          <h1>Ouça o trecho.<br /><em>Escreva</em> o que ouviu.</h1>
-          <p class="lede">
-            O vídeo pausa sozinho no intervalo que você escolher. A correção usa
-            a transcrição do corte exato — palavra por palavra, com porcentagem
-            e tempo para repetir.
-          </p>
-          <ol class="steps">
-            <li>
-              <span class="step-num">01</span>
-              <div><strong>Cole o link</strong><p>Um vídeo do YouTube com legendas em inglês.</p></div>
-            </li>
-            <li>
-              <span class="step-num">02</span>
-              <div><strong>Escolha o ritmo</strong><p>Pausas de 4 a 60 segundos e início de onde quiser.</p></div>
-            </li>
-            <li>
-              <span class="step-num">03</span>
-              <div><strong>Ouça e escreva</strong><p>Enter corrige. O diff mostra o que faltou e o que sobrou.</p></div>
-            </li>
-          </ol>
-          <div class="precision-note">
-            <span class="precision-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6.4 6.4l2.1 2.1M15.5 15.5l2.1 2.1M17.6 6.4l-2.1 2.1M8.5 15.5l-2.1 2.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.7"/></svg>
-            </span>
-            <p>
-              <strong>Corte exato.</strong> O app registra o tempo real em que o
-              player parou e fatia a transcrição com marcas de tempo por palavra.
-              Cortes no meio de palavras são evitados por padrão.
-            </p>
-          </div>
-        </div>
-
-        <div class="setup-column">
-          <div id="resume-card" class="resume-card" hidden></div>
-
-          <form id="setup-form" class="panel-card setup-form" novalidate>
-            <div class="card-heading">
-              <p class="eyebrow">Começar</p>
-              <h2>Qual vídeo vamos estudar?</h2>
-            </div>
-
-            <label class="field field-url">
-              <span>Link do YouTube</span>
-              <input
-                id="video-url"
-                name="video-url"
-                type="url"
-                inputmode="url"
-                autocomplete="off"
-                spellcheck="false"
-                placeholder="https://www.youtube.com/watch?v=..."
-                aria-describedby="url-hint url-error"
-              />
-              <small id="url-hint" class="hint">Aceita link completo, youtu.be, shorts ou o ID do vídeo.</small>
-              <small id="url-error" class="error" role="alert" hidden></small>
-            </label>
-
-            <fieldset class="field">
-              <legend>Modo de prática</legend>
-              <div class="segmented" role="radiogroup" aria-label="Modo de prática">
-                <label class="segment">
-                  <input type="radio" name="mode" value="dictation" checked />
-                  <span>
-                    <strong>Ditado</strong>
-                    <small>Ouça e escreva. A nota mede o que você entendeu.</small>
-                  </span>
-                </label>
-                <label class="segment">
-                  <input type="radio" name="mode" value="shadowing" />
-                  <span>
-                    <strong>Shadowing</strong>
-                    <small>Repita junto, sem pausa. Texto e karaokê para apoiar.</small>
-                  </span>
-                </label>
-              </div>
-            </fieldset>
-
-            <div class="field-row">
-              <label class="field">
-                <span>Pausa automática <output id="interval-output" for="interval">12 s</output></span>
-                <input id="interval" name="interval" type="range" min="4" max="60" step="1" value="12" />
-                <small class="hint">O vídeo para a cada <span id="interval-inline">12</span> segundos.</small>
-              </label>
-
-              <label class="field">
-                <span>Começar em <em>opcional</em></span>
-                <input id="start-time" name="start-time" type="text" inputmode="numeric" placeholder="auto" autocomplete="off" />
-                <small class="hint">mm:ss. Em branco = primeira fala.</small>
-              </label>
-            </div>
-
-            <div class="toggles">
-              <label class="toggle">
-                <input id="opt-snap" type="checkbox" checked />
-                <span class="toggle-track" aria-hidden="true"></span>
-                <span>Cortar em pausas naturais</span>
-              </label>
-              <label class="toggle">
-                <input id="opt-sound" type="checkbox" checked />
-                <span class="toggle-track" aria-hidden="true"></span>
-                <span>Aviso sonoro ao pausar</span>
-              </label>
-            </div>
-
-            <button id="load-btn" class="btn btn-primary btn-wide" type="submit">
-              <span class="btn-label">Buscar vídeo</span>
-              <span class="spinner" aria-hidden="true"></span>
-            </button>
-            <p class="privacy-line">Nenhum áudio é enviado. A prática fica no seu navegador.</p>
-          </form>
-
-          <div id="ready-card" class="panel-card ready-card" hidden></div>
-
-          <div id="recent-block" class="recent-block" hidden>
-            <p class="eyebrow">Recentes</p>
-            <ul id="recent-list" class="recent-list"></ul>
-          </div>
-        </div>
-      </section>
-
-      <section id="session-view" class="view session-view" hidden aria-live="polite">
-        <div class="session-head">
-          <div class="session-title">
-            <p class="eyebrow"><span id="mode-label">Ditado</span> · sessão local</p>
-            <h1 id="video-title">Vídeo</h1>
-            <p id="video-subtitle" class="muted"></p>
-          </div>
-          <div class="session-metrics">
-            <div class="metric"><span>Média</span><strong id="metric-average">—</strong></div>
-            <div class="metric"><span>Trechos</span><strong id="metric-count">0</strong></div>
-            <div class="metric"><span>Sequência</span><strong id="metric-streak">0</strong></div>
-          </div>
-          <div class="session-actions">
-            <button class="icon-btn" type="button" data-action="settings" aria-label="Configurações da sessão" title="Configurações">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="17" r="2.2" stroke="currentColor" stroke-width="1.8"/></svg>
-            </button>
-            <button class="ghost-btn" type="button" data-action="exit">Sair</button>
-          </div>
-        </div>
-
-        <div class="workspace">
-          <section class="stage" aria-label="Vídeo e controles">
-            <div class="player-frame">
-              <div class="player-mount" id="player-mount"></div>
-              <div id="player-status" class="player-status" hidden></div>
-            </div>
-
-            <div class="transport">
-              <button id="play-toggle" class="transport-btn" type="button" data-action="toggle-play" aria-label="Reproduzir">
-                <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
-                <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" hidden><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
-              </button>
-              <div class="transport-time"><span id="time-current">0:00</span><span class="dim">/</span><span id="time-total">0:00</span></div>
-              <div class="progress" role="presentation">
-                <div class="progress-fill" id="progress-fill"></div>
-                <div class="progress-segment" id="progress-segment"></div>
-              </div>
-              <div class="transport-segment"><span id="segment-range">—</span></div>
-              <button class="transport-btn" type="button" data-action="mute" id="mute-btn" aria-label="Silenciar">
-                <svg viewBox="0 0 24 24" fill="none"><path d="M4 9.5v5h3l4 3v-11l-4 3H4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-              </button>
-            </div>
-
-            <div class="stage-foot">
-              <div class="now-playing"><span class="pulse-dot" aria-hidden="true"></span><span id="now-label">Pronto para começar</span></div>
-              <div class="stage-links">
-                <button class="text-btn" type="button" data-action="replay">Repetir trecho</button>
-                <button class="text-btn" type="button" data-action="skip">Pular trecho</button>
-              </div>
-            </div>
-          </section>
-
-          <section class="practice-panel" id="practice-panel" aria-live="polite">
-            <div id="panel-content" class="panel-content"></div>
-          </section>
-        </div>
-
-        <section class="history-section" id="history-section" hidden>
-          <div class="section-head">
-            <div>
-              <p class="eyebrow">Seu percurso</p>
-              <h2>Trechos desta sessão</h2>
-            </div>
-            <div class="history-actions">
-              <button class="ghost-btn" type="button" data-action="export">Exportar JSON</button>
-            </div>
-          </div>
-          <div id="history-list" class="history-list"></div>
-        </section>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <span>Echo Lab</span>
-      <span class="dim">·</span>
-      <span>Projeto local, sem conta e sem servidor de áudio.</span>
-      <span class="dim">·</span>
-      <button class="text-btn" type="button" data-action="help">Limites e atalhos</button>
-    </footer>
+    <button
+      id="selection-play"
+      class="selection-play"
+      type="button"
+      data-action="play-selection"
+      hidden
+    >Ouvir seleção</button>
 
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
@@ -244,53 +452,244 @@
       <form method="dialog" class="dialog-inner">
         <div class="dialog-head">
           <div>
-            <p class="eyebrow">Echo Lab</p>
+            <span class="tag tag-yellow">Echo Lab</span>
             <h2>Como a precisão funciona</h2>
           </div>
           <button class="icon-btn" type="submit" aria-label="Fechar">
-            <svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
           </button>
         </div>
         <div class="dialog-body">
           <h3>O corte</h3>
           <p>
-            O player é controlado pelo app. Quando o tempo alvo chega, ele pausa
-            e registra o tempo real do vídeo naquele instante. A transcrição do
-            trecho é montada a partir desse tempo — não de um contador aproximado.
+            O player é controlado pelo app. Quando o tempo alvo chega, ele pausa e
+            registra o tempo real do vídeo naquele instante. A transcrição do trecho
+            é montada a partir desse tempo, não de um contador aproximado.
+          </p>
+          <p>
+            O campo de escrita já fica aberto durante o áudio e permanece na tela
+            quando o trecho é repetido. A correção só libera no instante da pausa,
+            quando a referência do trecho é fechada.
           </p>
           <h3>A transcrição</h3>
           <p>
-            O app pega as legendas oficiais e a faixa automática do YouTube. A
-            faixa automática tem marcas de tempo por palavra; quando existe, os
-            tempos são transferidos para o texto oficial (alinhamento palavra a
-            palavra). Sem ela, os tempos são distribuídos dentro de cada frase.
+            O app pega as legendas oficiais e a faixa automática do YouTube. A faixa
+            automática tem marcas de tempo por palavra; quando existe, esses tempos
+            são transferidos para o texto oficial por alinhamento palavra a palavra.
+            Sem ela, os tempos são distribuídos dentro de cada frase.
           </p>
           <h3>O corte entre palavras</h3>
           <p>
-            Por padrão, o alvo é ajustado para o início da próxima palavra, com
-            até 0,65 s de antecedência. Assim o corte cai num intervalo natural,
-            não no meio de uma palavra. O tempo real continua sendo o que vale.
+            Por padrão, o alvo é ajustado para o início da próxima palavra, com até
+            0,65 s de antecedência. O corte cai numa pausa natural, não no meio de
+            uma palavra. O tempo real continua sendo o que vale.
           </p>
-          <h3>O que é ignorado na correção</h3>
+          <h3>O que é ignorado</h3>
           <p>
             Maiúsculas, pontuação, apóstrofos e hífens não contam. Cada palavra
             trocada, faltante ou sobrando aparece no diff e entra na porcentagem.
+            Ao clicar em “Ouvir”, a linha do vídeo acende a palavra que está sendo
+            falada, em tempo real, igual ao shadowing.
           </p>
-          <h3>Limites honestos</h3>
+          <h3>Shadowing ao vivo</h3>
+          <p>
+            No shadowing o vídeo não para: a transcrição é dividida em linhas
+            curtas e o app compara o que o microfone reconhece com a linha atual,
+            palavra por palavra, conforme o tempo do vídeo avança. O atraso da
+            fala compensa o tempo entre ouvir e falar; o idioma ajusta o
+            reconhecimento.
+          </p>
+          <p>
+            O reconhecimento de fala é opcional e usa o serviço do próprio
+            navegador (Chrome e Edge normalmente processam o áudio na nuvem do
+            fornecedor). O Echo Lab não recebe esse áudio. A gravação de voz é
+            local e fica no navegador.
+          </p>
+          <p>
+            O roteiro guiado controla o vídeo: ao ligar, ele pausa e volta ao
+            início da linha. Os passos “ouvir” e “falar” tocam só aquela linha e
+            param no fim; “ler” é leitura em voz alta, sem ação do app, e
+            “comparar” deixa o vídeo pausado com a nota escondida até você
+            clicar em “ver resultado”. Enquanto o roteiro está ligado, os outros
+            controles do player e do microfone ficam desabilitados; para sair,
+            use “sair do roteiro”. Em “repetir devagar”, o botão “voltar ao
+            normal” restaura a velocidade na hora.
+          </p>
+          <p>
+            Ao começar o shadowing, o app pede o microfone antes de o vídeo
+            tocar e já entra com ele ligado. Pausar e retomar o vídeo não desliga
+            o microfone; use o botão de microfone para isso. Dá para esconder o
+            texto e a nota durante a prática. Se o serviço de fala não responder
+            (Brave, Chromium, navegador embutido ou rede bloqueada), o app tenta
+            de novo e oferece baixar o reconhecimento local. Sem ele, use a
+            gravação local. A sessão abre com o vídeo pausado para você ajustar
+            volume, velocidade e microfone antes de começar. No fim, o resumo
+            lista os trechos com o tempo: tocar em uma frase do shadowing abre a
+            prática daquela linha já pausada, com os controles ao vivo; no
+            ditado e nas lacunas, “Refazer este trecho” reabre a resposta.
+            “Salvar vídeo” guarda o progresso e o recorde. No resultado, “salvar
+            trecho” guarda a frase na home, arrastar o texto permite ouvir só a
+            seleção e “tentar falando” corrige a sua voz em tempo real, com ou
+            sem o vídeo. As opções de fala ficam recolhidas para não tirar o foco
+            do ditado; o atraso é ajustável como no shadowing e a linha acende
+            palavra por palavra enquanto o vídeo toca.
+          </p>
+          <h3>Lacunas e Anki</h3>
+          <p>
+            No modo Lacunas, a linha aparece com campos apenas nas palavras
+            ocultas; preencha cada lacuna e corrija. No ditado e nas lacunas,
+            clique em qualquer palavra da linha do vídeo para abrir os baralhos e
+            salvar na hora; no hover você também pode ouvir a palavra. No
+            shadowing o clique só ouve — as palavras não vão para o Anki. Ao
+            finalizar, o app ainda oferece as palavras erradas para revisão. No
+            Anki, o verso da carta mostra a definição da palavra em inglês e,
+            abaixo, a frase do vídeo de onde ela veio; a definição é buscada uma
+            vez e fica salva no cartão. O Anki tem fila de revisão, intervalos
+            previstos, edição, busca, suspensão e estatísticas. Na aba Cartões,
+            marque os cartões para abrir a barra de ações em massa (selecionar
+            todos, suspender, reativar, reiniciar e excluir); exclusões e outras
+            ações destrutivas pedem confirmação em uma janela do app. O progresso
+            mostra uma grade de constância, minutos, precisão e sequência.
+          </p>
+          <h3>Roleplay</h3>
+          <p>
+            No roleplay o vídeo não pausa sozinho: pause quando quiser responder
+            ao que acabou de ser dito. O app recorta a última fala e aceita
+            resposta falada ou digitada. No modo falar, o campo de texto é
+            substituído por uma animação de microfone e a transcrição aparece
+            abaixo; “prefiro digitar” devolve o campo com o que já foi dito. O
+            reconhecimento é do navegador e não envia áudio para o nosso
+            servidor. Se o servidor tiver uma chave de IA, você recebe correção,
+            versão mais natural e sugestões; sem chave, fica a conferência
+            local. Só o texto da fala e da resposta sai do navegador.
+          </p>
+          <h3>POV Stories</h3>
+          <p>
+            Em POV Stories a mesma mini-história é contada no presente, no passado e
+            no futuro (método de A.J. Hoge). Ouça uma versão e depois reescreva a
+            mesma história no tempo seguinte; o app compara com a versão modelo,
+            mostra a nota e o diff palavra por palavra. As mini-story questions são
+            opcionais e servem de aquecimento. O áudio começa a ser preparado assim
+            que a história abre, e o progresso marca a versão quando você conclui a
+            reescrita.
+          </p>
+          <h3>Perfil e recomendações</h3>
+          <p>
+            Seus erros de palavra, focos do roleplay e notas de trecho ficam em um
+            perfil local no navegador. A tela <strong>Descobrir</strong> usa só o
+            resumo agregado desse perfil para sugerir vídeos e artigos. Cada
+            cartão abre o <strong>link exato</strong> quando o servidor resolve
+            (YouTube ou Wikipedia); se não resolver, mostra “busca” e abre a
+            pesquisa. O vídeo exato depende da YouTube Data API habilitada na
+            chave. “Limpar perfil” apaga tudo.
+          </p>
+          <h3>Limites</h3>
           <ul>
-            <li>Só vídeos com legendas em inglês. Sem legenda, não há referência.</li>
+            <li>Só vídeos com legenda em inglês. Sem legenda, não há referência.</li>
             <li>Vídeos com embed bloqueado não tocam dentro do app.</li>
             <li>Anúncios e buffering podem atrasar o corte; o tempo registrado continua exato.</li>
-            <li>Se você trocar de aba, a sessão pausa para não cortar enquanto você não está ouvindo.</li>
+            <li>Se você trocar de aba, a sessão pausa para não cortar sem você ouvir.</li>
+            <li>Legenda humana sem faixa automática tem tempos estimados dentro da frase.</li>
+            <li>Sem reconhecimento de fala no navegador, o shadowing vira escuta + gravação local.</li>
+            <li>No POV, a primeira frase de cada versão pode levar alguns segundos para ser gerada; as próximas são preparadas enquanto a atual toca.</li>
           </ul>
           <h3>Atalhos</h3>
           <ul class="shortcut-list">
-            <li><kbd>Enter</kbd> corrige a resposta</li>
-            <li><kbd>Shift</kbd> + <kbd>Enter</kbd> quebra linha</li>
-            <li><kbd>Espaço</kbd> reproduz/pausa (fora do campo de texto)</li>
+            <li><kbd>Enter</kbd> envia a resposta na pausa; durante o áudio, só avisa</li>
+            <li><kbd>Shift</kbd> + <kbd>Enter</kbd> nova linha</li>
+            <li><kbd>Espaço</kbd> reproduz ou pausa, fora do campo de texto</li>
             <li><kbd>R</kbd> repete o trecho</li>
-            <li><kbd>N</kbd> vai para o próximo trecho</li>
+            <li><kbd>N</kbd> próximo trecho</li>
+            <li><kbd>M</kbd> liga/desliga o microfone no shadowing ao vivo</li>
+            <li><kbd>F</kbd> liga/desliga o modo foco</li>
           </ul>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="history-dialog" class="dialog history-dialog">
+      <form method="dialog" class="dialog-inner">
+        <div class="dialog-head">
+          <div>
+            <span class="tag tag-yellow">Sessão</span>
+            <h2>Trechos da sessão</h2>
+          </div>
+          <button class="icon-btn" type="submit" aria-label="Fechar">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <div class="dialog-body history-body">
+          <div class="history-toolbar">
+            <span id="history-summary" class="meta">Nenhum trecho corrigido ainda.</span>
+            <div class="history-tools">
+              <button class="text-link" type="button" data-action="export">Exportar JSON</button>
+              <button class="text-link" type="button" data-action="import-session">Importar</button>
+              <button class="text-link" type="button" data-action="print-report">Imprimir</button>
+            </div>
+          </div>
+          <div id="history-list" class="history-list"></div>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="save-word-dialog" class="dialog save-word-dialog">
+      <form method="dialog" class="dialog-inner">
+        <div class="dialog-head">
+          <div>
+            <span class="tag tag-yellow">Anki</span>
+            <h2>Salvar palavra</h2>
+          </div>
+          <button class="icon-btn" type="button" data-action="save-word-close" aria-label="Fechar">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <div class="dialog-body save-word-body">
+          <div class="save-word-preview">
+            <span class="mono-label">palavra</span>
+            <strong id="save-word-value">—</strong>
+            <p id="save-word-context" class="save-word-context"></p>
+          </div>
+          <div class="field">
+            <span>Baralho</span>
+            <div id="save-word-decks" class="save-word-decks"></div>
+          </div>
+          <label class="field">
+            <span>Novo baralho <em>opcional</em></span>
+            <input id="save-word-new-deck" type="text" maxlength="60" placeholder="Nome do novo baralho" autocomplete="off" />
+          </label>
+          <p id="save-word-error" class="error" role="alert" hidden></p>
+        </div>
+        <div class="dialog-actions">
+          <button class="btn btn-secondary" type="button" data-action="save-word-close">Cancelar</button>
+          <button class="btn btn-primary" type="button" data-action="save-word-confirm">Salvar no Anki</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="confirm-dialog" class="dialog confirm-dialog">
+      <form method="dialog" class="dialog-inner">
+        <div class="dialog-head">
+          <div>
+            <span class="tag" id="confirm-tag">atenção</span>
+            <h2 id="confirm-title">Confirmar ação</h2>
+          </div>
+          <button class="icon-btn" type="button" data-action="confirm-cancel" aria-label="Fechar">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg>
+          </button>
+        </div>
+        <div class="dialog-body confirm-body">
+          <p id="confirm-message" class="confirm-message">—</p>
+          <p id="confirm-detail" class="confirm-detail" hidden></p>
+          <label class="field confirm-field" id="confirm-field" hidden>
+            <span id="confirm-field-label">Nome</span>
+            <input id="confirm-input" type="text" maxlength="60" autocomplete="off" />
+            <small class="hint" id="confirm-field-hint" hidden></small>
+            <small class="error" id="confirm-field-error" role="alert" hidden></small>
+          </label>
+        </div>
+        <div class="dialog-actions confirm-actions">
+          <button class="btn btn-secondary" type="button" data-action="confirm-cancel" id="confirm-cancel">Cancelar</button>
+          <button class="btn btn-primary" type="button" data-action="confirm-ok" id="confirm-ok">Confirmar</button>
         </div>
       </form>
     </dialog>
@@ -299,49 +698,135 @@
       <form method="dialog" class="dialog-inner">
         <div class="dialog-head">
           <div>
-            <p class="eyebrow">Sessão</p>
+            <span class="tag tag-yellow">Sessão</span>
             <h2>Configurações</h2>
           </div>
           <button class="icon-btn" type="submit" aria-label="Fechar">
-            <svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
           </button>
         </div>
         <div class="dialog-body settings-body">
           <label class="field">
-            <span>Pausa automática <output id="settings-interval-out">12 s</output></span>
+            <span>Intervalo <output id="settings-interval-out">12 s</output></span>
             <input id="settings-interval" type="range" min="4" max="60" step="1" value="12" />
             <small class="hint">Vale a partir do próximo trecho.</small>
           </label>
           <fieldset class="field">
             <legend>Modo</legend>
-            <div class="segmented compact">
-              <label class="segment">
+            <div class="mode-grid">
+              <label class="mode-card" data-mode="dictation">
                 <input type="radio" name="settings-mode" value="dictation" checked />
-                <span><strong>Ditado</strong></span>
+                <span class="mode-inner">
+                  <span class="mode-check" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none"><path d="m2 8 4 4 8-8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  </span>
+                  <span class="mode-copy">
+                    <strong>Ditado</strong>
+                    <small>Escutar e escrever.</small>
+                  </span>
+                </span>
               </label>
-              <label class="segment">
+              <label class="mode-card" data-mode="cloze">
+                <input type="radio" name="settings-mode" value="cloze" />
+                <span class="mode-inner">
+                  <span class="mode-check" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none"><path d="m2 8 4 4 8-8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  </span>
+                  <span class="mode-copy">
+                    <strong>Lacunas</strong>
+                    <small>Preencher as lacunas.</small>
+                  </span>
+                </span>
+              </label>
+              <label class="mode-card" data-mode="shadowing">
                 <input type="radio" name="settings-mode" value="shadowing" />
-                <span><strong>Shadowing</strong></span>
+                <span class="mode-inner">
+                  <span class="mode-check" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none"><path d="m2 8 4 4 8-8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  </span>
+                  <span class="mode-copy">
+                    <strong>Shadowing</strong>
+                    <small>Falar junto com correção.</small>
+                  </span>
+                </span>
+              </label>
+              <label class="mode-card" data-mode="roleplay">
+                <input type="radio" name="settings-mode" value="roleplay" />
+                <span class="mode-inner">
+                  <span class="mode-check" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none"><path d="m2 8 4 4 8-8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  </span>
+                  <span class="mode-copy">
+                    <strong>Roleplay</strong>
+                    <small>Pausar e responder.</small>
+                  </span>
+                </span>
               </label>
             </div>
           </fieldset>
-          <label class="toggle">
+          <label class="check">
             <input id="settings-snap" type="checkbox" checked />
-            <span class="toggle-track" aria-hidden="true"></span>
+            <span class="check-box" aria-hidden="true"></span>
             <span>Cortar em pausas naturais</span>
           </label>
-          <label class="toggle">
+          <label class="check">
             <input id="settings-sound" type="checkbox" checked />
-            <span class="toggle-track" aria-hidden="true"></span>
+            <span class="check-box" aria-hidden="true"></span>
             <span>Aviso sonoro ao pausar</span>
           </label>
+          <div class="settings-links">
+            <button class="text-link" type="button" data-action="progress">Ver progresso</button>
+            <button class="text-link" type="button" data-action="copy-lesson">Copiar link da lição</button>
+            <button class="text-link" type="button" data-action="diagnostics">Diagnóstico de áudio</button>
+          </div>
           <div class="dialog-actions">
+            <button class="btn btn-secondary" type="button" data-action="finish-exercise">Finalizar exercício</button>
             <button class="btn btn-secondary" type="button" data-action="exit">Encerrar sessão</button>
             <button class="btn btn-primary" type="submit">Pronto</button>
           </div>
         </div>
       </form>
     </dialog>
+
+    <dialog id="progress-dialog" class="dialog progress-dialog">
+      <form method="dialog" class="dialog-inner">
+        <div class="dialog-head">
+          <div>
+            <span class="tag tag-yellow">Progresso</span>
+            <h2>Seu estudo</h2>
+          </div>
+          <button class="icon-btn" type="submit" aria-label="Fechar">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <div class="dialog-body" id="progress-body"></div>
+      </form>
+    </dialog>
+
+    <dialog id="diagnostics-dialog" class="dialog diagnostics-dialog">
+      <form method="dialog" class="dialog-inner">
+        <div class="dialog-head">
+          <div>
+            <span class="tag tag-yellow">Áudio</span>
+            <h2>Diagnóstico</h2>
+          </div>
+          <button class="icon-btn" type="submit" aria-label="Fechar">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <div class="dialog-body">
+          <div id="diagnostics-body" class="diagnostics-body"></div>
+          <div class="dialog-actions">
+            <button class="btn btn-secondary" type="button" data-action="test-mic">Testar microfone</button>
+            <button class="btn btn-primary" type="button" data-action="diagnostics-refresh">Atualizar</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="print-report" class="print-report" aria-hidden="true"></div>
+    <input id="import-session" type="file" accept="application/json,.json" hidden />
+    <input id="anki-import" type="file" accept="application/json,.json" hidden />
 
     <noscript>
       <div class="noscript">Echo Lab precisa de JavaScript para controlar o player e corrigir o ditado.</div>

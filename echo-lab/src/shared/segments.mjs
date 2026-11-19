@@ -98,8 +98,3 @@ export function resolveStartMs(words, requestedMs = null) {
   }
   return { startMs: requested, adjusted: false, reason: 'exact' };
 }
-
-export function estimateSegmentCount(durationMs, intervalMs) {
-  if (!Number.isFinite(durationMs) || durationMs <= 0 || intervalMs <= 0) return 0;
-  return Math.max(1, Math.ceil(durationMs / intervalMs));
-}

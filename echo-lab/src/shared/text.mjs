@@ -71,11 +71,6 @@ export function normalizeToken(word) {
   return value;
 }
 
-/** Comparison key used for fuzzy alignment (apostrophes ignored). */
-export function alignKey(word) {
-  return normalizeToken(word).replace(/'/g, '');
-}
-
 const FILLERS = new Set([
   'uh',
   'uhh',
@@ -149,9 +144,4 @@ export function joinTokens(tokens) {
 export function estimateWordDurationMs(word) {
   const letters = (String(word ?? '').match(/[\p{L}\p{N}]/gu) || []).length;
   return Math.max(180, Math.min(950, 85 + letters * 52));
-}
-
-/** True when the value has at least one letter or digit. */
-export function hasSpeech(value) {
-  return /[\p{L}\p{N}]/u.test(String(value ?? ''));
 }

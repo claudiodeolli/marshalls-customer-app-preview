@@ -49,6 +49,9 @@ export function loadYouTubeApi() {
       reject(new Error('Não foi possível carregar o player do YouTube.'));
     };
     document.head.appendChild(script);
+  }).catch((error) => {
+    apiPromise = null;
+    throw error;
   });
   return apiPromise;
 }
@@ -99,6 +102,7 @@ export class EchoPlayer {
         playerVars: {
           autoplay: 0,
           controls: 0,
+          cc_load_policy: 0,
           disablekb: 1,
           fs: 0,
           rel: 0,
@@ -262,6 +266,25 @@ export class EchoPlayer {
       this.player.setPlaybackRate(rate);
     } catch {
       // Some videos do not expose a rate menu; 1x still works.
+    }
+  }
+
+  setVolume(value) {
+    if (!this.player || !this.ready) return;
+    const volume = Math.max(0, Math.min(100, Math.round(Number(value) || 0)));
+    try {
+      this.player.setVolume(volume);
+    } catch {
+      // The player may not be ready for volume changes yet.
+    }
+  }
+
+  getVolume() {
+    try {
+      const value = Number(this.player?.getVolume?.());
+      return Number.isFinite(value) ? value : 100;
+    } catch {
+      return 100;
     }
   }
 
