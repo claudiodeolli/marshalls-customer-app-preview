@@ -1,4 +1,5 @@
 const { test, expect } = require('@playwright/test');
+const { esperarCarregamento } = require('./helpers/esperarCarregamento');
 const fs = require('fs');
 const path = require('path');
 
@@ -13,6 +14,7 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 
     await page.getByText('Cardiologia', { exact: true }).click();
     const modal = page.getByRole('dialog');
     await expect(modal).toBeVisible();
+    await esperarCarregamento(page);
     const referralMeasurements = await modal.evaluate(dialog => {
       const style = selector => {
         const element = dialog.querySelector(selector);

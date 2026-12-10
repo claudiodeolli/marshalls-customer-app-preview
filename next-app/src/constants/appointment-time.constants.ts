@@ -1,0 +1,3 @@
+export const MILLISECONDS_PER_MINUTE = 60_000;
+
+export const APPOINTMENT_TIME_ZONE_OFFSET = '-03:00';

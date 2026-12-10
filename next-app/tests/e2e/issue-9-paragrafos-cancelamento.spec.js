@@ -7,12 +7,14 @@ const { test, expect } = require('@playwright/test');
 // print do cliente mostra, e os trechos que ele destacou em negrito.
 const CENARIOS = [
   {
-    nome: 'Encaminhamento',
-    medico: 'Renata Alves',
+    nome: 'Encaminhamento fora do prazo',
+    medico: 'Sofia Marques',
     paragrafos: 2,
     negritos: [
+      'menos de 48 horas do horário agendado',
       'o encaminhamento utilizado será encerrado e não poderá ser reutilizado',
       'Plantão 24h',
+      'novo encaminhamento',
     ],
   },
   {
@@ -21,16 +23,17 @@ const CENARIOS = [
     paragrafos: 1,
     negritos: [
       '48 horas de antecedência',
-      'escolher depois uma nova data e horário para essa especialidade, sem custo adicional',
+      'sem custo adicional',
     ],
   },
   {
     nome: 'Avulsa com menos de 48h',
     medico: 'Camila Ferraz',
-    paragrafos: 1,
+    paragrafos: 2,
     negritos: [
-      '48 horas do horário agendado',
+      'menos de 48 horas do horário agendado',
       'a consulta será considerada utilizada e o valor pago não será reembolsado',
+      'adquirir uma nova consulta',
     ],
   },
 ];
@@ -71,7 +74,7 @@ for (const cenario of CENARIOS) {
 }
 
 test('C5 — "Deseja continuar com o cancelamento?" é um parágrafo próprio, em negrito', async ({ page }) => {
-  const modal = await abrirModalDeCancelamento(page, 'Renata Alves');
+  const modal = await abrirModalDeCancelamento(page, 'Gustavo Pinto');
   const pergunta = modal.locator('p', { hasText: 'Deseja continuar com o cancelamento?' });
 
   await expect(pergunta).toHaveCount(1);
@@ -79,8 +82,17 @@ test('C5 — "Deseja continuar com o cancelamento?" é um parágrafo próprio, e
   expect(peso).toBeGreaterThanOrEqual(700);
 });
 
+// PDF 26/11: fora do prazo (menos de 48h) o texto termina no parágrafo de
+// consequência, sem a pergunta "Deseja continuar com o cancelamento?".
+for (const medico of ['Sofia Marques', 'Camila Ferraz']) {
+  test(`C5b — fora do prazo (${medico}) não pergunta "Deseja continuar com o cancelamento?"`, async ({ page }) => {
+    const modal = await abrirModalDeCancelamento(page, medico);
+    await expect(modal.locator('p', { hasText: 'Deseja continuar com o cancelamento?' })).toHaveCount(0);
+  });
+}
+
 test('C6 — há espaçamento visível entre os parágrafos', async ({ page }) => {
-  const modal = await abrirModalDeCancelamento(page, 'Renata Alves');
+  const modal = await abrirModalDeCancelamento(page, 'Sofia Marques');
   const avisos = paragrafosDeAviso(modal);
   await expect(avisos).toHaveCount(2);
 

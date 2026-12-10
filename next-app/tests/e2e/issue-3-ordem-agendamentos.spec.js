@@ -3,6 +3,7 @@
 // PDF "MOSTRAGEM DOS CARDS na tela AGENDAMENTOS". As assertions foram
 // escritas a partir do texto do requisito, não da implementação.
 const { test, expect } = require('@playwright/test');
+const { esperarCarregamento } = require('./helpers/esperarCarregamento');
 
 const ENCAMINHAMENTO = 'Encaminhamento';
 const AVULSA = 'Consulta avulsa';
@@ -28,6 +29,7 @@ async function lerCards(page) {
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/agendamentos');
+  await esperarCarregamento(page);
   await expect(page.locator('.card').first()).toBeVisible();
 });
 

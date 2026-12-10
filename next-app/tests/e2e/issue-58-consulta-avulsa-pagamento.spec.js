@@ -10,6 +10,16 @@ async function iniciarCompraAvulsa(page) {
 }
 
 async function pagarComVisa(page, booked = false) {
+  const confirmarRegras = page.getByRole('button', { name: 'Entendi' });
+  const temRegras = await confirmarRegras
+    .waitFor({ state: 'visible', timeout: 1500 })
+    .then(() => true)
+    .catch(() => false);
+
+  if (temRegras) {
+    await confirmarRegras.click();
+  }
+
   await page.getByText('Visa •••• 4242', { exact: true }).click();
   await page.getByRole('button', { name: 'Confirmar', exact: true }).click();
   await expect(page.getByText(booked ? 'Pagamento confirmado!' : 'Recebemos seu pagamento!')).toBeVisible();

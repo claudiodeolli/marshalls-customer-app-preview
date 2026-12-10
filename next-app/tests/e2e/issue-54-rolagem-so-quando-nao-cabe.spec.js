@@ -10,6 +10,7 @@
 // Diferente da #53, este defeito aparece no Chromium do Playwright: depende de
 // padding, não da barra de endereço do celular.
 const { test, expect } = require('@playwright/test');
+const { esperarCarregamento } = require('./helpers/esperarCarregamento');
 
 const ESTATICAS = ['/mudar-senha', '/canais-de-contato', '/encaminhamentos'];
 const TOLERANCIA_PX = 2; // arredondamento do emulador mobile
@@ -35,6 +36,7 @@ const medir = page => page.evaluate(async () => {
 const abrir = async (page, rota, largura, altura) => {
   await page.setViewportSize({ width: largura, height: altura });
   await page.goto(rota);
+  await esperarCarregamento(page);
   await expect(page.locator('.content-body .card').first()).toBeVisible({ timeout: 15000 });
   await page.waitForTimeout(500);
 };

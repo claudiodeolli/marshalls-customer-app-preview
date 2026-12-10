@@ -6,6 +6,7 @@
 //         encaminhamento abria vazia
 //   #27 — nome de documento sem sublinhado no hover
 const { test, expect } = require('@playwright/test');
+const { esperarCarregamento } = require('./helpers/esperarCarregamento');
 
 const CHAVE_VERSAO = 'PREVIEW_STATE_VERSION';
 
@@ -26,6 +27,7 @@ async function lerCards(page) {
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/historico');
+  await esperarCarregamento(page);
   await expect(page.locator('.card >> visible=true').first()).toBeVisible({ timeout: 20000 });
 });
 

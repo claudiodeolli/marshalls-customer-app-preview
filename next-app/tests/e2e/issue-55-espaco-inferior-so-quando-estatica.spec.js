@@ -7,6 +7,7 @@
 // margem do último card. Quem decide é o hook useEspacoInferiorMobile, que
 // liga html.tela-rolavel.
 const { test, expect } = require('@playwright/test');
+const { esperarCarregamento } = require('./helpers/esperarCarregamento');
 
 const CLASSE_ROLAVEL = 'tela-rolavel';
 
@@ -15,6 +16,7 @@ const CLASSE_ROLAVEL = 'tela-rolavel';
 async function abrirEsperandoAnimacao(page, rota, largura, altura) {
   await page.setViewportSize({ width: largura, height: altura });
   await page.goto(rota);
+  await esperarCarregamento(page);
   await expect(page.locator('.content-body .card').first()).toBeVisible({ timeout: 15000 });
   await page.waitForFunction(() =>
     document.querySelector('.content-body').getAnimations().every(a => a.playState === 'finished'));
@@ -80,6 +82,7 @@ test.describe('#55 — espaço reduzido só quando deixa a tela estática', () =
   test('#55 — a tela longa usa o espaço anterior à #54', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/agendamentos');
+    await esperarCarregamento(page);
     await expect(page.getByRole('heading', { name: 'Agendamentos' }).first()).toBeVisible({ timeout: 15000 });
     await expect(page.locator('html')).toHaveClass(new RegExp(CLASSE_ROLAVEL), { timeout: 5000 });
     const r = await retrato(page);

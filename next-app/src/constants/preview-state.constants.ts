@@ -1,0 +1,12 @@
+export const PREVIEW_STATE_VERSION_STORAGE_KEY = 'PREVIEW_STATE_VERSION';
+
+export const INITIAL_PREVIEW_STATE_VERSION = '2026-09-01';
+
+export const NAVIGATION_STORAGE_KEYS = [
+  'MOCK_HISTORY',
+  'MOCK_REAGENDAMENTOS',
+  'APPOINTMENT',
+  'APPOINTMENT_ATTACHMENTS',
+  'pendingAvulsa',
+  'historico_filter',
+] as const;

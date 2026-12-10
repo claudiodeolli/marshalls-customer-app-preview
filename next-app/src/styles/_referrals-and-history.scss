@@ -1,0 +1,331 @@
+@keyframes fade_down {
+  0% {
+    transform: translate(0, -20px);
+    opacity: 0;
+  }
+
+  50% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(0, 20px);
+    opacity: 0;
+  }
+}
+
+._contact-info {
+  flex: 1;
+}
+
+._contact-icon-wrap {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+._contact-title {
+  font-size: 12.6px;
+}
+
+._contact-subtitle {
+  font-size: 11.2px;
+}
+
+@media (max-width: 767.98px) {
+  ._contact-icon-wrap {
+    width: 52px;
+    height: 52px;
+  }
+
+  ._contact-icon-wrap svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  ._contact-title {
+    font-size: 15.4px;
+  }
+
+  ._contact-subtitle {
+    font-size: 13.3px;
+  }
+
+  ._contact-btn {
+    padding-left: 15.4px !important;
+    padding-right: 15.4px !important;
+    font-size: 12.6px !important;
+  }
+}
+
+.btn-agendar-referral {
+  height: 32px !important;
+}
+
+._status-select-btn,
+._hist-filter-btn {
+  height: 42px;
+}
+
+@media (max-width: 767.98px) {
+  ._status-select-btn,
+  ._hist-filter-btn {
+    height: 44px;
+  }
+}
+
+._hist-filter-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+._hist-filter-date {
+  flex: 0 0 auto;
+}
+._hist-date-field {
+  position: relative;
+  width: 148px;
+}
+._hist-date-field-button {
+  width: 100%;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 10px;
+  border: 1px solid #d8d6de;
+  border-radius: 8px;
+  background: #fff;
+  color: #5e5873;
+  font-size: 14px;
+  cursor: pointer;
+}
+._hist-date-field-button svg {
+  flex-shrink: 0;
+  color: #6e6b7b;
+}
+._hist-calendar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  border: none;
+  background: transparent;
+  cursor: default;
+}
+._hist-calendar {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 41;
+  width: 280px;
+  max-width: calc(100vw - 48px);
+  padding: 14px;
+  border: 1px solid #ebe9f1;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(34, 41, 47, 0.18);
+}
+._hist-calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+._hist-calendar-month {
+  font-size: 13px;
+  font-weight: 600;
+  color: #5e5873;
+  text-transform: capitalize;
+}
+._hist-calendar-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 50%;
+  background: #f4f4f4;
+  color: #5e5873;
+  cursor: pointer;
+}
+._hist-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+._hist-calendar-weekday {
+  padding: 4px 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: #9a9a9a;
+  text-align: center;
+}
+._hist-calendar-day {
+  height: 30px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #5e5873;
+  font-size: 13px;
+  cursor: pointer;
+}
+._hist-calendar-day-outside {
+  color: #b9b9c3;
+}
+._hist-calendar-day[aria-pressed='true'] {
+  background: #0052ff;
+  color: #fff;
+  font-weight: 600;
+}
+._hist-filter-type {
+  flex: 1 1 195px;
+}
+._hist-filter-status {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+@media (max-width: 575.98px) {
+  ._hist-filter-row {
+    flex-wrap: wrap;
+  }
+  ._hist-filter-date,
+  ._hist-filter-type,
+  ._hist-filter-status {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  ._hist-date-field {
+    width: 100%;
+  }
+  ._hist-filter-actions {
+    flex: 1 1 100%;
+  }
+  ._hist-filter-actions ._hist-filter-btn {
+    width: 100%;
+  }
+}
+
+.referral-label {
+  font-size: 12px !important;
+}
+
+@media (max-width: 767.98px) {
+  .hist-label {
+    font-size: 14px !important;
+  }
+  .hist-value {
+    font-size: 14px !important;
+  }
+  .hist-status-badge {
+    font-size: 12px !important;
+  }
+  .hist-badge-row-flex-end {
+    align-items: flex-end !important;
+  }
+}
+
+.referral-card-body {
+  padding-bottom: 15px !important;
+}
+
+@media (max-width: 767.98px) {
+  .referral-label {
+    font-size: 14px !important;
+  }
+
+  .referral-value {
+    font-size: 14px !important;
+  }
+
+  .referral-beneficiary-name {
+    font-size: 16px !important;
+  }
+
+  .referral-status-badge {
+    font-size: 12px !important;
+    margin-top: 6px !important;
+  }
+
+  .btn-agendar-referral {
+    font-size: 13px !important;
+  }
+
+  .card .referral-card-body {
+    padding-bottom: 13px !important;
+  }
+}
+
+._plantao-mobile-hint {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 21px;
+  text-align: center;
+}
+
+._plantao-mobile-hint p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #5e5873;
+  line-height: 1.5;
+}
+
+._plantao-mobile-hint svg {
+  color: #003dff;
+}
+
+@media (max-width: 1199.98px) {
+  ._plantao-mobile-hint {
+    display: flex;
+  }
+}
+
+._contact-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+}
+
+._contact-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+._contact-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+  height: 34px;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 480px) {
+  ._contact-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  ._contact-btn {
+    width: 100%;
+    text-align: center;
+  }
+}

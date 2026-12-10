@@ -1,0 +1,740 @@
+._attachment-form-description {
+  margin: 0 0 17.5px;
+  color: #6e6b7b;
+  font-size: 13px;
+}
+
+._attachment-form-alert {
+  padding: 8px 14px;
+  font-size: 13px;
+}
+
+._attachment-form-label {
+  font-weight: 700;
+}
+
+._attachment-form-file-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+._attachment-form-readonly {
+  background: #f3f2f7;
+  color: #6e6b7b;
+  cursor: not-allowed;
+}
+
+._attachment-form-date {
+  width: 110px;
+}
+
+._attachment-form-info-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid #c0c0c0;
+  border-radius: 50%;
+  background: #e8e8e8;
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  color: #555;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background 0.1s,
+    box-shadow 0.1s;
+}
+
+._attachment-form-info-button:hover {
+  background: #d0d0d0;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+._attachment-form-dropzone-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+}
+
+._attachment-form-chosen-file {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 20px 16px;
+  border: 2px dashed #28c76f;
+  border-radius: 10px;
+  background: #f0fff6;
+  text-align: center;
+}
+
+._attachment-form-chosen-file-name {
+  max-width: 100%;
+  overflow: hidden;
+  color: #5e5873;
+  font-size: 14px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+._attachment-form-chosen-file-icon {
+  display: flex;
+  color: #28c76f;
+}
+
+._attachment-form-chosen-file-size {
+  color: #b9b9c3;
+  font-size: 12px;
+}
+
+._attachment-form-change-file {
+  margin-top: 2px;
+  color: #4daab6;
+  font-size: 12px;
+  text-decoration: underline;
+}
+
+._attachment-form-dropzone {
+  padding: 18px 24px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #28c76f 0%, #1e9e55 100%);
+  box-shadow: 0 4px 18px rgba(40, 199, 111, 0.35);
+  text-align: center;
+  transition:
+    background 0.2s,
+    transform 0.15s;
+}
+
+._attachment-form-dropzone--active {
+  background: #20a152;
+  transform: scale(1.01);
+}
+
+._attachment-form-dropzone-label {
+  display: block;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+._attachment-form-clear-file {
+  padding: 8px 16px;
+  border: 1.5px solid #ebe9f1;
+  border-radius: 24px;
+  background: none;
+  color: #6e6b7b;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+._attachment-form-clear-file:disabled,
+._attachment-form-back:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+._attachment-form-input {
+  display: none;
+}
+
+._attachment-form-file-error {
+  display: block;
+  margin-top: 4px;
+  color: #ea5455;
+  font-size: 12px;
+}
+
+._attachment-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 36px;
+}
+
+._attachment-form-back {
+  padding: 10px 20px;
+  border: 1.5px solid #ebe9f1;
+  border-radius: 24px;
+  background: none;
+  color: #6e6b7b;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+._attachment-form-submit {
+  padding: 11px 20px;
+  border: 1.5px solid transparent;
+  border-radius: 24px;
+  background: var(--primary, #0052ff);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+._attachment-form-submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+._attachment-form-info-overlay {
+  padding: 16px;
+  background: rgba(34, 41, 47, 0.55);
+}
+
+._attachment-form-info-card {
+  width: 100%;
+  max-width: 380px;
+  background: #fff;
+  box-shadow: 0 12px 40px rgba(34, 41, 47, 0.25);
+}
+
+._attachment-form-info-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px 16px;
+  border-bottom: 1px solid #ebe9f1;
+}
+
+._attachment-form-info-title {
+  margin: 0;
+  color: #5e5873;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+._attachment-form-info-close {
+  padding: 0 4px;
+  border: none;
+  background: none;
+  color: #aaa;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+._attachment-form-info-body {
+  padding: 20px 24px;
+}
+
+._attachment-form-info-group {
+  margin-bottom: 16px;
+}
+
+._attachment-form-info-label {
+  margin-bottom: 6px;
+  color: #aaa;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+._attachment-form-info-value {
+  color: #5e5873;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+@media (max-width: 575.98px) {
+  ._attachment-form-dropzone-label {
+    font-size: 16px;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+
+  ._attachment-form-actions {
+    margin-top: 26px;
+  }
+}
+
+._attendance-flow-overlay {
+  padding: 18px;
+}
+
+._attendance-flow-card {
+  display: flex;
+  flex-direction: column;
+  width: 440px;
+  max-width: 100%;
+  max-height: 92vh;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(17, 24, 39, 0.28);
+}
+
+._attendance-flow-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  background: linear-gradient(90deg, #003dff 0%, #0052ff 55%, #00b8e6 100%);
+  color: #fff;
+}
+
+._attendance-flow-header-title {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+._attendance-flow-header-title h5 {
+  margin: 0;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+._attendance-header-heartbeat {
+  flex: 1;
+  min-width: 40px;
+  max-width: 140px;
+  height: 20px;
+  opacity: 0.85;
+}
+
+._attendance-flow-close {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+._attendance-flow-close:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+._attendance-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 18px 4px;
+  background: #fff;
+}
+
+._attendance-stepper-item {
+  display: flex;
+  align-items: center;
+}
+
+._attendance-step-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1.5px solid #d5d8e3;
+  border-radius: 50%;
+  background: #fff;
+  color: #9aa0b4;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+._attendance-step-circle--current,
+._attendance-step-circle--completed {
+  border-color: #0052ff;
+  background: #0052ff;
+  color: #fff;
+}
+
+._attendance-stepper-line {
+  width: 54px;
+  height: 2px;
+  margin: 0 6px;
+  background: #e2e5ee;
+}
+
+._attendance-stepper-line--completed {
+  background: #0052ff;
+}
+
+._attendance-flow-body {
+  overflow-y: auto;
+  padding: 20px 22px 24px;
+  background: #fff;
+}
+
+._attendance-step {
+  display: flex;
+  flex-direction: column;
+}
+
+._attendance-step-title {
+  margin: 0 0 4px;
+  color: #3b1f6e;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: center;
+}
+
+._attendance-step-subtitle {
+  margin: 0 0 12px;
+  color: #8f7fbf;
+  font-size: 13px;
+  text-align: center;
+}
+
+._attendance-options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px;
+}
+
+._attendance-options--shortcuts {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #ebe9f1;
+}
+
+._attendance-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 5px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #4a2a85;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+}
+
+._attendance-option:hover {
+  background: #f5f3fc;
+}
+
+._attendance-option-mark {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border: 1.5px solid #2f6bff;
+  background: #fff;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+._attendance-option--square ._attendance-option-mark {
+  border-radius: 3px;
+}
+
+._attendance-option--round ._attendance-option-mark {
+  border-radius: 50%;
+}
+
+._attendance-option--selected {
+  color: #4a2a85;
+}
+
+._attendance-option--selected ._attendance-option-mark {
+  border-color: #28c76f;
+  background: #28c76f;
+}
+
+._attendance-option--round._attendance-option--selected ._attendance-option-mark {
+  box-shadow: inset 0 0 0 4px #fff;
+}
+
+._attendance-textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #0052ff;
+  border-radius: 10px;
+  background: #fff;
+  color: #5e5873;
+  font-size: 14px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+._attendance-textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 82, 255, 0.14);
+}
+
+._attendance-review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 12px 0 4px;
+  padding: 16px;
+  border-radius: 10px;
+  background: #f8f9fb;
+}
+
+._attendance-review-item {
+  margin: 0;
+  color: #5e5873;
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+._attendance-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+._attendance-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+._attendance-button--wide {
+  width: 100%;
+  margin-top: 18px !important;
+}
+
+._attendance-button--advance {
+  background: linear-gradient(90deg, #003dff 0%, #00c8ff 100%);
+  color: #fff;
+}
+
+._attendance-button--confirm {
+  background: #28c76f;
+  color: #fff;
+}
+
+._attendance-button--ghost {
+  border: 1px solid #d5d8e3;
+  background: #fff;
+  color: #6e6b7b;
+}
+
+._attendance-button--outline {
+  border: 1px solid #b9bed1;
+  background: #fff;
+  color: #5e5873;
+}
+
+._attendance-step-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+._attendance-step-actions ._attendance-button {
+  min-width: 132px;
+}
+
+._attendance-back-link {
+  align-self: center;
+  margin-top: 14px;
+  padding: 4px 8px;
+  border: 0;
+  background: transparent;
+  color: #9e9e9e;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+._attendance-back-link:hover {
+  color: #6e6b7b;
+}
+
+._attendance-attachment-card {
+  margin-top: 8px;
+  padding: 14px 16px;
+  border: 1px solid #e3e6ef;
+  border-radius: 10px;
+  background: #fbfbfd;
+}
+
+._attendance-attachment-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+._attendance-attachment-card-title {
+  margin: 0;
+  color: #5e5873;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+._attendance-attachment-delete {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: #ea5455;
+  cursor: pointer;
+}
+
+._attendance-attachment-line {
+  margin: 0 0 3px;
+  color: #6e6b7b;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+._attendance-attachment-date {
+  margin: 8px 0 0;
+  color: #a5a3ae;
+  font-size: 11px;
+}
+
+._attachment-delete-card {
+  width: 420px;
+  max-width: 92vw;
+  background: #fff;
+}
+
+._attachment-delete-body {
+  padding: 24px;
+}
+
+._attachment-delete-title {
+  margin: 0 0 10px;
+  color: #5e5873;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+._attachment-delete-description {
+  margin: 0 0 22px;
+  color: #6e6b7b;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+._attachment-delete-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+._attachment-delete-cancel,
+._attachment-delete-confirm-button {
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+._attachment-delete-cancel {
+  border: 1px solid #d5d8e3;
+  background: #fff;
+  color: #6e6b7b;
+}
+
+._attachment-delete-confirm-button {
+  border: 0;
+  background: #ea5455;
+  color: #fff;
+}
+
+@media (max-width: 575.98px) {
+  ._attendance-flow-overlay {
+    padding: 8px;
+  }
+
+  ._attendance-flow-card {
+    max-height: 94vh;
+  }
+
+  ._attendance-flow-header {
+    padding: 12px 14px;
+  }
+
+  ._attendance-header-heartbeat {
+    width: 54px;
+  }
+
+  ._attendance-flow-header-title h5 {
+    font-size: 14px;
+  }
+
+  ._attendance-stepper {
+    padding: 14px 14px 2px;
+  }
+
+  ._attendance-stepper-line {
+    width: 40px;
+  }
+
+  ._attendance-flow-body {
+    padding: 16px 14px 20px;
+  }
+
+  ._attendance-step-title {
+    font-size: 17px;
+  }
+
+  ._attendance-option {
+    padding: 4px 4px;
+    font-size: 13.5px;
+  }
+
+  ._attendance-step-actions ._attendance-button {
+    min-width: 0;
+  }
+
+  ._attendance-step-actions ._attendance-button--ghost {
+    flex: 0 0 auto;
+    padding: 0 18px;
+  }
+
+  ._attendance-step-actions ._attendance-button--confirm {
+    flex: 1 1 auto;
+    padding: 0 12px;
+    font-size: 14.5px;
+    white-space: nowrap;
+  }
+}

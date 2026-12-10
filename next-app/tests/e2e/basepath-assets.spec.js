@@ -10,6 +10,7 @@
 // "github-pages" no playwright.config.js), que é o único jeito de o
 // basePath existir durante o teste.
 const { test, expect } = require('@playwright/test');
+const { esperarCarregamento } = require('./helpers/esperarCarregamento');
 
 const BASE_PATH = '/marshalls-customer-app-preview';
 
@@ -18,6 +19,7 @@ test('Os ícones do card carregam sob o basePath do GitHub Pages', async ({ page
   page.on('response', r => { if (r.status() === 404) naoEncontrados.push(r.url()); });
 
   await page.goto(`${BASE_PATH}/agendamentos`);
+  await esperarCarregamento(page);
   await expect(page.locator('.card').first()).toBeVisible({ timeout: 20000 });
 
   const icones = await page.locator('img[src*="fluent-emoji"]').evaluateAll(imgs =>
@@ -33,10 +35,18 @@ test('Os ícones do card carregam sob o basePath do GitHub Pages', async ({ page
   expect(naoEncontrados.filter(u => /icons|\.png$/.test(u)), 'nenhum asset pode dar 404').toEqual([]);
 });
 
+test('A Nota Fiscal local responde sob o basePath', async ({ request }) => {
+  const response = await request.get(`${BASE_PATH}/docs/nota-fiscal-demo.pdf`);
+
+  expect(response.status()).toBe(200);
+  expect(response.headers()['content-type']).toContain('application/pdf');
+});
+
 test('Nenhuma imagem da tela fica quebrada sob o basePath', async ({ page }) => {
   // Mais amplo que o teste acima de propósito: qualquer asset novo que
   // esqueça o prefixo cai aqui, não só os ícones do Fluent Emoji.
   await page.goto(`${BASE_PATH}/agendamentos`);
+  await esperarCarregamento(page);
   await expect(page.locator('.card').first()).toBeVisible({ timeout: 20000 });
 
   const quebradas = await page.locator('img').evaluateAll(imgs =>

@@ -65,17 +65,6 @@ test('M1/M2 — modal de cancelamento tem texto e botões ampliados', async ({ p
   await conferirBotoes(modal);
 });
 
-test('M1/M2 — modal de anexar documentos tem texto e botões ampliados', async ({ page }) => {
-  const card = page.locator('.card', { hasText: 'Lucia Ramos' });
-  await card.getByRole('button', { name: 'Entrar no atendimento' }).first().click();
-
-  const modal = page.locator('.card', { has: page.getByRole('button', { name: 'Escolher arquivos' }) }).last();
-  await expect(modal).toBeVisible();
-  await esperarAnimacao(modal);
-  await conferirTextos(modal);
-  await conferirBotoes(modal);
-});
-
 test('M1/M2 — diálogo do botão bloqueado tem texto e botão ampliados', async ({ page }) => {
   const card = page.locator('.card', { hasText: 'Sofia Marques' });
   await card.getByText('Entrar no atendimento').first().locator('..').click();

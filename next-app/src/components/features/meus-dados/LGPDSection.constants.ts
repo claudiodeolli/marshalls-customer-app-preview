@@ -1,0 +1,1 @@
+export const LGPD_SECTION_BRAND_COLOR = '#4F68C7';

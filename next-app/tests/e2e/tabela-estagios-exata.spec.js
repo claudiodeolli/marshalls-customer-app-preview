@@ -1,6 +1,5 @@
-// A tabela que o cliente mandou em 27/08 lista as sete possibilidades do
-// filtro "Agendadas" com o texto literal de cada uma, repetidas para as duas
-// origens. Ele confere a tela contra essa tabela.
+// A vitrine do filtro "Agendadas" lista oito possibilidades com o texto
+// literal de cada uma, repetidas para as duas origens.
 //
 // Os cards da vitrine têm a contagem congelada (stageDetail, em mockData.js)
 // justamente para bater com ela: com prazos relativos, um card de 59 minutos
@@ -15,6 +14,7 @@ const TABELA = [
   { rotulo: 'faltando 23 horas',    texto: 'Sua consulta será daqui a 23 horas!', icone: 'three_oclock', reagendar: false },
   { rotulo: 'faltando 59 minutos',  texto: 'Sua consulta começa em 59 minutos!', icone: 'three_oclock', reagendar: false },
   { rotulo: 'faltando 15 minutos',  texto: 'Sua consulta começa em 15 minutos!', icone: 'three_oclock', reagendar: false, liberado: true },
+  { rotulo: 'faltando 5 minutos',   texto: 'Sua consulta começa em 5 minutos!',  icone: 'three_oclock', reagendar: false, liberado: true },
 ];
 
 /** Lê os cards agendados visíveis, na ordem em que aparecem na tela. */
@@ -47,21 +47,21 @@ for (const [nome, viewport] of [
         .toBeVisible({ timeout: 15000 });
     });
 
-    test('As 7 possibilidades de Encaminhamento vêm primeiro, exatamente como na tabela', async ({ page }) => {
+    test('As 8 possibilidades de Encaminhamento vêm primeiro, exatamente como na tabela', async ({ page }) => {
       const serie = (await lerVitrine(page)).filter(c => c.origem === 'Encaminhamento');
 
-      expect(serie.length, 'a tabela pede 7 possibilidades').toBe(7);
+      expect(serie.length, 'a tabela pede 8 possibilidades').toBe(8);
       serie.forEach((card, i) => {
         expect(card.texto, TABELA[i].rotulo).toBe(TABELA[i].texto);
         expect(card.icone, `${TABELA[i].rotulo}: ícone`).toBe(TABELA[i].icone);
       });
     });
 
-    test('E logo abaixo as mesmas 7 de Consulta avulsa, com os mesmos textos', async ({ page }) => {
+    test('E logo abaixo as mesmas 8 de Consulta avulsa, com os mesmos textos', async ({ page }) => {
       const cards = await lerVitrine(page);
       const serie = cards.filter(c => c.origem === 'Consulta avulsa');
 
-      expect(serie.length).toBe(7);
+      expect(serie.length).toBe(8);
       serie.forEach((card, i) => {
         expect(card.texto, TABELA[i].rotulo).toBe(TABELA[i].texto);
         expect(card.icone, `${TABELA[i].rotulo}: ícone`).toBe(TABELA[i].icone);
@@ -80,7 +80,7 @@ for (const [nome, viewport] of [
       }
     });
 
-    test('Só o último estágio traz o círculo verde de liberação', async ({ page }) => {
+    test('Os estágios dentro dos 15 minutos trazem o círculo verde de liberação', async ({ page }) => {
       for (const serie of ['Encaminhamento', 'Consulta avulsa']) {
         const cards = (await lerVitrine(page)).filter(c => c.origem === serie);
         expect(cards.map(c => c.liberado), serie).toEqual(TABELA.map(t => t.liberado === true));

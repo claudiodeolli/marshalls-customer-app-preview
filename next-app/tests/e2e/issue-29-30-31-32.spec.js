@@ -5,6 +5,7 @@
 //   #31 — a modal do encaminhamento de um card trazia só a data
 //   #32 — o autocomplete de e-mail só funcionava uma vez por foco
 const { test, expect } = require('@playwright/test');
+const { esperarCarregamento } = require('./helpers/esperarCarregamento');
 
 /** Cards visíveis de uma tela de listagem, com status e origem. */
 async function lerCards(page) {
@@ -24,6 +25,7 @@ async function lerCards(page) {
 test.describe('#29 — vitrine do Histórico travada', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/historico');
+    await esperarCarregamento(page);
     await expect(page.locator('.card >> visible=true').first()).toBeVisible({ timeout: 20000 });
   });
 
@@ -49,6 +51,7 @@ test.describe('#29 — vitrine do Histórico travada', () => {
     }])));
     await page.reload();
     await expect(page.locator('.card >> visible=true').first()).toBeVisible({ timeout: 20000 });
+    await esperarCarregamento(page);
 
     const depois = (await lerCards(page)).filter(c => /Consulta agendada/.test(c.texto)).length;
     expect(depois, 'a vitrine não pode crescer com o que o visitante agenda').toBe(antes);
@@ -70,6 +73,7 @@ test.describe('#29 — vitrine do Histórico travada', () => {
 test.describe('#30 — vitrine dos Encaminhamentos', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/encaminhamentos');
+    await esperarCarregamento(page);
     await expect(page.locator('.card >> visible=true').first()).toBeVisible({ timeout: 20000 });
   });
 
@@ -110,6 +114,7 @@ test.describe('#30 — vitrine dos Encaminhamentos', () => {
 test.describe('#31 — dados do encaminhamento', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/historico');
+    await esperarCarregamento(page);
     await expect(page.locator('.card >> visible=true').first()).toBeVisible({ timeout: 20000 });
   });
 
@@ -140,6 +145,7 @@ test.describe('#31 — dados do encaminhamento', () => {
 test.describe('#32 — autocomplete de e-mail', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/meus-dados');
+    await esperarCarregamento(page);
     await expect(page.locator('input[type="email"]').first()).toBeVisible({ timeout: 20000 });
   });
 

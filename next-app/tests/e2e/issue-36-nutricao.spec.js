@@ -72,10 +72,12 @@ for (const [nome, viewport] of [
     test('#36/N1 — Nutrição oferece exatamente a mesma escolha de Psicologia', async ({ page }) => {
       await abrirLista(page);
       await page.getByText(NUTRICAO, { exact: true }).first().click();
+      await expect(page.getByRole('button', { name: 'Adquirir consulta avulsa' })).toBeVisible();
       const comNutricao = await retratoDaEscolha(page);
 
       await abrirLista(page);
       await page.getByText(REFERENCIA, { exact: true }).first().click();
+      await expect(page.getByRole('button', { name: 'Adquirir consulta avulsa' })).toBeVisible();
       const comReferencia = await retratoDaEscolha(page);
 
       expect(comNutricao).toEqual(comReferencia);

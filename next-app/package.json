@@ -6,28 +6,37 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "lint": "next lint --dir src --max-warnings 0",
+    "format": "prettier --write src",
+    "format:check": "prettier --check src",
     "test:e2e": "playwright test",
-    "test:e2e:portal": "node scripts/run-testcafe-portal.mjs"
+    "test:e2e:portal": "node scripts/run-testcafe-portal.mjs",
+    "verify:step1": "tsc --noEmit && playwright test tests/e2e/ajustes-2611-curvas.spec.js tests/e2e/ajustes-2611-home-nav.spec.js",
+    "verify:step2": "tsc --noEmit && playwright test tests/e2e/issue-19-20-26-27-historico.spec.js tests/e2e/issue-2-reagendar-48h.spec.js tests/e2e/issue-33-cancelamento-agora.spec.js",
+    "verify:step3": "tsc --noEmit && playwright test tests/e2e/issue-47-barra-e-voltar.spec.js tests/e2e/issue-53-rolagem-telas-estaticas.spec.js tests/e2e/issue-54-rolagem-so-quando-nao-cabe.spec.js tests/e2e/issue-55-espaco-inferior-so-quando-estatica.spec.js",
+    "verify:step4": "tsc --noEmit && playwright test tests/e2e/ajustes-2611-agendamentos.spec.js tests/e2e/ajustes-2611-historico.spec.js tests/e2e/issue-6-escala-modais.spec.js tests/e2e/issue-9-paragrafos-cancelamento.spec.js",
+    "verify:step5": "tsc --noEmit && playwright test tests/e2e/ajustes-2611-arquivos-conta.spec.js tests/e2e/ajustes-2611-dependentes.spec.js tests/e2e/ajustes-2611-assinatura.spec.js tests/e2e/ajustes-2611-teleconsulta.spec.js",
+    "verify:step6": "tsc --noEmit && playwright test tests/e2e/issue-59-visual.spec.js tests/e2e/tabela-estagios-exata.spec.js tests/e2e/ajustes-2611-home-nav.spec.js",
+    "verify:final": "tsc --noEmit && next lint --dir src --max-warnings 0 && prettier --check src && playwright test"
   },
   "dependencies": {
-    "@emotion/react": "^11.14.0",
-    "@emotion/styled": "^11.14.1",
-    "@mui/icons-material": "^9.0.1",
-    "@mui/material": "^9.0.1",
-    "apexcharts": "^4.0.0",
-    "axios": "^1.17.0",
-    "lucide-react": "^1.31.0",
     "next": "14.2.5",
-    "perfect-scrollbar": "^1.5.5",
     "react": "^18.3.1",
-    "react-apexcharts": "^1.9.0",
-    "react-dom": "^18.3.1",
-    "react-feather": "^2.0.10",
-    "react-perfect-scrollbar": "^1.5.8"
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
     "@playwright/test": "^1.60.0",
+    "@types/node": "24.19.4",
+    "@types/react": "18.3.32",
+    "@types/react-dom": "18.3.7",
+    "eslint": "8.57.1",
+    "eslint-config-next": "14.2.5",
+    "eslint-config-prettier": "10.1.9",
     "playwright": "^1.60.0",
-    "testcafe": "^3.7.6"
+    "prettier": "3.10.1",
+    "sass": "1.108.2",
+    "testcafe": "^3.7.6",
+    "typescript": "5.9.3"
   }
 }

@@ -1,0 +1,229 @@
+:root {
+  --e-global-color-b1b0d89: #94f1ff;
+}
+
+.header-navbar.floating-nav {
+  background-image: linear-gradient(180deg, var(--e-global-color-b1b0d89) 0%, #ffffff 70%) !important;
+}
+
+.main-menu .navbar-header {
+  background: linear-gradient(180deg, var(--e-global-color-b1b0d89) 0%, #ffffff 70px) !important;
+}
+
+.header-navbar .navbar-container > ul.nav.navbar-nav {
+  display: flex !important;
+}
+
+.header-navbar .navbar-container .bookmark-wrapper {
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-end;
+  margin-right: 14px;
+  min-height: 38px;
+}
+
+.navbar-greeting {
+  font-size: 16px !important;
+  color: #5e5873;
+  font-weight: 600 !important;
+  margin-right: 10.5px;
+}
+
+.vertical-layout.vertical-menu-modern.menu-collapsed .main-menu:not(.expanded) .navigation > li.nav-item > a {
+  padding-top: 13px !important;
+  padding-bottom: 13px !important;
+}
+
+.vertical-layout.vertical-menu-modern.menu-collapsed .main-menu:not(.expanded) .navigation > li > a {
+  justify-content: center !important;
+}
+
+[dir='ltr'] .vertical-layout.vertical-menu-modern.menu-collapsed .main-menu:not(.expanded) .navigation > li > a svg,
+[dir='ltr'] .vertical-layout.vertical-menu-modern.menu-collapsed .main-menu:not(.expanded) .navigation > li > a i {
+  margin-right: 0 !important;
+}
+
+.vertical-layout.vertical-menu-modern.menu-collapsed .main-menu:not(.expanded) .navigation > li > a .menu-title {
+  display: none !important;
+}
+
+[dir] .vertical-layout.vertical-menu-modern.menu-collapsed .main-menu:not(.expanded) .navigation > li.active > a {
+  border-radius: 8px !important;
+  color: #fff !important;
+  margin: 0 10px !important;
+  width: calc(100% - 20px) !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+.vertical-layout.vertical-menu-modern.menu-collapsed .main-menu:not(.expanded) .navigation > li.active > a svg {
+  fill: rgba(255, 255, 255, 0.2) !important;
+  stroke: #fff !important;
+}
+
+.vertical-layout.vertical-menu-modern.menu-collapsed
+  .main-menu:not(.expanded)
+  .navigation
+  > li.active
+  > a
+  svg[fill='currentColor'],
+.vertical-layout.vertical-menu-modern.menu-collapsed
+  .main-menu:not(.expanded)
+  .navigation
+  > li.active
+  > a
+  svg
+  path[fill='currentColor'] {
+  fill: #fff !important;
+}
+
+[dir]
+  .vertical-layout.vertical-menu-modern.menu-collapsed
+  .main-menu:not(.expanded)
+  .navigation
+  > li:not(.active)
+  > a:hover {
+  background: linear-gradient(-135deg, rgba(0, 82, 255, 0.1) 0%, rgba(0, 183, 255, 0.1) 100%) !important;
+  border-radius: 8px !important;
+  margin: 0 10px !important;
+  width: calc(100% - 20px) !important;
+  box-shadow: none !important;
+}
+
+@media (min-width: 1200px) {
+  [dir] .header-navbar .navbar-container {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+}
+
+.header-navbar .navbar-container .navbar-nav .nav-item:first-child .nav-link svg {
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.vertical-layout.vertical-menu-modern.menu-collapsed
+  .header-navbar
+  .navbar-container
+  .navbar-nav
+  .nav-item:first-child
+  .nav-link
+  svg {
+  transform: rotate(90deg);
+}
+
+img._logo-collapsed {
+  display: none;
+}
+
+.vertical-layout.vertical-menu-modern.menu-collapsed .main-menu:not(.expanded) .navbar-header {
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  flex-direction: column !important;
+  padding-left: 10px !important;
+  padding-right: 10px !important;
+}
+
+.vertical-layout.vertical-menu-modern.menu-collapsed .main-menu:not(.expanded) .navbar-header .navbar-nav {
+  width: 100% !important;
+  justify-content: center !important;
+}
+
+.vertical-layout.vertical-menu-modern.menu-collapsed .main-menu:not(.expanded) .navbar-header .brand-logo {
+  display: none !important;
+}
+
+.vertical-layout.vertical-menu-modern.menu-collapsed .main-menu:not(.expanded) .navbar-header img._logo-collapsed {
+  display: block !important;
+  width: 45px;
+  height: auto;
+  max-width: 45px;
+  object-fit: contain;
+}
+
+.vertical-layout.vertical-menu-modern.menu-collapsed .main-menu:not(.expanded) [data-plantao-shortcut] {
+  width: 100% !important;
+  padding-top: 14px !important;
+  margin-top: 7px !important;
+}
+
+.vertical-layout.vertical-menu-modern.menu-collapsed .main-menu:not(.expanded) [data-plantao-shortcut] > a {
+  justify-content: center !important;
+  padding: 10px 8px !important;
+}
+
+.vertical-layout.vertical-menu-modern.menu-collapsed .main-menu:not(.expanded) [data-plantao-shortcut] > a .menu-title {
+  display: none !important;
+}
+
+.vertical-layout.vertical-menu-modern.menu-collapsed .main-menu:not(.expanded) [data-plantao-shortcut] > a svg {
+  margin-right: 0 !important;
+}
+
+.vertical-layout.vertical-menu-modern.menu-collapsed
+  .main-menu:not(.expanded)
+  [data-plantao-shortcut]
+  > a
+  ._sb-plantao-icon-wrap {
+  margin-right: 0 !important;
+}
+
+#main-menu-navigation {
+  padding-bottom: 10.5px !important;
+}
+
+.main-menu.menu-fixed {
+  height: 100dvh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  border-bottom: 1px solid #d4def1 !important;
+}
+
+.main-menu .navbar-header {
+  flex-shrink: 0 !important;
+}
+
+.main-menu.menu-fixed .main-menu-content {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Desktop menu scrolls with the browser's own scrollbar, styled thin like the
+   old perfect-scrollbar rail. */
+.main-menu.menu-fixed .main-menu-content._menu-native-scroll {
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.main-menu.menu-fixed .main-menu-content._menu-native-scroll:hover {
+  scrollbar-color: #c9ccd4 transparent;
+}
+
+._sb-sq {
+  position: absolute;
+  right: 0;
+  width: 15px;
+  height: 15px;
+  pointer-events: none;
+  opacity: 0;
+}
+
+._sb-sq--bg {
+  background: #eee;
+  z-index: 4;
+}
+
+._sb-sq--fg {
+  background: #fff;
+  z-index: 5;
+  border-bottom-right-radius: 7px;
+}
+
+.main-menu-content:hover ~ ._sb-sq,
+.main-menu-content:focus-within ~ ._sb-sq {
+  opacity: 1;
+}

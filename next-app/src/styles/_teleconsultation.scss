@@ -1,0 +1,431 @@
+._teleconsulta-page {
+  padding-bottom: 21px;
+}
+
+._teleconsulta-page-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 4px;
+}
+
+._teleconsulta-page-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #4b3f9e;
+}
+
+._teleconsulta-page-subtitle {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: #6e6b7b;
+}
+
+._teleconsulta-media-error {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border: 1px solid #ffd591;
+  border-radius: 8px;
+  background: #fff4e5;
+  color: #8a5a00;
+  font-size: 14px;
+}
+
+._teleconsulta-card {
+  overflow: hidden;
+  max-width: 760px;
+  margin: 0 auto;
+  border: 1px solid #ebe9f1;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 24px rgba(34, 41, 47, 0.06);
+}
+
+._teleconsulta-card-body {
+  padding: 20px 24px 0;
+}
+
+._teleconsulta-phase {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+._teleconsulta-icon {
+  display: block;
+  flex: none;
+}
+
+._teleconsulta-appointment-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #bcd4ff;
+  border-radius: 6px;
+  background: #eef5ff;
+  color: #0052ff;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+._teleconsulta-appointment-banner strong {
+  font-weight: 700;
+}
+
+._teleconsulta-appointment-separator {
+  color: #0052ff;
+}
+
+._teleconsulta-appointment-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+._teleconsulta-preparation {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+  margin-top: 18px;
+}
+
+._teleconsulta-preparation-content {
+  flex: 1;
+  min-width: 0;
+}
+
+._teleconsulta-preparation-heading {
+  margin: 2px 0 0;
+  color: #0052ff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+._teleconsulta-preparation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+._teleconsulta-preparation-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+._teleconsulta-preparation-bullet {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 13px;
+  border-radius: 50%;
+  background: #0052ff;
+}
+
+._teleconsulta-preparation-text {
+  margin: 0;
+  color: #5e5873;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+._teleconsulta-countdown {
+  margin: 16px 0 10px;
+  color: #5e5873;
+  font-size: 14px;
+  text-align: center;
+}
+
+._teleconsulta-countdown strong {
+  color: #28c76f;
+  font-weight: 700;
+}
+
+._teleconsulta-start-button {
+  width: 340px;
+  max-width: 100%;
+  height: 46px;
+  border: 0;
+  border-radius: 50px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+[dir] ._teleconsulta-start-button {
+  border-radius: 50px;
+}
+
+._teleconsulta-start-button--locked {
+  background: #9b9b9b;
+  cursor: not-allowed;
+}
+
+._teleconsulta-start-button--ready {
+  background: #28c76f;
+  cursor: pointer;
+}
+
+._teleconsulta-start-button--ready:hover {
+  background: #22b862;
+}
+
+._teleconsulta-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 4px 8px;
+  border: 0;
+  background: transparent;
+  color: #9e9e9e;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+._teleconsulta-back-link:hover {
+  color: #6e6b7b;
+}
+
+._teleconsulta-phase-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: calc(100% + 48px);
+  margin: 18px -24px 0;
+  padding: 16px 24px 18px;
+  border-top: 1px solid #ebe9f1;
+  background: #f8f9fb;
+}
+
+._teleconsulta-phase-badge {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1.5px solid #7367f0;
+  border-radius: 50%;
+  background: #fff;
+  color: #7367f0;
+}
+
+._teleconsulta-phase-badge svg {
+  width: 16px;
+  height: 16px;
+}
+
+._teleconsulta-phase-badge--entry {
+  border-color: #28c76f;
+  color: #28c76f;
+}
+
+._teleconsulta-phase-note-title {
+  margin: 2px 0 4px;
+  color: #5e5873;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+._teleconsulta-phase-note-text {
+  margin: 0;
+  color: #6e6b7b;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+._teleconsulta-doctor-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin-top: 6px;
+  padding: 14px 16px;
+  border: 1px solid #b7ecc8;
+  border-radius: 10px;
+  background: #effaf3;
+}
+
+._teleconsulta-doctor-title {
+  margin: 0 0 4px;
+  color: #003dff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+._teleconsulta-doctor-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: #28c76f;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+._teleconsulta-doctor-status-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #28c76f;
+}
+
+._teleconsulta-instruction {
+  margin: 44px 0 14px;
+  color: #5e5873;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+._teleconsulta-media-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-height: 40vh;
+  padding: 20px 0 40px;
+  text-align: center;
+}
+
+._teleconsulta-media-loading p {
+  margin: 0;
+  color: #5e5873;
+  font-size: 15px;
+}
+
+._teleconsulta-room {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 60vh;
+  padding: 32px 24px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0d1b2a, #1b2a3b);
+  color: #fff;
+}
+
+._teleconsulta-room-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+._teleconsulta-room-subtitle {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+._teleconsulta-room-waiting {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.5;
+}
+
+._teleconsulta-room-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  color: #28c76f;
+  font-size: 13px;
+}
+
+._teleconsulta-room-status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #28c76f;
+}
+
+._teleconsulta-room-exit {
+  margin-top: 14px;
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 6px;
+  background: transparent;
+  color: #fff;
+  font-size: 13px;
+}
+
+[dir] ._teleconsulta-room-exit {
+  border-radius: 6px;
+}
+
+@media (max-width: 767.98px) {
+  ._teleconsulta-card-body {
+    padding: 16px 16px 0;
+  }
+
+  ._teleconsulta-phase-note {
+    width: calc(100% + 32px);
+    margin-right: -16px;
+    margin-left: -16px;
+    padding: 14px 16px 16px;
+  }
+
+  ._teleconsulta-preparation {
+    gap: 10px;
+  }
+
+  ._teleconsulta-preparation-heading {
+    font-size: 15px;
+  }
+
+  ._teleconsulta-preparation-text {
+    font-size: 13px;
+  }
+
+  ._teleconsulta-preparation-bullet {
+    margin-top: 12px;
+  }
+
+  ._teleconsulta-countdown {
+    font-size: 13.5px;
+  }
+
+  ._teleconsulta-start-button {
+    width: 100%;
+    max-width: 340px;
+  }
+
+  ._teleconsulta-doctor-title {
+    font-size: 13.5px;
+  }
+
+  ._teleconsulta-instruction {
+    margin-top: 56px;
+  }
+}
+
+._page-title-image {
+  width: 30px;
+  height: 30px;
+  margin-right: 10px;
+  vertical-align: -5px;
+  border-radius: 8px;
+}
+
+._breadcrumb-image {
+  width: 16px;
+  height: 16px;
+  vertical-align: -2px;
+}

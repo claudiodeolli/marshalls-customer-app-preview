@@ -3,6 +3,7 @@
 // possibilidades por Encaminhamento até o dia e horário da consulta e depois
 // mostra todas as possibilidades também por Avulsa."
 const { test, expect } = require('@playwright/test');
+const { esperarCarregamento } = require('./helpers/esperarCarregamento');
 
 const ENCAMINHAMENTO = 'Encaminhamento';
 const AVULSA = 'Consulta avulsa';
@@ -25,15 +26,16 @@ async function lerEstagios(page) {
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/agendamentos');
+  await esperarCarregamento(page);
   await expect(page.locator('.card').first()).toBeVisible();
 });
 
-test('S1–S8 — cada origem traz a série completa de sete estágios', async ({ page }) => {
+test('S1–S8 — cada origem traz a série completa de oito estágios', async ({ page }) => {
   const cards = await lerEstagios(page);
 
   for (const origem of [ENCAMINHAMENTO, AVULSA]) {
     const serie = cards.filter(c => c.origem === origem);
-    expect(serie.length, `estágios de ${origem}`).toBe(7);
+    expect(serie.length, `estágios de ${origem}`).toBe(8);
   }
 });
 
@@ -89,20 +91,19 @@ test('S4/S5/S6 — os estágios de amanhã, horas e minutos aparecem sem Reagend
     expect(horas.temReagendar).toBe(false);
 
     const minutos = serie.filter(c => / min$/.test(c.contador));
-    expect(minutos.length, `estágios de minutos em ${origem}`).toBe(2);
+    expect(minutos.length, `estágios de minutos em ${origem}`).toBe(3);
     expect(minutos.every(c => !c.temReagendar)).toBe(true);
   }
 });
 
-test('S7 — o último estágio de cada série está liberado para entrar', async ({ page }) => {
+test('S7 — os dois últimos estágios de cada série estão liberados para entrar', async ({ page }) => {
   const cards = await lerEstagios(page);
 
   for (const origem of [ENCAMINHAMENTO, AVULSA]) {
     const serie = cards.filter(c => c.origem === origem);
-    const ultimo = serie[serie.length - 1];
-    expect(ultimo.liberado, `último estágio de ${origem}`).toBe(true);
-    // Só o último: os demais continuam bloqueados.
-    expect(serie.slice(0, -1).some(c => c.liberado)).toBe(false);
+    const liberados = serie.slice(-2);
+    expect(liberados.every(c => c.liberado), `últimos estágios de ${origem}`).toBe(true);
+    expect(serie.slice(0, -2).some(c => c.liberado)).toBe(false);
   }
 });
 

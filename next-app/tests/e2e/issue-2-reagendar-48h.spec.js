@@ -63,14 +63,17 @@ test.describe('Agendamentos', () => {
     await expect(card.getByRole('button', { name: 'Entrar no atendimento' }).first()).toBeEnabled();
   });
 
-  test('R7 — clicar no botão liberado abre o modal de anexar documentos', async ({ page }) => {
+  test('R7 — clicar no botão liberado leva direto à tela de Teleconsulta', async ({ page }) => {
     const card = page.locator('.card', { hasText: 'Lucia Ramos' });
     await card.getByRole('button', { name: 'Entrar no atendimento' }).first().click();
-    await expect(page.getByText('Deseja anexar algum arquivo para ser avaliado pelo médico', { exact: false })).toBeVisible();
+
+    await expect(page).toHaveURL(/\/schedule\/appointment$/, { timeout: 15000 });
+    await expect(page.getByTestId('teleconsulta-phase-one')).toBeVisible({ timeout: 20000 });
+    await expect(page.getByText('Deseja anexar algum arquivo para ser avaliado pelo médico', { exact: false })).toHaveCount(0);
   });
 
-  test('R11/R14 — cancelamento de Encaminhamento avisa que o encaminhamento é encerrado', async ({ page }) => {
-    const card = page.locator('.card', { hasText: 'Renata Alves' });
+  test('R11/R14 — cancelamento de Encaminhamento fora do prazo avisa que o encaminhamento é encerrado', async ({ page }) => {
+    const card = page.locator('.card', { hasText: 'Sofia Marques' });
     await card.getByRole('button', { name: 'Cancelar', exact: true }).first().click();
 
     await expect(page.getByText('o encaminhamento utilizado será encerrado', { exact: false })).toBeVisible();
@@ -155,6 +158,6 @@ test.describe('Telas de agendamento — banners de regra (R8/R9/R10)', () => {
     await expect(alert).toBeVisible();
     await expect(alert).toContainText('Importante!');
     await expect(alert).toContainText('sem perder o Encaminhamento');
-    await expect(alert).toContainText('Plantão 24h');
+    await expect(alert).toContainText('Se cancelar fora do prazo');
   });
 });

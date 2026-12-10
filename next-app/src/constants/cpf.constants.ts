@@ -1,0 +1,7 @@
+export const CPF_DIGIT_COUNT = 11;
+
+export const CPF_FIRST_CHECK_DIGIT_INDEX = 9;
+
+export const CPF_SECOND_CHECK_DIGIT_INDEX = 10;
+
+export const CPF_CHECK_DIGIT_MULTIPLIER = 10;

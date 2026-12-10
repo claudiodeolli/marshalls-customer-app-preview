@@ -1,0 +1,79 @@
+html,
+body {
+  margin: 0;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+html {
+  scroll-padding-top: 108.5px;
+}
+
+.app-content {
+  padding-bottom: 28px !important;
+}
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #aaa transparent;
+}
+
+html::-webkit-scrollbar {
+  width: 6px;
+}
+
+html::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html::-webkit-scrollbar-thumb {
+  background: #aaa;
+  border-radius: 3px;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: #aaa;
+}
+
+.header-navbar.floating-nav {
+  border-radius: 8px !important;
+}
+
+@media (max-width: 767.98px) {
+  html[dir] .header-navbar.floating-nav {
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+}
+
+@media (max-width: 575.98px) {
+  html[dir] .content.app-content {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}
+
+@media (max-width: 767.98px) {
+  html .vertical-layout {
+    min-height: 100vh !important;
+    min-height: 100svh !important;
+  }
+}
+@media (max-width: 1199.98px) {
+  .header-navbar.floating-nav {
+    border-radius: 0 !important;
+  }
+
+  .sidenav-overlay {
+    z-index: 1033 !important;
+  }
+
+  .main-menu {
+    z-index: 1040 !important;
+  }
+}

@@ -10,7 +10,8 @@ const CENARIOS = [
     nome: 'Avulsa dentro das 48 horas',
     medico: 'Camila Ferraz',
     paragrafos: [
-      'Esta consulta está a menos de 48 horas do horário agendado. Conforme informado antes da compra, se optar pelo cancelamento agora, a consulta será considerada utilizada e o valor pago não será reembolsado. Também não será possível escolher uma nova data e horário sem custo adicional.',
+      'Esta consulta está a menos de 48 horas do horário agendado. Conforme informado antes da compra, se optar pelo cancelamento agora, a consulta será considerada utilizada e o valor pago não será reembolsado.',
+      'Para agendar novamente com essa especialidade, será necessário adquirir uma nova consulta.',
     ],
   },
   {
@@ -21,11 +22,11 @@ const CENARIOS = [
     ],
   },
   {
-    nome: 'Encaminhamento',
-    medico: 'Renata Alves',
+    nome: 'Encaminhamento fora do prazo',
+    medico: 'Sofia Marques',
     paragrafos: [
-      'Ao cancelar esta consulta, o encaminhamento utilizado será encerrado e não poderá ser reutilizado.',
-      'Para agendar novamente uma consulta com esta especialidade, será necessário passar pelo Plantão 24h e obter um novo encaminhamento, caso ainda haja indicação médica.',
+      'Esta consulta está a menos de 48 horas do horário agendado. Conforme informado antes do agendamento, se optar pelo cancelamento agora, o encaminhamento utilizado será encerrado e não poderá ser reutilizado.',
+      'Para agendar novamente com essa especialidade, será necessário passar pelo Plantão 24h e obter um novo encaminhamento, caso ainda haja indicação médica.',
     ],
   },
 ];
@@ -77,7 +78,7 @@ for (const [nomeDoViewport, viewport] of [
 
       expect(emNegrito, 'os destaques do print continuam os mesmos').toEqual(
         expect.arrayContaining([
-          '48 horas do horário agendado',
+          'menos de 48 horas do horário agendado',
           'a consulta será considerada utilizada e o valor pago não será reembolsado',
         ]),
       );

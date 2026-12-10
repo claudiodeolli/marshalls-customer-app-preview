@@ -10,6 +10,7 @@
 // 0px de rolagem com ele presente. O teste que prende a #53 é o primeiro
 // abaixo, que resolve a cascata e confere QUAL declaração de min-height vence.
 const { test, expect } = require('@playwright/test');
+const { esperarCarregamento } = require('./helpers/esperarCarregamento');
 
 const TELAS_ESTATICAS = ['/plantao', '/encaminhamentos', '/meu-clube', '/canais-de-contato', '/mudar-senha'];
 
@@ -111,6 +112,7 @@ test.describe('#53 — telas estáticas não rolam no celular', () => {
     test(`#53 — ${rota} cabe na tela e abre no topo`, async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });
       await page.goto(rota);
+      await esperarCarregamento(page);
       await expect(page.locator('.card').first()).toBeVisible({ timeout: 15000 });
       await page.waitForTimeout(600);
       const m = await page.evaluate(() => ({
@@ -126,6 +128,7 @@ test.describe('#53 — telas estáticas não rolam no celular', () => {
   test('#53 — tela longa continua rolando', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/agendamentos');
+    await esperarCarregamento(page);
     await expect(page.getByRole('heading', { name: 'Agendamentos' }).first()).toBeVisible({ timeout: 15000 });
     await page.evaluate(() => window.scrollBy(0, 400));
     await page.waitForTimeout(400);

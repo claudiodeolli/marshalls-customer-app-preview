@@ -8,6 +8,7 @@
 // pediam continua exigido aqui, na forma que o modelo novo permite: barra
 // imóvel, conteúdo passando por trás, nenhuma emenda nas bordas.
 const { test, expect } = require('@playwright/test');
+const { esperarCarregamento } = require('./helpers/esperarCarregamento');
 
 // O aviso pode montar um instante depois da tela, e um clique que chega antes
 // do handler não o fecha. Por isso: dá um tempo curto para ele aparecer e
@@ -23,6 +24,7 @@ async function dispensarAvisoDeRegras(page) {
 
 async function abrirAgendamentos(page) {
   await page.goto('/agendamentos');
+  await esperarCarregamento(page);
   await expect(page.getByRole('heading', { name: 'Agendamentos' }).first()).toBeVisible({ timeout: 15000 });
   await dispensarAvisoDeRegras(page);
 }
@@ -122,9 +124,18 @@ for (const [nome, viewport] of [
       ).toBeLessThan(rolada.navbar.top);
     });
 
-    test('#47 — a película cobre a janela inteira, sem emenda nas bordas', async ({ page }) => {
+    const tituloDaPelicula = nome === 'mobile'
+      ? '#47 — no celular a curva do topo substitui a película'
+      : '#47 — a película cobre a janela inteira, sem emenda nas bordas';
+
+    test(tituloDaPelicula, async ({ page }) => {
       await abrirAgendamentos(page);
       const m = await medir(page);
+
+      if (m.larguraJanela < 768) {
+        expect(m.peliculaVisivel, 'no celular a curva do topo substitui a película').toBe(false);
+        return;
+      }
 
       expect(m.peliculaVisivel, 'a película é o efeito que ele pediu em 12/09').toBe(true);
       expect(m.peliculaPosicao).toBe('fixed');

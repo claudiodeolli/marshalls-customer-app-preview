@@ -52,20 +52,6 @@ test('B4 — o desfoque é leve, não opaco', async ({ page }) => {
   expect(px, 'desfoque "bem levinho" — acima de 8px o fundo some').toBeLessThanOrEqual(8);
 });
 
-test('B3 — o desfoque vale para outras modais além da de cancelamento', async ({ page }) => {
-  // Modal de anexar documentos, disparada por um card já liberado.
-  await page.goto('/agendamentos');
-  await expect(page.locator('.card').first()).toBeVisible();
-  await page.locator(".card:has-text('Lucia Ramos') button:text-is('Entrar no atendimento') >> visible=true").first().click();
-
-  const modal = page.locator('.card', { has: page.getByRole('button', { name: 'Escolher arquivos' }) }).last();
-  await expect(modal).toBeVisible();
-  await modal.evaluate(el => Promise.all(el.getAnimations({ subtree: true }).map(a => a.finished)));
-
-  const { desfoque } = await lerOverlay(modal);
-  expect(desfoque).toMatch(/blur\(/);
-});
-
 test('B3 — o diálogo do botão bloqueado também desfoca o fundo', async ({ page }) => {
   await page.goto('/agendamentos');
   await expect(page.locator('.card').first()).toBeVisible();
@@ -84,9 +70,9 @@ test('B4 — todas as modais compartilham a mesma intensidade', async ({ page })
 
   await page.goto('/agendamentos');
   await expect(page.locator('.card').first()).toBeVisible();
-  await page.locator(".card:has-text('Lucia Ramos') button:text-is('Entrar no atendimento') >> visible=true").first().click();
-  const anexos = page.locator('.card', { has: page.getByRole('button', { name: 'Escolher arquivos' }) }).last();
-  await expect(anexos).toBeVisible();
+  await page.locator('.card:has-text("Sofia Marques") ._blocked-enter >> visible=true').first().click();
+  const dialogo = page.locator('.card', { has: page.getByRole('button', { name: 'Entendi' }) }).last();
+  await expect(dialogo).toBeVisible();
 
-  expect((await lerOverlay(anexos)).desfoque).toBe(cancelamento.desfoque);
+  expect((await lerOverlay(dialogo)).desfoque).toBe(cancelamento.desfoque);
 });

@@ -107,6 +107,7 @@ test('Agendar Consulta só reserva espaço inferior quando a medição indica sc
   await page.goto('/schedule/calendar?referral=ref-003');
   await expect(page.getByTestId('calendario')).toBeVisible({ timeout: 15000 });
   await page.getByRole('button', { name: 'Entendi' }).click();
+  await page.waitForTimeout(400);
 
   for (const viewport of VIEWPORTS) {
     await page.setViewportSize(viewport);
@@ -149,7 +150,6 @@ test('Cadastro de cartão só reserva espaço inferior quando a medição indica
     await page.getByRole('dialog').getByRole('button', { name: 'Adquirir consulta avulsa' }).click();
     await page.getByText('Ortopedia', { exact: true }).first().click();
     await page.getByRole('button', { name: 'Escolher depois, continuar para o pagamento' }).click();
-    await page.getByRole('button', { name: 'Entendi' }).click();
     await page.getByText('Usar outro cartão', { exact: true }).click();
 
     const cardStep = page.locator('._payment-card-step');

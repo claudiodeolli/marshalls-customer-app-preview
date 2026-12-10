@@ -10,6 +10,7 @@
 // mudam com a largura do card e com o texto; o que precisa valer é o Entrar
 // centralizado e os secundários encostados nele.
 const { test, expect } = require('@playwright/test');
+const { esperarCarregamento } = require('./helpers/esperarCarregamento');
 
 // Arredondamento sub-pixel; um desalinhamento real seria de vários pixels —
 // os que ele apontou iam de 2 a 11,5.
@@ -86,13 +87,14 @@ for (const [nome, viewport] of [
 
     test.beforeEach(async ({ page }) => {
       await page.goto('/agendamentos');
+      await esperarCarregamento(page);
       await expect(page.locator('[data-testid="countdown"] >> visible=true').first())
         .toBeVisible({ timeout: 20000 });
     });
 
     test('L1/L4 — o "Entrar" fica centralizado em todos os cards', async ({ page }) => {
       const faixas = await medirFaixas(page);
-      expect(faixas.length, 'a vitrine tem 14 cards agendados').toBe(14);
+      expect(faixas.length, 'a vitrine tem 16 cards agendados').toBe(16);
 
       for (const faixa of faixas) {
         expect(
