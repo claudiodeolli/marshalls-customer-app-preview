@@ -72,7 +72,7 @@ function medirBarra(page) {
         altura: parseFloat(lift.height),
         topo: parseFloat(lift.top),
         direita: parseFloat(lift.right),
-        recorte: lift.clipPath,
+        fundo: lift.backgroundImage,
       },
       itens,
       inicio: {
@@ -84,6 +84,8 @@ function medirBarra(page) {
         moldura: {
           transformacao: getComputedStyle(badgeElement, '::before').transform,
           raio: parseFloat(getComputedStyle(badgeElement, '::before').borderTopLeftRadius),
+          borda: getComputedStyle(badgeElement, '::before').borderTopWidth,
+          sombra: getComputedStyle(badgeElement, '::before').boxShadow,
         },
       },
       janela: { largura: window.innerWidth, altura: window.innerHeight },
@@ -123,7 +125,7 @@ test.describe('barra inferior de cinco itens', () => {
     expect(m.cantoQueSobe.altura, 'altura do canto que sobe').toBeCloseTo(32, 0);
     expect(m.cantoQueSobe.topo, 'o canto sobe acima da linha da barra').toBeCloseTo(-31, 0);
     expect(m.cantoQueSobe.direita, 'o canto encosta na ponta direita').toBeCloseTo(0, 0);
-    expect(m.cantoQueSobe.recorte, 'o canto é recortado por uma curva').toContain('path(');
+    expect(m.cantoQueSobe.fundo, 'o canto é uma curva com a mesma bordinha da barra').toContain('radial-gradient');
     expect(m.rolagemHorizontal, 'a barra não cria rolagem lateral').toBeLessThanOrEqual(0);
 
     // A faixa coberta continua sendo 78,5px (73,5 + 5): é o número que as
@@ -148,15 +150,17 @@ test.describe('barra inferior de cinco itens', () => {
     }
 
     // Início elevado: a moldura é um losango de cantos arredondados (o
-    // quadrado de 54px girado 45°) sobreposto à linha reta da barra, no
+    // quadrado de 64px girado 45°) sobreposto à linha reta da barra, no
     // centro exato da janela — como no print de referência.
     const inicio = m.itens.find(i => i.rotulo === 'Início');
     expect(inicio.href).toBe('/home');
     expect(m.inicio.topo, 'o Início sobe acima da barra').toBeLessThan(m.caixa.topo - 10);
     expect(m.inicio.base, 'e continua sobreposto à barra').toBeGreaterThan(m.caixa.topo + 10);
     expect(m.inicio.centroX).toBeCloseTo(m.janela.largura / 2, 0);
-    expect(m.inicio.largura, 'a diagonal do losango').toBeCloseTo(76, 0);
-    expect(m.inicio.moldura.raio, 'o canto do losango é arredondado').toBeCloseTo(16, 0);
+    expect(m.inicio.largura, 'pedido de 10/12: o Início ficou maior').toBeCloseTo(90, 0);
+    expect(m.inicio.moldura.raio, 'o canto do losango é arredondado').toBeCloseTo(18, 0);
+    expect(m.inicio.moldura.borda, 'pedido de 10/12: o losango tem a borda fina do exemplo').toBe('1px');
+    expect(m.inicio.moldura.sombra, 'pedido de 10/12: sem sombra embaixo do Início').toBe('none');
     expect(m.inicio.moldura.transformacao, 'a moldura é o quadrado girado 45°').toContain('0.7071');
   });
 
@@ -170,35 +174,34 @@ test.describe('barra inferior de cinco itens', () => {
       '/plantao', '/meu-clube', '/home', '/canais-de-contato', '/meus-dados?source=mobile-nav',
     ]);
 
-    // No Plantão o item ativo é azul; os demais usam o roxo do texto do app e
-    // o Início, dentro da moldura, usa o cinza escuro do desenho.
+    // No Plantão o item ativo é azul e os demais, inclusive o Início, mantêm o
+    // cinza #9aa0b4 que a barra já tinha (pedido de 10/12: não mudar a cor).
     const cores = await page.locator('._mob-nav__item').evaluateAll(itens =>
       itens.map(item => getComputedStyle(item).color));
     expect(cores).toEqual([
-      'rgb(0, 82, 255)', 'rgb(94, 88, 115)', 'rgb(58, 58, 66)', 'rgb(94, 88, 115)', 'rgb(94, 88, 115)',
+      'rgb(0, 82, 255)', 'rgb(154, 160, 180)', 'rgb(154, 160, 180)', 'rgb(154, 160, 180)', 'rgb(154, 160, 180)',
     ]);
 
     await page.getByRole('link', { name: 'Início', exact: true }).click();
     await expect(page).toHaveURL(/\/home$/, { timeout: 15000 });
   });
 
-  test('no celular a Home esconde a navbar do tema e o menu abre pelo cabeçalho', async ({ page }) => {
+  test('no celular a Home usa o cabeçalho e a curva das outras telas e o menu abre pelo cabeçalho', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await abrirHome(page);
 
-    // O cabeçalho do desenho substitui a navbar do tema nesta rota: sem a
-    // faixa de 108,5px e sem o título/breadcrumb do conteúdo. A entrada da
-    // página tem uma animação de escala; a medida espera ela assentar.
-    await expect(page.locator('.header-navbar')).toBeHidden();
-    await expect.poll(async () => {
-      const caixa = await page.locator('._home-hero').boundingBox();
-      return caixa ? Math.round(caixa.y) : null;
-    }, { timeout: 5000 }).toBe(0);
+    // Pedido de 10/12: a Home mantém a curva do topo e o conteúdo dentro da
+    // área clara, igual às outras telas, então a navbar do tema volta a
+    // aparecer e o cabeçalho próprio da Home (menu + avatar) sai.
+    await expect(page.locator('.header-navbar')).toBeVisible();
+    await expect(page.locator('._home-hero__topo')).toBeHidden();
     const topo = await page.evaluate(() => ({
-      paddingDoApp: getComputedStyle(document.querySelector('.app-content')).paddingTop,
+      curva: getComputedStyle(document.querySelector('.app-content'), '::before').content,
       cabecalhoDoConteudo: getComputedStyle(document.querySelector('.content-header')).display,
+      saudacao: document.querySelector('._home-ola').getBoundingClientRect().top,
     }));
-    expect(topo.paddingDoApp, 'sem o espaço da navbar escondida').toBe('0px');
+    expect(topo.curva, 'a Home tem a curva do topo').not.toBe('none');
+    expect(topo.saudacao, 'a saudação começa abaixo da curva').toBeGreaterThan(102);
     expect(topo.cabecalhoDoConteudo, 'sem título/breadcrumb acima da Home').toBe('none');
 
     // Guarda: o menu lateral precisa começar fora da tela; senão o clique
@@ -209,7 +212,7 @@ test.describe('barra inferior de cinco itens', () => {
       return Math.round(caixa.x);
     }, { timeout: 5000 }).toBeLessThan(0);
 
-    await page.getByRole('button', { name: 'Abrir menu' }).click();
+    await page.locator('.header-navbar .menu-toggle').click();
     await expect(page.locator('body')).toHaveClass(/menu-open/, { timeout: 5000 });
 
     // O menu entra com transição; medir no mesmo quadro ainda daria -300.

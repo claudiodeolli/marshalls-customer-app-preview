@@ -87,11 +87,11 @@ export default function BookingRulesAlert({ origin, onAcknowledge }: BookingRule
               {title}
             </strong>
             {content.paragraphs.map((paragraph, paragraphIndex) => (
-              <p key={paragraphIndex} style={{ ...MODAL_TEXT, color: '#7a5c00', textAlign: 'justify' }}>
+              <p key={paragraphIndex} style={{ ...MODAL_TEXT, color: '#7a5c00' }}>
                 {withEmphasis(paragraph)}
               </p>
             ))}
-            <p style={{ ...MODAL_TEXT, color: '#7a5c00', marginBottom: 0, textAlign: 'justify' }}>
+            <p style={{ ...MODAL_TEXT, color: '#7a5c00', marginBottom: 0 }}>
               {withEmphasis(BOOKING_RULES_RECOMMENDATION)}
             </p>
             <div style={MODAL_ACTIONS}>

@@ -2,8 +2,10 @@ body:has(.app-content ._home-page) .content-header {
   display: none !important;
 }
 
-body:has(.app-content ._home-page) .app-content {
-  background: #f2f1fa;
+@media (min-width: 768px) {
+  body:has(.app-content ._home-page) .app-content {
+    background: #f2f1fa;
+  }
 }
 
 ._home-page {
@@ -300,7 +302,7 @@ body:has(.app-content ._home-page) .app-content {
   line-height: 1.2;
 }
 
-@media (max-width: 1199.98px) {
+@media (min-width: 768px) and (max-width: 1199.98px) {
   body:has(.app-content ._home-page) .header-navbar,
   body:has(.app-content ._home-page) .header-navbar-shadow {
     display: none !important;
@@ -322,6 +324,35 @@ body:has(.app-content ._home-page) .app-content {
 
   ._home-page {
     min-height: 100svh;
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* On the phone the Home uses the same header and curved content area as the
+     other screens, so its own menu button and avatar are not repeated. */
+  ._home-hero__topo {
+    display: none;
+  }
+
+  ._home-page,
+  ._home-hero {
+    background: transparent;
+  }
+
+  ._home-hero {
+    padding: 8px 4px 4px;
+  }
+
+  ._home-hero ._home-ola {
+    margin-top: 0;
+  }
+
+  ._home-corpo {
+    padding: 0;
+  }
+
+  ._home-page {
+    padding-bottom: 0;
   }
 }
 
