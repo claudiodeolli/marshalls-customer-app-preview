@@ -181,9 +181,11 @@
     overflow: visible !important;
   }
 
-  /* The curved top is the edge of the header itself: the curve stays fixed,
-     its inside is transparent and a white spread paints everything above it,
-     so content scrolling up disappears exactly along the curve. */
+  /* The curved top is the edge of the header itself: the fixed navbar hides
+     the content above it and the left corner paints white outside its curve,
+     so content scrolling up disappears exactly along the curve. Only the
+     corner carries the thin border; a border along the straight edge showed
+     as a stray horizontal line. */
   .app-content .header-navbar-shadow {
     display: none !important;
   }
@@ -197,16 +199,14 @@
     position: fixed;
     top: 70px;
     left: 0;
-    right: 0;
+    width: 40px;
     height: 32px;
     background: transparent;
     border-top: 1px solid rgba(30, 44, 80, 0.1);
     border-left: 1px solid rgba(30, 44, 80, 0.1);
     border-radius: 40px 0 0 0 / 32px 0 0 0;
-    box-shadow:
-      0 0 0 120px #fff,
-      inset 0 1px 6px rgba(28, 39, 76, 0.08);
-    clip-path: inset(-120px 0 0 0);
+    box-shadow: 0 0 0 40px #fff;
+    clip-path: inset(0);
     z-index: 11;
     pointer-events: none;
   }
