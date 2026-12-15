@@ -68,6 +68,14 @@ test.describe('mobile', () => {
     await expect(page).toHaveScreenshot('mobile-historico-rolada.png', SCREENSHOT_OPTIONS);
   });
 
+  test('/meus-dados rolada some exatamente na curva do cabeçalho', async ({ page }) => {
+    await openStableScreen(page, '/meus-dados');
+    await page.evaluate(() => window.scrollTo(0, 1150));
+    await page.waitForTimeout(400);
+
+    await expect(page).toHaveScreenshot('mobile-meus-dados-rolada.png', SCREENSHOT_OPTIONS);
+  });
+
   for (const [nome, rota, testid] of [
     ['encaminhamento', '/schedule/calendar?referral=ref-003', 'booking-rules-alert-referral'],
     ['avulsa', '/schedule/calendar?avulsaSpec=spec-003', 'booking-rules-alert-avulsa'],

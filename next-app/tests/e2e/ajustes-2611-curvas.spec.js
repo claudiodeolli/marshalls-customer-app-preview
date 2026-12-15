@@ -31,10 +31,8 @@ for (const [rota, nomeDaTela] of rotasComCurva) {
           altura: cantoDireito.height,
           fundo: cantoDireito.backgroundImage,
         },
-        faixaDaNavbar: (() => {
-          const estilo = getComputedStyle(document.querySelector('.app-content .header-navbar-shadow'));
-          return { posicao: estilo.position, fundo: estilo.backgroundColor, altura: estilo.height };
-        })(),
+        faixaDaNavbar: getComputedStyle(document.querySelector('.app-content .header-navbar-shadow')).display,
+        fundoDaCurva: topo.backgroundColor,
         posicaoDaCurva: topo.position,
         bordaDaCurva: topo.borderTopWidth,
         sombraDaNavbar: getComputedStyle(document.querySelector('.header-navbar')).boxShadow,
@@ -49,9 +47,10 @@ for (const [rota, nomeDaTela] of rotasComCurva) {
     expect(curvas.topo.raioDireito, 'o canto direito não é arredondado para baixo').toBe('0px');
     expect(curvas.topo.recorte, 'a sombra abaixo da curva fica recortada').toContain('inset(');
     expect(curvas.topo.sombra, 'a sombra acompanha a curva').not.toBe('none');
-    expect(curvas.faixaDaNavbar, 'a faixa branca fixa esconde o conteúdo que rola por trás da curva').toEqual({
-      posicao: 'fixed', fundo: 'rgb(255, 255, 255)', altura: '102px',
-    });
+    // Pedido de 15/12: ao rolar, o corte do conteúdo é a própria curva do
+    // cabeçalho, sem faixa reta embaixo dela.
+    expect(curvas.faixaDaNavbar, 'sem faixa reta cortando o conteúdo abaixo da curva').toBe('none');
+    expect(curvas.fundoDaCurva, 'o miolo da curva é vazado e o conteúdo some na linha curva').toBe('rgba(0, 0, 0, 0)');
     expect(curvas.sombraDaNavbar, 'a sombra da navbar não pode escurecer a curva').toBe('none');
     expect(parseFloat(curvas.cantoDireito.posicao), 'o canto direito começa acima da linha').toBeCloseTo(48, 0);
     expect(parseFloat(curvas.cantoDireito.direita), 'o canto direito encosta na borda').toBe(0);

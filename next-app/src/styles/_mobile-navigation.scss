@@ -181,25 +181,11 @@
     overflow: visible !important;
   }
 
-  .app-content {
-    background: linear-gradient(#fff, #fff) no-repeat;
-    background-size: 100% 97px;
-  }
-
-  /* The header, the curved top of the content and its right corner stay
-     fixed, so the drawing keeps its shape while the page scrolls under it.
-     The white band hides the content that scrolls up behind the curve. */
+  /* The curved top is the edge of the header itself: the curve stays fixed,
+     its inside is transparent and a white spread paints everything above it,
+     so content scrolling up disappears exactly along the curve. */
   .app-content .header-navbar-shadow {
-    display: block !important;
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 102px !important;
-    padding: 0 !important;
-    background: #fff !important;
-    z-index: 10 !important;
-    pointer-events: none;
+    display: none !important;
   }
 
   body:has(.app-content .content-wrapper) .header-navbar {
@@ -213,12 +199,14 @@
     left: 0;
     right: 0;
     height: 32px;
-    background: #f0f4f8;
+    background: transparent;
     border-top: 1px solid rgba(30, 44, 80, 0.1);
     border-left: 1px solid rgba(30, 44, 80, 0.1);
     border-radius: 40px 0 0 0 / 32px 0 0 0;
-    box-shadow: 0 -1px 7px rgba(28, 39, 76, 0.1);
-    clip-path: inset(-40px -40px 0 0);
+    box-shadow:
+      0 0 0 120px #fff,
+      inset 0 1px 6px rgba(28, 39, 76, 0.08);
+    clip-path: inset(-120px 0 0 0);
     z-index: 11;
     pointer-events: none;
   }

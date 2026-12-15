@@ -125,7 +125,7 @@ for (const [nome, viewport] of [
     });
 
     const tituloDaPelicula = nome === 'mobile'
-      ? '#47 — no celular a película vira a faixa branca lisa atrás da curva'
+      ? '#47 — no celular a curva do cabeçalho faz o corte, sem película'
       : '#47 — a película cobre a janela inteira, sem emenda nas bordas';
 
     test(tituloDaPelicula, async ({ page }) => {
@@ -133,8 +133,7 @@ for (const [nome, viewport] of [
       const m = await medir(page);
 
       if (m.larguraJanela < 768) {
-        expect(m.peliculaPosicao, 'a faixa fica parada atrás da curva do topo').toBe('fixed');
-        expect(m.peliculaGradiente, 'no celular a faixa é branca lisa, sem o degradê').toBe(false);
+        expect(m.peliculaVisivel, 'no celular a curva do cabeçalho é o corte do conteúdo').toBe(false);
         return;
       }
 
