@@ -7,7 +7,10 @@
   height: 73.5px;
   z-index: 1025;
   align-items: stretch;
-  padding: 0 4px;
+  padding: 0;
+  /* The same space sits between the screen edge and the first label and
+     between the two labels of each side. */
+  --mob-nav-gap: clamp(14px, 4.8vw, 24px);
 }
 
 /* The bar surface is its own layer so the centre can be cut out around the
@@ -16,7 +19,7 @@
 ._mob-nav__surface {
   position: absolute;
   inset: 0;
-  filter: drop-shadow(0 -1px 0 rgba(30, 44, 80, 0.1)) drop-shadow(0 -2px 16px rgba(0, 0, 0, 0.06));
+  filter: drop-shadow(0 -1px 0 rgba(30, 44, 80, 0.1)) drop-shadow(0 -4px 14px rgba(30, 44, 80, 0.16));
   pointer-events: none;
 }
 
@@ -26,8 +29,8 @@
   background: #fff;
   border-radius: 34px 0 0 0 / 24px 0 0 0;
   mask:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 50'%3E%3Cpath d='M0 0H5.6Q23.6 0 36.3 12.7L56 32.4Q70 46.4 84 32.4L103.7 12.7Q116.4 0 134.4 0H140Z'/%3E%3C/svg%3E")
-      50% 0 / 140px 50px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 124.6 49'%3E%3Cpath d='M0 0H2.0Q11.0 0 15.4 9.3L16.2 10.5L17.2 11.7L18.2 13.0L19.4 14.3L20.7 15.8L22.2 17.5L24.1 19.4L26.6 22.0L33.7 29.2L37.2 32.6L39.4 34.7L41.2 36.4L42.7 37.8L44.2 39.0L45.5 40.1L46.7 41.1L47.9 42.0L49.0 42.8L50.1 43.5L51.2 44.1L52.3 44.7L53.3 45.2L54.3 45.6L55.3 46.0L56.3 46.4L57.3 46.7L58.2 46.9L59.2 47.1L60.1 47.2L61.1 47.3L62.1 47.3L63.0 47.3L64.0 47.3L64.9 47.2L65.9 47.0L66.8 46.8L67.8 46.5L68.8 46.2L69.8 45.8L70.8 45.4L71.8 44.9L72.8 44.4L73.9 43.8L75.0 43.1L76.1 42.4L77.3 41.5L78.5 40.6L79.8 39.6L81.1 38.4L82.6 37.1L84.3 35.6L86.2 33.7L88.8 31.2L96.0 24.0L99.4 20.6L101.5 18.4L103.2 16.6L104.6 15.1L105.8 13.6L106.9 12.3L107.9 11.1L108.8 9.9Q113.6 0 122.6 0H124.6Z'/%3E%3C/svg%3E")
+      50% 0 / 124.6px 49px no-repeat,
     linear-gradient(#000 0 0);
   mask-composite: exclude;
 }
@@ -37,11 +40,22 @@
   flex: 1;
   min-width: 0;
   display: flex;
-  justify-content: space-evenly;
+  gap: var(--mob-nav-gap);
   align-items: stretch;
 }
 
-._mob-nav::after {
+._mob-nav__side--start {
+  justify-content: flex-start;
+  padding-left: var(--mob-nav-gap);
+}
+
+._mob-nav__side--end {
+  justify-content: flex-end;
+  padding-right: var(--mob-nav-gap);
+}
+
+/* Inside the shadowed surface, so the shadow also follows this corner. */
+._mob-nav__surface::after {
   content: '';
   position: absolute;
   top: -31px;
@@ -100,7 +114,9 @@
   position: absolute;
   top: 0;
   left: 50%;
-  transform: translate(-50%, -58px);
+  /* The line of the bar passes between the house and the word "Início":
+     the word sits inside the bar and the house stays above it. */
+  transform: translate(-50%, -49.5px);
   width: 90px;
   height: 90px;
   display: flex;
@@ -109,17 +125,28 @@
   justify-content: center;
   gap: 2px;
   z-index: 1;
+  --inicio-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 90'%3E%3Cpath d='M69.0 69.0L64.7 73.4L62.7 75.3L61.2 76.7L59.8 77.9L58.6 79.0L57.5 79.9L56.5 80.7L55.5 81.4L54.5 82.0L53.6 82.6L52.6 83.1L51.8 83.5L50.9 83.9L50.0 84.2L49.2 84.5L48.3 84.7L47.5 84.8L46.7 85.0L45.8 85.0L45.0 85.1L44.2 85.0L43.3 85.0L42.5 84.8L41.7 84.7L40.8 84.5L40.0 84.2L39.1 83.9L38.2 83.5L37.4 83.1L36.4 82.6L35.5 82.0L34.5 81.4L33.5 80.7L32.5 79.9L31.4 79.0L30.2 77.9L28.8 76.7L27.3 75.3L25.3 73.4L21.0 69.0L16.6 64.7L14.7 62.7L13.3 61.2L12.1 59.8L11.0 58.6L10.1 57.5L9.3 56.5L8.6 55.5L8.0 54.5L7.4 53.6L6.9 52.6L6.5 51.8L6.1 50.9L5.8 50.0L5.5 49.2L5.3 48.3L5.2 47.5L5.0 46.7L5.0 45.8L4.9 45.0L5.0 44.2L5.0 43.3L5.2 42.5L5.3 41.7L5.5 40.8L5.8 40.0L6.1 39.1L6.5 38.2L6.9 37.4L7.4 36.4L8.0 35.5L8.6 34.5L9.3 33.5L10.1 32.5L11.0 31.4L12.1 30.2L13.3 28.8L14.7 27.3L16.6 25.3L21.0 21.0L25.3 16.6L27.3 14.7L28.8 13.3L30.2 12.1L31.4 11.0L32.5 10.1L33.5 9.3L34.5 8.6L35.5 8.0L36.4 7.4L37.4 6.9L38.2 6.5L39.1 6.1L40.0 5.8L40.8 5.5L41.7 5.3L42.5 5.2L43.3 5.0L44.2 5.0L45.0 4.9L45.8 5.0L46.7 5.0L47.5 5.2L48.3 5.3L49.2 5.5L50.0 5.8L50.9 6.1L51.8 6.5L52.6 6.9L53.6 7.4L54.5 8.0L55.5 8.6L56.5 9.3L57.5 10.1L58.6 11.0L59.8 12.1L61.2 13.3L62.7 14.7L64.7 16.6L69.0 21.0L73.4 25.3L75.3 27.3L76.7 28.8L77.9 30.2L79.0 31.4L79.9 32.5L80.7 33.5L81.4 34.5L82.0 35.5L82.6 36.4L83.1 37.4L83.5 38.2L83.9 39.1L84.2 40.0L84.5 40.8L84.7 41.7L84.8 42.5L85.0 43.3L85.0 44.2L85.1 45.0L85.0 45.8L85.0 46.7L84.8 47.5L84.7 48.3L84.5 49.2L84.2 50.0L83.9 50.9L83.5 51.8L83.1 52.6L82.6 53.6L82.0 54.5L81.4 55.5L80.7 56.5L79.9 57.5L79.0 58.6L77.9 59.8L76.7 61.2L75.3 62.7L73.4 64.7Z'/%3E%3C/svg%3E");
+}
+
+/* The frame is a rounded diamond with slightly convex sides, like the
+   example button. Two masked layers draw it: the outer one is the thin
+   border and the inner one, 1px smaller, is the fill. */
+._mob-nav__inicio::before,
+._mob-nav__inicio::after {
+  content: '';
+  position: absolute;
+  mask: var(--inicio-shape) center / 100% 100% no-repeat;
+  z-index: -1;
 }
 
 ._mob-nav__inicio::before {
-  content: '';
-  position: absolute;
-  inset: 13px;
-  transform: rotate(45deg);
-  border-radius: 18px;
+  inset: 0;
+  background: rgba(30, 44, 80, 0.12);
+}
+
+._mob-nav__inicio::after {
+  inset: 1px;
   background: #eef0f7;
-  border: 1px solid rgba(30, 44, 80, 0.12);
-  z-index: -1;
 }
 
 ._mob-nav__item--central {
@@ -130,9 +157,9 @@
   color: #fff;
 }
 
-._mob-nav__item--central._mob-nav__item--active ._mob-nav__inicio::before {
+._mob-nav__item--central._mob-nav__item--active ._mob-nav__inicio::before,
+._mob-nav__item--central._mob-nav__item--active ._mob-nav__inicio::after {
   background: #0052ff;
-  border-color: #0052ff;
 }
 
 ._mob-nav__item--central._mob-nav__item--active svg {
@@ -219,11 +246,17 @@
     overflow: visible !important;
   }
 
+  /* The white card ends 12px above the Início diamond, so the diamond fits
+     between the card and the bar, as in the PDF mockup. */
+  ._plantao-page {
+    height: calc(100svh - 283px) !important;
+  }
+
   /* The curved top is the edge of the header itself: the fixed navbar hides
      the content above it and the left corner paints white outside its curve,
-     so content scrolling up disappears exactly along the curve. Only the
-     corner carries the thin border; a border along the straight edge showed
-     as a stray horizontal line. */
+     so content scrolling up disappears exactly along the curve. The thin
+     border runs along the curve and the straight edge up to the corner on
+     the right; it is a plain border, with no shadow under it. */
   .app-content .header-navbar-shadow {
     display: none !important;
   }
@@ -237,7 +270,7 @@
     position: fixed;
     top: 70px;
     left: 0;
-    width: 40px;
+    right: 20px;
     height: 32px;
     background: transparent;
     border-top: 1px solid rgba(30, 44, 80, 0.1);
@@ -254,7 +287,7 @@
   .app-content::after {
     content: '';
     position: fixed;
-    top: 48px;
+    top: 49px;
     right: 0;
     width: 20px;
     height: 23px;

@@ -19,6 +19,7 @@ for (const [rota, nomeDaTela] of rotasComCurva) {
         topo: {
           posicao: topo.top,
           altura: topo.height,
+          direita: topo.right,
           raioEsquerdo: topo.borderTopLeftRadius,
           raioDireito: topo.borderTopRightRadius,
           recorte: topo.clipPath,
@@ -43,6 +44,9 @@ for (const [rota, nomeDaTela] of rotasComCurva) {
     expect(parseFloat(curvas.topo.altura), 'a curva cobre só o próprio arco, sem tapar o título').toBeCloseTo(32, 0);
     expect(curvas.posicaoDaCurva, 'a curva fica parada ao rolar (pedido de 11/12)').toBe('fixed');
     expect(curvas.bordaDaCurva, 'a curva tem a bordinha fina do exemplo').toBe('1px');
+    // Call de 16/12: a bordinha segue também pela parte reta, até o canto
+    // que sobe à direita.
+    expect(parseFloat(curvas.topo.direita), 'a borda vai até o canto da direita').toBeCloseTo(20, 0);
     expect(curvas.topo.raioEsquerdo, 'o canto esquerdo avança mais que desce, como no print').toBe('40px 32px');
     expect(curvas.topo.raioDireito, 'o canto direito não é arredondado para baixo').toBe('0px');
     expect(curvas.topo.recorte, 'a sombra abaixo da curva fica recortada').toContain('inset(');
@@ -52,7 +56,7 @@ for (const [rota, nomeDaTela] of rotasComCurva) {
     expect(curvas.faixaDaNavbar, 'sem faixa reta cortando o conteúdo abaixo da curva').toBe('none');
     expect(curvas.fundoDaCurva, 'o miolo da curva é vazado e o conteúdo some na linha curva').toBe('rgba(0, 0, 0, 0)');
     expect(curvas.sombraDaNavbar, 'a sombra da navbar não pode escurecer a curva').toBe('none');
-    expect(parseFloat(curvas.cantoDireito.posicao), 'o canto direito começa acima da linha').toBeCloseTo(48, 0);
+    expect(parseFloat(curvas.cantoDireito.posicao), 'o canto direito começa acima da linha').toBeCloseTo(49, 0);
     expect(parseFloat(curvas.cantoDireito.direita), 'o canto direito encosta na borda').toBe(0);
     expect(parseFloat(curvas.cantoDireito.largura), 'largura do canto que sobe').toBeCloseTo(20, 0);
     expect(parseFloat(curvas.cantoDireito.altura), 'altura do canto que sobe').toBeCloseTo(23, 0);

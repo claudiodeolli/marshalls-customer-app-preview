@@ -33,7 +33,7 @@ function medirBarra(page) {
     const n = nav.getBoundingClientRect();
     const badgeElement = document.querySelector('._mob-nav__inicio');
     const badge = badgeElement.getBoundingClientRect();
-    const lift = getComputedStyle(nav, '::after');
+    const lift = getComputedStyle(document.querySelector('._mob-nav__surface'), '::after');
     const itens = [...nav.querySelectorAll('._mob-nav__item')].map(item => {
       const svg = item.querySelector('svg');
       const caixaSvg = svg.getBoundingClientRect();
@@ -69,19 +69,21 @@ function medirBarra(page) {
       raio: parseFloat(getComputedStyle(superficie).borderTopLeftRadius),
       raioVerticalDoCantoEsquerdo: parseFloat(getComputedStyle(superficie).borderTopLeftRadius.split(' ')[1]),
       encaixeDoInicio: getComputedStyle(superficie).maskImage,
-      lados: [...nav.querySelectorAll('._mob-nav__side')].map(lado => {
-        const caixaDoLado = lado.getBoundingClientRect();
-        const bordas = [...lado.querySelectorAll('._mob-nav__item__label')].map(rotulo => {
+      sombraDaBarra: getComputedStyle(document.querySelector('._mob-nav__surface')).filter,
+      espacosDosRotulos: (() => {
+        const textos = {};
+        nav.querySelectorAll('._mob-nav__side ._mob-nav__item__label').forEach(rotulo => {
           const faixa = document.createRange();
           faixa.selectNodeContents(rotulo);
-          const caixaDoRotulo = faixa.getBoundingClientRect();
-          return [caixaDoRotulo.left, caixaDoRotulo.right];
+          textos[rotulo.textContent.trim()] = faixa.getBoundingClientRect();
         });
-        const pontos = [caixaDoLado.left, ...bordas.flat(), caixaDoLado.right];
-        const espacos = [];
-        for (let indice = 0; indice < pontos.length; indice += 2) espacos.push(pontos[indice + 1] - pontos[indice]);
-        return espacos;
-      }),
+        return {
+          bordaAtePlantao: textos['Plantão 24h'].left,
+          plantaoAteClube: textos['Clube'].left - textos['Plantão 24h'].right,
+          suporteAtePerfil: textos['Perfil'].left - textos['Suporte'].right,
+          perfilAteBorda: window.innerWidth - textos['Perfil'].right,
+        };
+      })(),
       cantoQueSobe: {
         largura: parseFloat(lift.width),
         altura: parseFloat(lift.height),
@@ -97,11 +99,12 @@ function medirBarra(page) {
         largura: Number(badge.width.toFixed(2)),
         altura: Number(badge.height.toFixed(2)),
         moldura: {
-          transformacao: getComputedStyle(badgeElement, '::before').transform,
-          raio: parseFloat(getComputedStyle(badgeElement, '::before').borderTopLeftRadius),
-          borda: getComputedStyle(badgeElement, '::before').borderTopWidth,
+          formato: getComputedStyle(badgeElement, '::before').maskImage,
+          recuoDoFundo: getComputedStyle(badgeElement, '::after').top,
           sombra: getComputedStyle(badgeElement, '::before').boxShadow,
         },
+        casa: badgeElement.querySelector('svg').getBoundingClientRect().bottom,
+        rotuloDoInicio: badgeElement.querySelector('._mob-nav__item__label').getBoundingClientRect().top,
       },
       janela: { largura: window.innerWidth, altura: window.innerHeight },
       rolagemHorizontal: document.documentElement.scrollWidth - window.innerWidth,
@@ -164,30 +167,72 @@ test.describe('barra inferior de cinco itens', () => {
       expect(item.preenchimento, `o ícone de ${item.rotulo} é traçado`).toBe('none');
     }
 
-    // Pedido de 15/12: de cada lado do Início os itens ficam igualmente
-    // espaçados (bordas e espaço entre os rótulos iguais).
-    for (const espacos of m.lados) {
-      for (const espaco of espacos) {
-        expect(espaco, 'espaços iguais de cada lado do Início').toBeCloseTo(espacos[0], 0);
-      }
+    // Call de 16/12: do P de "Plantão 24h" até a borda esquerda, do h ao C
+    // de "Clube", do e de "Suporte" ao P de "Perfil" e do l de "Perfil" até a
+    // borda direita, a distância é a mesma.
+    const espacos = m.espacosDosRotulos;
+    for (const [trecho, espaco] of Object.entries(espacos)) {
+      expect(espaco, `espaço ${trecho} igual ao da borda esquerda`).toBeCloseTo(espacos.bordaAtePlantao, 0);
     }
+
+    // Call de 16/12: a linha de cima da barra ganha uma sombra visível, além
+    // da borda fina.
+    const sombras = m.sombraDaBarra.match(/drop-shadow\([^)]*\)[^d]*/g) ?? [];
+    expect(sombras, 'borda fina e sombra difusa').toHaveLength(2);
+    expect(m.sombraDaBarra, 'a sombra difusa tem 14px de desfoque').toContain('14px');
 
     // Pedido de 15/12: a barra tem uma curva no centro onde o Início encaixa.
     expect(m.encaixeDoInicio, 'recorte central da barra para o Início').toContain('svg');
 
-    // Início elevado: a moldura é um losango de cantos arredondados (o
-    // quadrado de 64px girado 45°) sobreposto à linha reta da barra, no
-    // centro exato da janela — como no print de referência.
+    // Início elevado: a moldura é um losango arredondado sobreposto à linha
+    // reta da barra, no centro exato da janela — como no print de referência.
     const inicio = m.itens.find(i => i.rotulo === 'Início');
     expect(inicio.href).toBe('/home');
     expect(m.inicio.topo, 'o Início sobe acima da barra').toBeLessThan(m.caixa.topo - 10);
     expect(m.inicio.base, 'e continua sobreposto à barra').toBeGreaterThan(m.caixa.topo + 10);
+    // Call de 16/12: a palavra "Início" entra na barra e a casinha fica para
+    // fora, acima da linha reta.
+    expect(m.inicio.casa, 'a casinha fica acima da linha da barra').toBeLessThanOrEqual(m.caixa.topo);
+    expect(m.inicio.rotuloDoInicio, 'a palavra Início fica dentro da barra').toBeGreaterThanOrEqual(m.caixa.topo);
     expect(m.inicio.centroX).toBeCloseTo(m.janela.largura / 2, 0);
     expect(m.inicio.largura, 'pedido de 10/12: o Início ficou maior').toBeCloseTo(90, 0);
-    expect(m.inicio.moldura.raio, 'o canto do losango é arredondado').toBeCloseTo(18, 0);
-    expect(m.inicio.moldura.borda, 'pedido de 10/12: o losango tem a borda fina do exemplo').toBe('1px');
+    // Call de 16/12: menos bicudo e mais "gordinho", como o botão do exemplo —
+    // o losango tem lados levemente curvos, desenhado por uma máscara SVG.
+    expect(m.inicio.moldura.formato, 'o losango gordinho é desenhado em SVG').toContain('svg');
+    expect(m.inicio.moldura.recuoDoFundo, 'pedido de 10/12: o losango tem a borda fina do exemplo').toBe('1px');
     expect(m.inicio.moldura.sombra, 'pedido de 10/12: sem sombra embaixo do Início').toBe('none');
-    expect(m.inicio.moldura.transformacao, 'a moldura é o quadrado girado 45°').toContain('0.7071');
+  });
+
+  test('no Plantão o quadro branco termina acima do Início', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/plantao');
+    await expect(page.locator('._mob-nav')).toBeVisible({ timeout: 20000 });
+
+    const medir = () => page.evaluate(() => {
+      const quadro = document.querySelector('._plantao-page .card').getBoundingClientRect();
+      const inicio = document.querySelector('._mob-nav__inicio').getBoundingClientRect();
+      const filhos = document.querySelector('._plantao-page .card').children;
+      const topoDoConteudo = filhos[0].getBoundingClientRect().top;
+      const baseDoConteudo = filhos[filhos.length - 1].getBoundingClientRect().bottom;
+      return {
+        baseDoQuadro: quadro.bottom,
+        pontaDoInicio: inicio.top + inicio.height / 2 - 40,
+        folgaDeCima: topoDoConteudo - quadro.top,
+        folgaDeBaixo: quadro.bottom - baseDoConteudo,
+      };
+    });
+
+    // Call de 16/12 e página 19 do PDF: o quadro encurta embaixo para o Início
+    // encaixar entre ele e a barra, com o conteúdo centralizado no quadro.
+    await expect
+      .poll(async () => {
+        const atual = await medir();
+        return Math.round(atual.pontaDoInicio - atual.baseDoQuadro);
+      }, { timeout: 10000 })
+      .toBe(12);
+    const medidas = await medir();
+    expect(medidas.pontaDoInicio - medidas.baseDoQuadro, 'folga entre o quadro e o Início').toBeCloseTo(12, 0);
+    expect(medidas.folgaDeCima, 'conteúdo centralizado no quadro').toBeCloseTo(medidas.folgaDeBaixo, 0);
   });
 
   test('os cinco itens levam às telas certas e o Início abre a Home', async ({ page }) => {
@@ -210,7 +255,7 @@ test.describe('barra inferior de cinco itens', () => {
 
     const inicioSemSelecao = await page.locator('._mob-nav__inicio').evaluate(el => ({
       icone: getComputedStyle(el).color,
-      fundo: getComputedStyle(el, '::before').backgroundColor,
+      fundo: getComputedStyle(el, '::after').backgroundColor,
     }));
     expect(inicioSemSelecao.icone, 'sem seleção a casa fica no cinza dos outros itens').toBe('rgb(154, 160, 180)');
     expect(inicioSemSelecao.fundo, 'sem seleção o losango tem fundo claro').toBe('rgb(238, 240, 247)');
@@ -221,7 +266,7 @@ test.describe('barra inferior de cinco itens', () => {
     // Pedido de 15/12: selecionado, o Início fica todo azul com a casa branca.
     await expect.poll(() => page.locator('._mob-nav__inicio').evaluate(el => ({
       icone: getComputedStyle(el).color,
-      fundo: getComputedStyle(el, '::before').backgroundColor,
+      fundo: getComputedStyle(el, '::after').backgroundColor,
     }))).toEqual({ icone: 'rgb(255, 255, 255)', fundo: 'rgb(0, 82, 255)' });
   });
 
