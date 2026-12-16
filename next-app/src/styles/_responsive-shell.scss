@@ -268,7 +268,8 @@
   .form-control:not(textarea):not(select),
   select.form-control,
   .custom-select {
-    min-height: 44px !important;
+    // Same 42px as desktop: the client asked for equal field heights on both (PDF 26/11, page 20).
+    min-height: 42px !important;
   }
 }
 

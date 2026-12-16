@@ -193,12 +193,17 @@ body:has(.app-content ._home-page) .content-header {
   color: #2c3a49;
 }
 
+// The link sits on its own row below the icon, aligned with the card's left edge, as in the client's reference.
+._home-consulta {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
 ._home-ver {
-  align-self: flex-start;
+  flex-basis: 100%;
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  margin-top: 7px;
   color: #2f6bff;
   font-size: 12.5px;
   text-decoration: none;
@@ -356,16 +361,64 @@ body:has(.app-content ._home-page) .content-header {
   }
 }
 
+/* Desktop: the greeting becomes a wide banner and the sections sit in two
+   columns. The desktop navbar already has the menu and the avatar. */
 @media (min-width: 1200px) {
-  body:has(.app-content ._home-page) .content-wrapper {
-    padding-top: 0 !important;
+  body:has(.app-content ._home-page) .app-content {
+    background: transparent;
   }
 
   ._home-page {
-    max-width: 560px;
+    max-width: 1120px;
     margin: 0 auto;
+    padding-bottom: 32px;
+    background: transparent;
+  }
+
+  ._home-hero {
+    padding: 28px 32px;
     border-radius: 18px;
-    overflow: hidden;
-    box-shadow: 0 10px 30px rgba(23, 33, 64, 0.08);
+    background: linear-gradient(100deg, #8df1e4 0%, #a7f3f4 40%, #ddf8fb 100%);
+  }
+
+  ._home-hero__topo {
+    display: none;
+  }
+
+  ._home-hero ._home-ola {
+    margin-top: 0;
+    font-size: 28px;
+  }
+
+  ._home-corpo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      'consulta encaminhamento'
+      'documentos acessos';
+    align-items: start;
+    column-gap: 24px;
+    row-gap: 8px;
+    padding: 0;
+  }
+
+  ._home-secao {
+    margin-top: 20px;
+  }
+
+  ._home-secao--consulta {
+    grid-area: consulta;
+  }
+
+  ._home-secao--encaminhamento {
+    grid-area: encaminhamento;
+  }
+
+  ._home-secao--documentos {
+    grid-area: documentos;
+  }
+
+  ._home-secao--acessos {
+    grid-area: acessos;
   }
 }

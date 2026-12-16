@@ -358,7 +358,7 @@ export default function MinhaContaPage(): ReactElement {
                 <div>
                   <p style={{ fontWeight: 700, margin: '0 0 2px', color: '#5e5873', fontSize: '15px' }}>{plan.name}</p>
                   <p
-                    style={{ color: '#6e6b7b', display: 'block', margin: '0 0 6px', fontSize: '14px', lineHeight: 1.4 }}
+                    style={{ color: '#6e6b7b', display: 'block', margin: '0 0 6px', fontSize: '16px', lineHeight: 1.4 }}
                   >
                     {plan.description}
                   </p>

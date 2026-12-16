@@ -19,7 +19,7 @@ test.describe('Voltar passo a passo', () => {
     await page.goto('/schedule/calendar');
     await expect(page.getByPlaceholder('Buscar especialidade')).toBeVisible({ timeout: 20000 });
 
-    await page.getByText('Psicologia', { exact: true }).first().click();
+    await page.getByText('Dermatologia', { exact: true }).first().click();
     await page.getByRole('button', { name: 'Adquirir consulta avulsa' }).click();
     // O que distingue a etapa de preços é a lista passar a exibir valores; o
     // título "Nossas especialidades" continua nas duas.
@@ -64,7 +64,7 @@ test.describe('Voltar passo a passo', () => {
     await page.getByRole('button', { name: '← Voltar' }).first().click();
     await expect(page.getByText('R$ 95,00')).toHaveCount(0);
 
-    await page.getByText('Psicologia', { exact: true }).first().click();
+    await page.getByText('Dermatologia', { exact: true }).first().click();
     await page.getByRole('button', { name: 'Adquirir consulta avulsa' }).click();
     await expect(page.getByText('R$ 95,00').first()).toBeVisible();
   });

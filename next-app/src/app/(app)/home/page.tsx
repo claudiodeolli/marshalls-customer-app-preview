@@ -288,7 +288,7 @@ export default function HomePage(): ReactElement {
       </header>
 
       <div className="_home-corpo">
-        <section className="_home-secao">
+        <section className="_home-secao _home-secao--consulta">
           <h2 className="_home-titulo">Sua próxima consulta</h2>
 
           {homePageData !== null && homePageData.proxima !== null ? (
@@ -311,10 +311,10 @@ export default function HomePage(): ReactElement {
                 <span className="_home-quando">
                   {homePageData.proxima.data} • {homePageData.proxima.hora}
                 </span>
-                <Link href="/agendamentos" className="_home-ver">
-                  Ver agendamento <Icon name="arrow" size={14} />
-                </Link>
               </div>
+              <Link href="/agendamentos" className="_home-ver">
+                Ver agendamento <Icon name="arrow" size={14} />
+              </Link>
             </div>
           ) : homePageData !== null ? (
             <Link href="/agendamentos" className="_home-card _home-reservado">
@@ -327,7 +327,7 @@ export default function HomePage(): ReactElement {
           ) : null}
         </section>
 
-        <section className="_home-secao">
+        <section className="_home-secao _home-secao--encaminhamento">
           <h2 className="_home-titulo">Encaminhamentos pendentes</h2>
 
           {homePageData !== null && homePageData.encaminhamento !== null ? (
@@ -353,7 +353,7 @@ export default function HomePage(): ReactElement {
         </section>
 
         {homePageData !== null && homePageData.documentos.length > 0 && (
-          <section className="_home-secao">
+          <section className="_home-secao _home-secao--documentos">
             <h2 className="_home-titulo">Documentos recentes</h2>
             <div className="_home-docs">
               {homePageData.documentos.map((document) => (
@@ -382,7 +382,7 @@ export default function HomePage(): ReactElement {
           </section>
         )}
 
-        <section className="_home-secao">
+        <section className="_home-secao _home-secao--acessos">
           <h2 className="_home-titulo">Acessos rápidos</h2>
           <div className="_home-acessos">
             {HOME_QUICK_ACCESS_ITEMS.map((quickAccessItem) => (

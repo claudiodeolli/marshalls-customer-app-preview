@@ -5,10 +5,10 @@
 const { test, expect } = require('@playwright/test');
 
 const NUTRICAO = 'Nutrição';
-// Psicologia é a referência de comparação: mesmo preço, e já se comportava
-// como o cliente espera.
-const REFERENCIA = 'Psicologia';
-const PRECO_DE_AMBAS = 'R$ 70,00';
+// Dermatologia é a referência de comparação: já se comportava como o cliente
+// espera.
+const REFERENCIA = 'Dermatologia';
+const PRECO_DA_NUTRICAO = 'R$ 70,00';
 
 async function abrirLista(page) {
   await page.goto('/schedule/calendar');
@@ -91,7 +91,7 @@ for (const [nome, viewport] of [
       await page.getByRole('button', { name: 'Adquirir consulta avulsa' }).click();
 
       await expect(
-        page.getByText(PRECO_DE_AMBAS, { exact: true }).first(),
+        page.getByText(PRECO_DA_NUTRICAO, { exact: true }).first(),
         'na lista de avulsas o preço dela aparece, como o das outras'
       ).toBeVisible();
 

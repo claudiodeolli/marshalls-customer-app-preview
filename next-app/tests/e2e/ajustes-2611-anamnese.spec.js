@@ -119,7 +119,14 @@ test.describe('regras dos passos', () => {
 
     await expect(page.getByTestId('medication-select')).toBeVisible();
     await page.getByRole('radio', { name: 'Prefiro informar durante a consulta' }).click();
+    await expect(page.getByTestId('medication-select')).toBeVisible();
+    await expect(page.getByRole('radio', { name: 'Prefiro informar durante a consulta' })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
 
+    await page.getByTestId('medication-advance').click();
+    await expect(page.getByTestId('medication-review')).toHaveCount(0);
     await expect(page.getByTestId('attachment-select-step')).toBeVisible();
   });
 
@@ -162,11 +169,14 @@ test.describe('regras dos passos', () => {
     await expect(page.getByRole('radio', { name: 'Não', exact: true })).toHaveAttribute('aria-checked', 'true');
 
     await page.getByRole('radio', { name: 'Prefiro informar durante a consulta' }).click();
+    await page.getByTestId('medication-advance').click();
     await expect(page.getByTestId('attachment-select-step')).toBeVisible();
 
     await page.getByTestId('attachment-back').click();
-    await page.getByTestId('medication-advance').click();
-    await expect(page.getByTestId('medication-review-text')).toHaveText('Prefiro informar durante a consulta');
+    await expect(page.getByRole('radio', { name: 'Prefiro informar durante a consulta' })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
   });
 
   test('medicamento Sim pede a descrição antes de confirmar', async ({ page }) => {

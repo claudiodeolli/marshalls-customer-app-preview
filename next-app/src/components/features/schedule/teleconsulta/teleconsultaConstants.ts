@@ -40,7 +40,8 @@ export const TELECONSULTA_PREPARATION_TEXTS = {
 export const TELECONSULTA_ENTRY_TEXTS = {
   doctorAvailableSuffix: 'já está aguardando você',
   doctorReady: 'Estamos prontos para iniciar sua consulta',
-  instruction: 'Clique no botão abaixo para iniciar seu atendimento',
+  instructionDesktop: 'Clique no botão abaixo para iniciar seu atendimento',
+  instructionMobile: 'Toque no botão abaixo para iniciar',
   phaseTitle: 'FASE 2 – NO HORÁRIO DA CONSULTA',
   phaseDescription:
     'No horário agendado, informamos que o médico está aguardando e o botão é habilitado para iniciar o atendimento.',

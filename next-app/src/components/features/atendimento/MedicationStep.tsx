@@ -36,14 +36,6 @@ export default function MedicationStep({
   const [description, setDescription] = useState<string>(initialDescription);
   const [view, setView] = useState<MedicationView>('select');
 
-  function selectMedication(value: string): void {
-    setChoice(value);
-
-    if (value === MEDICATION_VALUES.PREFER_TO_INFORM) {
-      onConfirm({ choice: value, description: '' });
-    }
-  }
-
   function advance(): void {
     if (!choice) {
       return;
@@ -54,16 +46,17 @@ export default function MedicationStep({
       return;
     }
 
+    if (choice === MEDICATION_VALUES.PREFER_TO_INFORM) {
+      onConfirm({ choice, description: '' });
+      return;
+    }
+
     setView('review');
   }
 
   function getReviewText(medicationChoice: string, descriptionText: string): string {
     if (medicationChoice === MEDICATION_VALUES.YES) {
       return descriptionText;
-    }
-
-    if (medicationChoice === MEDICATION_VALUES.PREFER_TO_INFORM) {
-      return MEDICATION_TEXTS.preferToInform;
     }
 
     return MEDICATION_TEXTS.noMedication;
@@ -150,7 +143,7 @@ export default function MedicationStep({
             key={option.value}
             option={option}
             isSelected={choice === option.value}
-            onSelect={selectMedication}
+            onSelect={setChoice}
           />
         ))}
       </div>

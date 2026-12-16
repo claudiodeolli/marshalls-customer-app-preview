@@ -30,7 +30,10 @@ export default function TeleconsultaEntryPhase({
         </div>
       </div>
 
-      <p className="_teleconsulta-instruction">{TELECONSULTA_ENTRY_TEXTS.instruction}</p>
+      <p className="_teleconsulta-instruction" data-testid="teleconsulta-instruction">
+        <span className="_teleconsulta-instruction-desktop">{TELECONSULTA_ENTRY_TEXTS.instructionDesktop}</span>
+        <span className="_teleconsulta-instruction-mobile">{TELECONSULTA_ENTRY_TEXTS.instructionMobile}</span>
+      </p>
 
       <button
         type="button"

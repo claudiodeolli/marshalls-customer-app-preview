@@ -42,6 +42,12 @@ async function expectLoadedLocalIcon(icon, fileName) {
   await expect.poll(() => icon.evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
 }
 
+// Texts and spacing above the button follow the desktop and mobile mockups of the client's PDF (page 8).
+const ENTRY_INSTRUCTION_BY_VIEWPORT = {
+  desktop: { text: 'Clique no botão abaixo para iniciar seu atendimento', marginTop: '44px' },
+  mobile: { text: 'Toque no botão abaixo para iniciar', marginTop: '56px' },
+};
+
 for (const [viewportName, viewport] of [
   ['desktop', { width: 1440, height: 1000 }],
   ['mobile', { width: 390, height: 844 }],
@@ -110,6 +116,11 @@ for (const [viewportName, viewport] of [
       await expect(doctorBanner).toContainText('Dr(a). Lucia Ramos já está aguardando você');
       await expect(doctorBanner).toContainText('Estamos prontos para iniciar sua consulta');
       await expectLoadedLocalIcon(page.getByTestId('teleconsulta-doctor-icon'), 'doctor-green.png');
+
+      const instruction = page.getByTestId('teleconsulta-instruction');
+      const expectedInstruction = ENTRY_INSTRUCTION_BY_VIEWPORT[viewportName];
+      await expect.poll(() => instruction.innerText()).toBe(expectedInstruction.text);
+      await expect(instruction).toHaveCSS('margin-top', expectedInstruction.marginTop);
 
       const startButton = page.getByTestId('teleconsulta-start-button');
       await expect(startButton).toHaveText('INICIAR ATENDIMENTO');

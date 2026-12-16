@@ -84,8 +84,27 @@ test.describe('Minha assinatura familiar', () => {
     await expect(logo).toHaveAttribute('src', /produto-familiar\.png$/);
     await expect.poll(() => logo.evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
     await expect(planCard.getByText('MarshallsMed Familiar')).toHaveCSS('font-weight', '700');
-    await expect(planCard.getByText('Consultas Ilimitadas + [Plantão 24h] + até 3 Dependentes')).toHaveCSS('font-size', '14px');
+    await expect(planCard.getByText('Consultas Ilimitadas + [Plantão 24h] + até 3 Dependentes')).toHaveCSS('font-size', '16px');
     await expect(planCard.getByText('R$ 89,90/mês')).toHaveCSS('color', 'rgb(115, 103, 240)');
+  });
+});
+
+// PDF 26/11, page 20: fields have the same height on desktop and mobile.
+const FIELD_HEIGHT = 42;
+
+test.describe('campos com a mesma altura no celular', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test('endereço e senha têm 42px, como no desktop', async ({ page }) => {
+    await page.goto('/meus-dados');
+    await esperarCarregamento(page);
+    const addressHeight = await page.locator('input[placeholder="00000-000"]').evaluate(element => element.getBoundingClientRect().height);
+    expect(addressHeight).toBe(FIELD_HEIGHT);
+
+    await page.goto('/mudar-senha');
+    await esperarCarregamento(page);
+    const passwordHeight = await page.locator('#current-password').evaluate(element => element.getBoundingClientRect().height);
+    expect(passwordHeight).toBe(FIELD_HEIGHT);
   });
 });
 
@@ -108,6 +127,7 @@ test.describe('Mudar senha e Canais de contato', () => {
       };
     });
     expect(passwordStyle.height).toBe(addressHeight);
+    expect(passwordStyle.height).toBe(FIELD_HEIGHT);
     expect(passwordStyle.radius).toBe('11px');
     await expect(page.getByRole('button', { name: 'Alterar senha' })).toHaveCSS('height', '34px');
 

@@ -585,20 +585,19 @@ export const mockAppointments: Appointment[] = [
   },
 ];
 
+// Same 12 specialties, names and order as the client's "Nossas especialidades" list.
 export const mockSpecialties: SpecialtyOffer[] = [
   { uuid: 'spec-001', name: 'Cardiologia', price: 95, referral: true },
-  { uuid: 'spec-002', name: 'Nutrição', price: 70, referral: true },
-  { uuid: 'spec-003', name: 'Ortopedia', price: 95, referral: true },
-  { uuid: 'spec-004', name: 'Neurologia', price: 95, referral: true },
   { uuid: 'spec-005', name: 'Dermatologia', price: 95, referral: true },
-  { uuid: 'spec-006', name: 'Psicologia', price: 70, referral: true },
-  { uuid: 'spec-007', name: 'Clínica Geral', price: 95, referral: true },
   { uuid: 'spec-008', name: 'Endocrinologia', price: 95, referral: true },
   { uuid: 'spec-009', name: 'Geriatria', price: 95, referral: true },
-  { uuid: 'spec-010', name: 'Ginecologia', price: 95, referral: true },
+  { uuid: 'spec-010', name: 'Ginecologia e Obstetrícia', price: 95, referral: true },
+  { uuid: 'spec-004', name: 'Neurologia', price: 95, referral: true },
+  { uuid: 'spec-002', name: 'Nutrição', price: 70, referral: true },
+  { uuid: 'spec-003', name: 'Ortopedia', price: 95, referral: true },
+  { uuid: 'spec-013', name: 'Otorrinolaringologia', price: 95, referral: true },
   { uuid: 'spec-011', name: 'Pediatria', price: 95, referral: true },
   { uuid: 'spec-012', name: 'Psiquiatria', price: 95, referral: true },
-  { uuid: 'spec-013', name: 'Otorrino', price: 95, referral: true },
   { uuid: 'spec-014', name: 'Urologia', price: 95, referral: true },
 ];
 

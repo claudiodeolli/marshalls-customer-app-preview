@@ -56,7 +56,6 @@ export const MEDICATION_TEXTS = {
   descriptionTitle: 'Escreva o nome e a quantidade, se lembrar',
   reviewTitle: 'Medicamento',
   noMedication: 'Não estou tomando nenhum medicamento',
-  preferToInform: 'Prefiro informar durante a consulta',
 };
 
 export const MEDICATION_OPTIONS: AttendanceFlowOption[] = [

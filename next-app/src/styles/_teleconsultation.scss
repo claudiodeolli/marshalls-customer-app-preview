@@ -87,9 +87,11 @@
 }
 
 ._teleconsulta-preparation {
+  --preparation-icon-size: 38px;
+  --preparation-gap: 14px;
   display: flex;
   align-items: flex-start;
-  gap: 14px;
+  gap: var(--preparation-gap);
   width: 100%;
   margin-top: 18px;
 }
@@ -111,7 +113,8 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  margin: 14px 0 0;
+  // Pulls the list left so each bullet sits centred under the clipboard icon, as in the client's reference.
+  margin: 14px 0 0 calc(var(--preparation-icon-size) / 2 - 4px - var(--preparation-icon-size) - var(--preparation-gap));
   padding: 0;
   list-style: none;
 }
@@ -284,12 +287,17 @@
   background: #28c76f;
 }
 
-._teleconsulta-instruction {
+// [dir] raises specificity above the theme's `[dir] p { margin-top: 0 }`, which was cancelling this spacing.
+[dir] ._teleconsulta-instruction {
   margin: 44px 0 14px;
   color: #5e5873;
   font-size: 14px;
   font-weight: 600;
   text-align: center;
+}
+
+._teleconsulta-instruction-mobile {
+  display: none;
 }
 
 ._teleconsulta-media-loading {
@@ -383,7 +391,7 @@
   }
 
   ._teleconsulta-preparation {
-    gap: 10px;
+    --preparation-gap: 10px;
   }
 
   ._teleconsulta-preparation-heading {
@@ -411,8 +419,16 @@
     font-size: 13.5px;
   }
 
-  ._teleconsulta-instruction {
+  [dir] ._teleconsulta-instruction {
     margin-top: 56px;
+  }
+
+  ._teleconsulta-instruction-desktop {
+    display: none;
+  }
+
+  ._teleconsulta-instruction-mobile {
+    display: inline;
   }
 }
 
