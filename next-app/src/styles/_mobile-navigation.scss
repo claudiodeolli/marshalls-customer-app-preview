@@ -62,15 +62,10 @@
   right: 0;
   width: 32px;
   height: 32px;
-  /* Concave corner drawn as the outside of an ellipse, so its edge can carry
-     the same thin border as the rest of the bar. */
-  background: radial-gradient(
-    ellipse 32px 30px at 0 0,
-    transparent 95%,
-    rgba(30, 44, 80, 0.1) 95%,
-    rgba(30, 44, 80, 0.1) 100%,
-    #fff 100%
-  );
+  /* Concave corner drawn as the outside of an ellipse. Its edge gets the
+     same line and shadow as the rest of the bar from the surface filter, so
+     it draws no line of its own (that doubled the edge here). */
+  background: radial-gradient(ellipse 32px 30px at 0 0, transparent calc(100% - 0.5px), #fff 100%);
   pointer-events: none;
 }
 
