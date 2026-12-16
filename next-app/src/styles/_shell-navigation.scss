@@ -190,19 +190,6 @@ img._logo-collapsed {
   overflow: hidden !important;
 }
 
-/* Desktop menu scrolls with the browser's own scrollbar, styled thin like the
-   old perfect-scrollbar rail. */
-.main-menu.menu-fixed .main-menu-content._menu-native-scroll {
-  overflow-x: hidden !important;
-  overflow-y: auto !important;
-  scrollbar-width: thin;
-  scrollbar-color: transparent transparent;
-}
-
-.main-menu.menu-fixed .main-menu-content._menu-native-scroll:hover {
-  scrollbar-color: #c9ccd4 transparent;
-}
-
 ._sb-sq {
   position: absolute;
   right: 0;
@@ -223,7 +210,10 @@ img._logo-collapsed {
   border-bottom-right-radius: 7px;
 }
 
+/* The squares sit over the top of the perfect-scrollbar rail and show only
+   while the rail does. */
 .main-menu-content:hover ~ ._sb-sq,
-.main-menu-content:focus-within ~ ._sb-sq {
+.main-menu-content.ps--scrolling-y ~ ._sb-sq,
+.main-menu-content.ps--focus ~ ._sb-sq {
   opacity: 1;
 }

@@ -1,3 +1,4 @@
+import 'perfect-scrollbar/css/perfect-scrollbar.css';
 import './globals.scss';
 import type { Metadata } from 'next';
 import type { ReactElement } from 'react';

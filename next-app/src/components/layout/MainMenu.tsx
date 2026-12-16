@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { MouseEvent, ReactElement } from 'react';
+import PerfectScrollbar from 'react-perfect-scrollbar';
 import { menuItems, plantaoItem } from '@/data/menuItems';
 import { MOBILE_LAYOUT_MAX_WIDTH_IN_PIXELS } from './layout.constants';
 import type { MainMenuIconProps, MainMenuProps, MainMenuTooltipState } from './MainMenu.interface';
@@ -295,13 +296,23 @@ export default function MainMenu({ collapsed, onOverlayClick, mobileOpen }: Main
           style={capTop !== null ? { top: capTop + MENU_CAP_EXTRA_OFFSET_IN_PIXELS } : undefined}
         />
 
-        <div
-          className={`main-menu-content${isMobile ? '' : ' _menu-native-scroll'}`}
-          onMouseOver={handleMouseOver}
-          onMouseLeave={handleMouseLeave}
-        >
-          {menuList}
-        </div>
+        {/* On the phone a plain div keeps native touch scrolling: PerfectScrollbar
+            calls preventDefault() on touch events and iOS Safari then needs two
+            taps to follow a link. */}
+        {isMobile ? (
+          <div className="main-menu-content" onMouseOver={handleMouseOver} onMouseLeave={handleMouseLeave}>
+            {menuList}
+          </div>
+        ) : (
+          <PerfectScrollbar
+            className="main-menu-content"
+            options={{ suppressScrollX: true }}
+            onMouseOver={handleMouseOver}
+            onMouseLeave={handleMouseLeave}
+          >
+            {menuList}
+          </PerfectScrollbar>
+        )}
 
         {capTop !== null && (
           <>
