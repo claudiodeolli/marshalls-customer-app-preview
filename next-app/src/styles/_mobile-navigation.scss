@@ -5,13 +5,40 @@
   left: 0;
   right: 0;
   height: 73.5px;
-  background: #fff;
-  border-radius: 34px 0 0 0 / 24px 0 0 0;
-  border: 1px solid rgba(30, 44, 80, 0.1);
-  box-shadow: 0 -2px 16px rgba(0, 0, 0, 0.06);
   z-index: 1025;
   align-items: stretch;
-  padding: 0 8px;
+  padding: 0 4px;
+}
+
+/* The bar surface is its own layer so the centre can be cut out around the
+   Início diamond. The outer layer draws the thin edge and the soft shadow,
+   which then follow the cut-out; the diamond itself stays without shadow. */
+._mob-nav__surface {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 -1px 0 rgba(30, 44, 80, 0.1)) drop-shadow(0 -2px 16px rgba(0, 0, 0, 0.06));
+  pointer-events: none;
+}
+
+._mob-nav__surface-fill {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  border-radius: 34px 0 0 0 / 24px 0 0 0;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 50'%3E%3Cpath d='M0 0H5.6Q23.6 0 36.3 12.7L56 32.4Q70 46.4 84 32.4L103.7 12.7Q116.4 0 134.4 0H140Z'/%3E%3C/svg%3E")
+      50% 0 / 140px 50px no-repeat,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+._mob-nav__side {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: stretch;
 }
 
 ._mob-nav::after {
@@ -35,8 +62,7 @@
 
 ._mob-nav__item {
   position: relative;
-  flex: 1;
-  min-width: 0;
+  flex: none;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -51,7 +77,6 @@
 }
 
 ._mob-nav__item__label {
-  width: 100%;
   text-align: center;
   white-space: nowrap;
   letter-spacing: -0.2px;
@@ -75,7 +100,7 @@
   position: absolute;
   top: 0;
   left: 50%;
-  transform: translate(-50%, -40px);
+  transform: translate(-50%, -58px);
   width: 90px;
   height: 90px;
   display: flex;
@@ -97,8 +122,21 @@
   z-index: -1;
 }
 
+._mob-nav__item--central {
+  width: 64px;
+}
+
 ._mob-nav__item--central._mob-nav__item--active ._mob-nav__inicio {
-  color: #0052ff;
+  color: #fff;
+}
+
+._mob-nav__item--central._mob-nav__item--active ._mob-nav__inicio::before {
+  background: #0052ff;
+  border-color: #0052ff;
+}
+
+._mob-nav__item--central._mob-nav__item--active svg {
+  filter: none;
 }
 
 @media (max-width: 1199.98px) {

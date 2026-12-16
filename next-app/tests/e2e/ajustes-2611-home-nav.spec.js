@@ -28,6 +28,7 @@ async function abrirHome(page, { vazio = false } = {}) {
 function medirBarra(page) {
   return page.evaluate(() => {
     const nav = document.querySelector('._mob-nav');
+    const superficie = document.querySelector('._mob-nav__surface-fill');
     if (!nav) return null;
     const n = nav.getBoundingClientRect();
     const badgeElement = document.querySelector('._mob-nav__inicio');
@@ -64,9 +65,23 @@ function medirBarra(page) {
       cantos: [
         'borderTopLeftRadius', 'borderTopRightRadius',
         'borderBottomRightRadius', 'borderBottomLeftRadius',
-      ].map(lado => parseFloat(getComputedStyle(nav)[lado])),
-      raio: parseFloat(getComputedStyle(nav).borderTopLeftRadius),
-      raioVerticalDoCantoEsquerdo: parseFloat(getComputedStyle(nav).borderTopLeftRadius.split(' ')[1]),
+      ].map(lado => parseFloat(getComputedStyle(superficie)[lado])),
+      raio: parseFloat(getComputedStyle(superficie).borderTopLeftRadius),
+      raioVerticalDoCantoEsquerdo: parseFloat(getComputedStyle(superficie).borderTopLeftRadius.split(' ')[1]),
+      encaixeDoInicio: getComputedStyle(superficie).maskImage,
+      lados: [...nav.querySelectorAll('._mob-nav__side')].map(lado => {
+        const caixaDoLado = lado.getBoundingClientRect();
+        const bordas = [...lado.querySelectorAll('._mob-nav__item__label')].map(rotulo => {
+          const faixa = document.createRange();
+          faixa.selectNodeContents(rotulo);
+          const caixaDoRotulo = faixa.getBoundingClientRect();
+          return [caixaDoRotulo.left, caixaDoRotulo.right];
+        });
+        const pontos = [caixaDoLado.left, ...bordas.flat(), caixaDoLado.right];
+        const espacos = [];
+        for (let indice = 0; indice < pontos.length; indice += 2) espacos.push(pontos[indice + 1] - pontos[indice]);
+        return espacos;
+      }),
       cantoQueSobe: {
         largura: parseFloat(lift.width),
         altura: parseFloat(lift.height),
@@ -141,13 +156,24 @@ test.describe('barra inferior de cinco itens', () => {
       expect(item.fonte, `fonte de ${item.rotulo}`).toBe('12px');
     }
 
-    // ... e os novos (presente e headset) têm a mesma espessura dos demais
-    // itens traçados, não um desenho mais grosso ou mais fino.
-    const tracados = m.itens.filter(i => ['Clube', 'Início', 'Suporte', 'Perfil'].includes(i.rotulo));
-    for (const item of tracados) {
-      expect(item.traco, `espessura do ícone de ${item.rotulo}`).toBe('2px');
+    // ... todos traçados; pedido de 15/12: Suporte e Perfil engrossam para a
+    // mesma espessura visual da cruz do Plantão e do presente do Clube.
+    const espessuras = { Clube: '2px', Início: '2px', Suporte: '2.3px', Perfil: '2.3px' };
+    for (const item of m.itens.filter(i => i.rotulo in espessuras)) {
+      expect(item.traco, `espessura do ícone de ${item.rotulo}`).toBe(espessuras[item.rotulo]);
       expect(item.preenchimento, `o ícone de ${item.rotulo} é traçado`).toBe('none');
     }
+
+    // Pedido de 15/12: de cada lado do Início os itens ficam igualmente
+    // espaçados (bordas e espaço entre os rótulos iguais).
+    for (const espacos of m.lados) {
+      for (const espaco of espacos) {
+        expect(espaco, 'espaços iguais de cada lado do Início').toBeCloseTo(espacos[0], 0);
+      }
+    }
+
+    // Pedido de 15/12: a barra tem uma curva no centro onde o Início encaixa.
+    expect(m.encaixeDoInicio, 'recorte central da barra para o Início').toContain('svg');
 
     // Início elevado: a moldura é um losango de cantos arredondados (o
     // quadrado de 64px girado 45°) sobreposto à linha reta da barra, no
@@ -182,8 +208,21 @@ test.describe('barra inferior de cinco itens', () => {
       'rgb(0, 82, 255)', 'rgb(154, 160, 180)', 'rgb(154, 160, 180)', 'rgb(154, 160, 180)', 'rgb(154, 160, 180)',
     ]);
 
+    const inicioSemSelecao = await page.locator('._mob-nav__inicio').evaluate(el => ({
+      icone: getComputedStyle(el).color,
+      fundo: getComputedStyle(el, '::before').backgroundColor,
+    }));
+    expect(inicioSemSelecao.icone, 'sem seleção a casa fica no cinza dos outros itens').toBe('rgb(154, 160, 180)');
+    expect(inicioSemSelecao.fundo, 'sem seleção o losango tem fundo claro').toBe('rgb(238, 240, 247)');
+
     await page.getByRole('link', { name: 'Início', exact: true }).click();
     await expect(page).toHaveURL(/\/home$/, { timeout: 15000 });
+
+    // Pedido de 15/12: selecionado, o Início fica todo azul com a casa branca.
+    await expect.poll(() => page.locator('._mob-nav__inicio').evaluate(el => ({
+      icone: getComputedStyle(el).color,
+      fundo: getComputedStyle(el, '::before').backgroundColor,
+    }))).toEqual({ icone: 'rgb(255, 255, 255)', fundo: 'rgb(0, 82, 255)' });
   });
 
   test('no celular a Home usa o cabeçalho e a curva das outras telas e o menu abre pelo cabeçalho', async ({ page }) => {

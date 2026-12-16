@@ -2,6 +2,8 @@ import { plantaoItem } from '@/data/menuItems';
 import type { MenuIconDefinition } from '@/models/menu.model';
 import type { MobileBottomNavigationItem } from './MobileBottomNav.interface';
 
+// Suporte and Perfil use a 2.3 stroke to match the visual weight of the
+// Plantão cross and the denser Clube gift, as the client asked on 15/12.
 // Clube, Suporte and Início come from Lucide (https://lucide.dev), the line
 // icon family of the other bottom bar icons: same 24px grid and stroke 2.
 // License: next-app/LICENSES/lucide-ISC.txt
@@ -18,7 +20,7 @@ const HEADSET_ICON: MenuIconDefinition = {
   viewBox: '0 0 24 24',
   fill: 'none',
   stroke: 'currentColor',
-  strokeWidth: '2',
+  strokeWidth: '2.3',
   inner:
     '<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>',
 };
@@ -36,7 +38,7 @@ const PROFILE_ICON: MenuIconDefinition = {
   viewBox: '0 0 24 24',
   fill: 'none',
   stroke: 'currentColor',
-  strokeWidth: '2',
+  strokeWidth: '2.3',
   inner: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
 };
 
