@@ -77,21 +77,21 @@ function medirBarra(page) {
           faixa.selectNodeContents(rotulo);
           textos[rotulo.textContent.trim()] = faixa.getBoundingClientRect();
         });
-        const caixaDoInicio = nav.querySelector('._mob-nav__inicio').getBoundingClientRect();
-        // A moldura visível do Início ocupa de 4/90 a 86/90 da caixa.
-        const molduraEsquerda = caixaDoInicio.left + (caixaDoInicio.width * 4) / 90;
-        const molduraDireita = caixaDoInicio.right - (caixaDoInicio.width * 4) / 90;
+        const centroDosIcones = {};
+        nav.querySelectorAll('._mob-nav__side ._mob-nav__item').forEach(item => {
+          const icone = item.querySelector('svg').getBoundingClientRect();
+          centroDosIcones[item.textContent.trim()] = (icone.left + icone.right) / 2;
+        });
+        const centro = window.innerWidth / 2;
         return {
-          esquerda: [
-            textos['Plantão 24h'].left,
-            textos['Clube'].left - textos['Plantão 24h'].right,
-            molduraEsquerda - textos['Clube'].right,
-          ],
-          direita: [
-            textos['Suporte'].left - molduraDireita,
-            textos['Perfil'].left - textos['Suporte'].right,
-            window.innerWidth - textos['Perfil'].right,
-          ],
+          distanciaDoCentro: {
+            plantao: centro - centroDosIcones['Plantão 24h'],
+            clube: centro - centroDosIcones['Clube'],
+            suporte: centroDosIcones['Suporte'] - centro,
+            perfil: centroDosIcones['Perfil'] - centro,
+          },
+          bordaAtePlantao: textos['Plantão 24h'].left,
+          perfilAteBorda: window.innerWidth - textos['Perfil'].right,
         };
       })(),
       cantoQueSobe: {
@@ -177,16 +177,17 @@ test.describe('barra inferior de cinco itens', () => {
       expect(item.preenchimento, `o ícone de ${item.rotulo} é traçado`).toBe('none');
     }
 
-    // Call de 17/12: com o Início no centro, cada lado divide a sobra por
-    // igual — da borda ao primeiro rótulo, entre os dois rótulos e até a
-    // moldura do Início. Os rótulos da esquerda são mais largos, então lá o
-    // espaço é menor que à direita.
-    for (const lado of ['esquerda', 'direita']) {
-      const [primeiro, ...resto] = m.espacosDosRotulos[lado];
-      for (const espaco of resto) {
-        expect(espaco, `espaços iguais do lado ${lado}`).toBeCloseTo(primeiro, 0);
-      }
-    }
+    // Call de 17/12: a barra é espelhada em volta do Início pelos ícones.
+    // Clube e Suporte ficam à mesma distância do centro, e Plantão 24h e
+    // Perfil também (74px e 146px numa tela de 390px). Nenhum rótulo encosta
+    // na borda.
+    const distancia = m.espacosDosRotulos.distanciaDoCentro;
+    expect(distancia.clube, 'Clube a 74px do centro').toBeCloseTo(74, 0);
+    expect(distancia.suporte, 'Suporte à mesma distância do centro que o Clube').toBeCloseTo(distancia.clube, 0);
+    expect(distancia.plantao, 'Plantão 24h a 146px do centro').toBeCloseTo(146, 0);
+    expect(distancia.perfil, 'Perfil à mesma distância do centro que o Plantão 24h').toBeCloseTo(distancia.plantao, 0);
+    expect(m.espacosDosRotulos.bordaAtePlantao, 'Plantão 24h não encosta na borda').toBeGreaterThan(8);
+    expect(m.espacosDosRotulos.perfilAteBorda, 'Perfil não encosta na borda').toBeGreaterThan(8);
 
     // Call de 17/12: a barra não tem borda, só a sombra enviada (as três
     // camadas do box-shadow, viradas para cima).

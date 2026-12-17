@@ -37,17 +37,41 @@
   mask-composite: exclude;
 }
 
-/* Início sits in the exact centre of the bar and each side splits its free
-   space evenly: screen edge, between the two items and up to the Início
-   frame get the same gap. The left labels are wider, so that gap is smaller
-   on the left than on the right. */
+/* The bar is mirrored around Início by the icons, not by the labels: Clube
+   and Suporte sit at the same distance from the centre, and so do Plantão
+   24h and Perfil (74px and 146px on a 390px screen, scaled with the width).
+   The labels have very different widths, so spacing them by text left
+   Suporte further from the centre than Clube. Each side ends at the Início
+   frame, 37px from the centre, which the offsets below subtract. */
 ._mob-nav__side {
   position: relative;
   flex: 1;
   min-width: 0;
-  display: flex;
-  justify-content: space-evenly;
-  align-items: stretch;
+  --mob-nav-inner-offset: 18.97vw;
+  --mob-nav-outer-offset: 37.44vw;
+}
+
+._mob-nav__side ._mob-nav__item {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  transform: translateX(-50%);
+}
+
+._mob-nav__side--start ._mob-nav__item:first-child {
+  left: calc(100% + 37px - var(--mob-nav-outer-offset));
+}
+
+._mob-nav__side--start ._mob-nav__item:last-child {
+  left: calc(100% + 37px - var(--mob-nav-inner-offset));
+}
+
+._mob-nav__side--end ._mob-nav__item:first-child {
+  left: calc(var(--mob-nav-inner-offset) - 37px);
+}
+
+._mob-nav__side--end ._mob-nav__item:last-child {
+  left: calc(var(--mob-nav-outer-offset) - 37px);
 }
 
 /* Inside the shadowed surface, so the shadow also follows this corner. */
