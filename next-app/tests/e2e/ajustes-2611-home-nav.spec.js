@@ -77,11 +77,21 @@ function medirBarra(page) {
           faixa.selectNodeContents(rotulo);
           textos[rotulo.textContent.trim()] = faixa.getBoundingClientRect();
         });
+        const caixaDoInicio = nav.querySelector('._mob-nav__inicio').getBoundingClientRect();
+        // A moldura visível do Início ocupa de 4/90 a 86/90 da caixa.
+        const molduraEsquerda = caixaDoInicio.left + (caixaDoInicio.width * 4) / 90;
+        const molduraDireita = caixaDoInicio.right - (caixaDoInicio.width * 4) / 90;
         return {
-          bordaAtePlantao: textos['Plantão 24h'].left,
-          plantaoAteClube: textos['Clube'].left - textos['Plantão 24h'].right,
-          suporteAtePerfil: textos['Perfil'].left - textos['Suporte'].right,
-          perfilAteBorda: window.innerWidth - textos['Perfil'].right,
+          esquerda: [
+            textos['Plantão 24h'].left,
+            textos['Clube'].left - textos['Plantão 24h'].right,
+            molduraEsquerda - textos['Clube'].right,
+          ],
+          direita: [
+            textos['Suporte'].left - molduraDireita,
+            textos['Perfil'].left - textos['Suporte'].right,
+            window.innerWidth - textos['Perfil'].right,
+          ],
         };
       })(),
       cantoQueSobe: {
@@ -167,19 +177,22 @@ test.describe('barra inferior de cinco itens', () => {
       expect(item.preenchimento, `o ícone de ${item.rotulo} é traçado`).toBe('none');
     }
 
-    // Call de 16/12: do P de "Plantão 24h" até a borda esquerda, do h ao C
-    // de "Clube", do e de "Suporte" ao P de "Perfil" e do l de "Perfil" até a
-    // borda direita, a distância é a mesma.
-    const espacos = m.espacosDosRotulos;
-    for (const [trecho, espaco] of Object.entries(espacos)) {
-      expect(espaco, `espaço ${trecho} igual ao da borda esquerda`).toBeCloseTo(espacos.bordaAtePlantao, 0);
+    // Call de 17/12: com o Início no centro, cada lado divide a sobra por
+    // igual — da borda ao primeiro rótulo, entre os dois rótulos e até a
+    // moldura do Início. Os rótulos da esquerda são mais largos, então lá o
+    // espaço é menor que à direita.
+    for (const lado of ['esquerda', 'direita']) {
+      const [primeiro, ...resto] = m.espacosDosRotulos[lado];
+      for (const espaco of resto) {
+        expect(espaco, `espaços iguais do lado ${lado}`).toBeCloseTo(primeiro, 0);
+      }
     }
 
-    // Call de 16/12: a linha de cima da barra ganha uma sombra visível, além
-    // da borda fina.
-    const sombras = m.sombraDaBarra.match(/drop-shadow\([^)]*\)[^d]*/g) ?? [];
-    expect(sombras, 'borda fina e sombra difusa').toHaveLength(2);
-    expect(m.sombraDaBarra, 'a sombra difusa tem 14px de desfoque').toContain('14px');
+    // Call de 17/12: a barra não tem borda, só a sombra enviada (as três
+    // camadas do box-shadow, viradas para cima).
+    const sombras = m.sombraDaBarra.match(/drop-shadow\(/g) ?? [];
+    expect(sombras, 'três camadas de sombra').toHaveLength(3);
+    expect(m.sombraDaBarra, 'sem a linha da borda').not.toContain('rgba(30, 44, 80');
 
     // Pedido de 15/12: a barra tem uma curva no centro onde o Início encaixa.
     expect(m.encaixeDoInicio, 'recorte central da barra para o Início').toContain('svg');
@@ -195,7 +208,7 @@ test.describe('barra inferior de cinco itens', () => {
     expect(m.inicio.casa, 'a casinha fica acima da linha da barra').toBeLessThanOrEqual(m.caixa.topo);
     expect(m.inicio.rotuloDoInicio, 'a palavra Início fica dentro da barra').toBeGreaterThanOrEqual(m.caixa.topo);
     expect(m.inicio.centroX).toBeCloseTo(m.janela.largura / 2, 0);
-    expect(m.inicio.largura, 'pedido de 10/12: o Início ficou maior').toBeCloseTo(90, 0);
+    expect(m.inicio.largura, 'call de 17/12: o Início volta ao tamanho anterior').toBeCloseTo(81, 0);
     // Call de 16/12: menos bicudo e mais "gordinho", como o botão do exemplo —
     // o losango tem lados levemente curvos, desenhado por uma máscara SVG.
     expect(m.inicio.moldura.formato, 'o losango gordinho é desenhado em SVG').toContain('svg');
@@ -203,35 +216,39 @@ test.describe('barra inferior de cinco itens', () => {
     expect(m.inicio.moldura.sombra, 'pedido de 10/12: sem sombra embaixo do Início').toBe('none');
   });
 
-  test('no Plantão o quadro branco termina acima do Início', async ({ page }) => {
+  test('no Plantão o quadro branco fica centralizado entre a saudação e o Início', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/plantao');
     await expect(page.locator('._mob-nav')).toBeVisible({ timeout: 20000 });
 
     const medir = () => page.evaluate(() => {
       const quadro = document.querySelector('._plantao-page .card').getBoundingClientRect();
+      const saudacao = document.querySelector('._plantao-page > h4').getBoundingClientRect();
       const inicio = document.querySelector('._mob-nav__inicio').getBoundingClientRect();
       const filhos = document.querySelector('._plantao-page .card').children;
       const topoDoConteudo = filhos[0].getBoundingClientRect().top;
       const baseDoConteudo = filhos[filhos.length - 1].getBoundingClientRect().bottom;
       return {
         baseDoQuadro: quadro.bottom,
-        pontaDoInicio: inicio.top + inicio.height / 2 - 40,
+        folgaDaSaudacao: quadro.top - saudacao.bottom,
+        // A moldura visível do Início começa 4/90 da caixa abaixo do topo dela.
+        pontaDoInicio: inicio.top + (inicio.height * 4) / 90,
         folgaDeCima: topoDoConteudo - quadro.top,
         folgaDeBaixo: quadro.bottom - baseDoConteudo,
       };
     });
 
-    // Call de 16/12 e página 19 do PDF: o quadro encurta embaixo para o Início
-    // encaixar entre ele e a barra, com o conteúdo centralizado no quadro.
+    // Call de 17/12: o quadro fica um pouco menor em cima e embaixo e
+    // centralizado, com 32px até a saudação e 32px até o Início.
     await expect
       .poll(async () => {
         const atual = await medir();
         return Math.round(atual.pontaDoInicio - atual.baseDoQuadro);
       }, { timeout: 10000 })
-      .toBe(12);
+      .toBe(32);
     const medidas = await medir();
-    expect(medidas.pontaDoInicio - medidas.baseDoQuadro, 'folga entre o quadro e o Início').toBeCloseTo(12, 0);
+    expect(medidas.pontaDoInicio - medidas.baseDoQuadro, 'folga entre o quadro e o Início').toBeCloseTo(32, 0);
+    expect(medidas.folgaDaSaudacao, 'folga entre a saudação e o quadro').toBeCloseTo(32, 0);
     expect(medidas.folgaDeCima, 'conteúdo centralizado no quadro').toBeCloseTo(medidas.folgaDeBaixo, 0);
   });
 

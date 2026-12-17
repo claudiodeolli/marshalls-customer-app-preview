@@ -30,8 +30,11 @@ for (const [rota, nomeDaTela] of rotasComCurva) {
           direita: cantoDireito.right,
           largura: cantoDireito.width,
           altura: cantoDireito.height,
-          fundo: cantoDireito.backgroundImage,
+          borda: cantoDireito.borderTopWidth,
+          recorte: cantoDireito.clipPath,
+          fundo: cantoDireito.backgroundColor,
         },
+        cantoDaNavbar: getComputedStyle(document.querySelector('.header-navbar')).borderBottomRightRadius,
         faixaDaNavbar: getComputedStyle(document.querySelector('.app-content .header-navbar-shadow')).display,
         fundoDaCurva: topo.backgroundColor,
         posicaoDaCurva: topo.position,
@@ -56,11 +59,17 @@ for (const [rota, nomeDaTela] of rotasComCurva) {
     expect(curvas.faixaDaNavbar, 'sem faixa reta cortando o conteúdo abaixo da curva').toBe('none');
     expect(curvas.fundoDaCurva, 'o miolo da curva é vazado e o conteúdo some na linha curva').toBe('rgba(0, 0, 0, 0)');
     expect(curvas.sombraDaNavbar, 'a sombra da navbar não pode escurecer a curva').toBe('none');
-    expect(parseFloat(curvas.cantoDireito.posicao), 'o canto direito começa acima da linha').toBeCloseTo(49, 0);
+    // Call de 17/12: sem borda dupla nos cantos. O canto direito é um quarto
+    // de elipse com borda de 1px, que encosta na linha reta sem sobrepor, e
+    // a própria navbar arredonda o canto, sem remendo pintado por cima.
+    expect(parseFloat(curvas.cantoDireito.posicao), 'a elipse do canto começa acima da linha').toBeCloseTo(27, 0);
     expect(parseFloat(curvas.cantoDireito.direita), 'o canto direito encosta na borda').toBe(0);
-    expect(parseFloat(curvas.cantoDireito.largura), 'largura do canto que sobe').toBeCloseTo(20, 0);
-    expect(parseFloat(curvas.cantoDireito.altura), 'altura do canto que sobe').toBeCloseTo(23, 0);
-    expect(curvas.cantoDireito.fundo, 'o canto direito é uma curva com a mesma bordinha').toContain('radial-gradient');
+    expect(parseFloat(curvas.cantoDireito.largura), 'largura da elipse do canto').toBeCloseTo(40, 0);
+    expect(parseFloat(curvas.cantoDireito.altura), 'altura da elipse do canto').toBeCloseTo(44, 0);
+    expect(curvas.cantoDireito.borda, 'o canto tem a mesma bordinha de 1px da linha reta').toBe('1px');
+    expect(curvas.cantoDireito.recorte, 'só o quarto de baixo à direita aparece').toContain('inset(50%');
+    expect(curvas.cantoDireito.fundo, 'o canto não pinta remendo sobre o conteúdo').toBe('rgba(0, 0, 0, 0)');
+    expect(curvas.cantoDaNavbar, 'a navbar arredonda o próprio canto').toBe('20px 21.4px');
   });
 }
 
