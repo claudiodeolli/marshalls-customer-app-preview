@@ -43,18 +43,9 @@ function CloseIcon(): ReactElement {
 
 function HeartbeatLine(): ReactElement {
   return (
-    <svg
-      className="_attendance-header-heartbeat"
-      viewBox="0 0 120 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M0 12h20l4-7 5 14 5-10 4 3h22l4-6 5 12 5-9 4 3h22" />
-    </svg>
+    <span className="_attendance-header-heartbeat" aria-hidden="true">
+      <span className="_attendance-header-heartbeat-wave" />
+    </span>
   );
 }
 
