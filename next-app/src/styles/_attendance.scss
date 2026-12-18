@@ -1,10 +1,10 @@
-._attachment-form-description {
+[dir] ._attachment-form-description {
   margin: 0 0 17.5px;
   color: #6e6b7b;
   font-size: 13px;
 }
 
-._attachment-form-alert {
+[dir] .alert._attachment-form-alert {
   padding: 8px 14px;
   font-size: 13px;
 }
@@ -19,17 +19,31 @@
   gap: 6px;
 }
 
+[dir] ._attachment-form-file-label {
+  margin-bottom: 0.2857rem;
+}
+
+[dir] ._attachment-form-file-label ._attachment-form-label {
+  margin-bottom: 0;
+}
+
+/* !important: the theme's read-only field background outranks these classes. */
 ._attachment-form-readonly {
-  background: #f3f2f7;
+  background: #f3f2f7 !important;
   color: #6e6b7b;
   cursor: not-allowed;
 }
 
-._attachment-form-date {
+._attachment-form-date-group {
+  margin-top: 18px;
+}
+
+.form-control._attachment-form-date {
   width: 110px;
 }
 
-._attachment-form-info-button {
+/* [dir]: the theme's [dir] button { border-radius: 0 } outranks a single class. */
+[dir] ._attachment-form-info-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -53,7 +67,7 @@
     box-shadow 0.1s;
 }
 
-._attachment-form-info-button:hover {
+[dir] ._attachment-form-info-button:hover {
   background: #d0d0d0;
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.18),
@@ -90,7 +104,6 @@
 }
 
 ._attachment-form-chosen-file-icon {
-  display: flex;
   color: #28c76f;
 }
 
@@ -130,7 +143,10 @@
   line-height: 1.6;
 }
 
-._attachment-form-clear-file {
+[dir] ._attachment-form-clear-file {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
   padding: 8px 16px;
   border: 1.5px solid #ebe9f1;
   border-radius: 24px;
@@ -143,7 +159,7 @@
 }
 
 ._attachment-form-clear-file:disabled,
-._attachment-form-back:disabled {
+[dir] ._attachment-form-back:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
@@ -166,7 +182,7 @@
   margin-top: 36px;
 }
 
-._attachment-form-back {
+[dir] ._attachment-form-back {
   padding: 10px 20px;
   border: 1.5px solid #ebe9f1;
   border-radius: 24px;
@@ -178,16 +194,13 @@
   cursor: pointer;
 }
 
-._attachment-form-submit {
+[dir] .btn._attachment-form-submit {
   padding: 11px 20px;
-  border: 1.5px solid transparent;
+  border: 0;
   border-radius: 24px;
-  background: var(--primary, #0052ff);
-  color: #fff;
   font-size: 16px;
   font-weight: 700;
   line-height: 1.5;
-  cursor: pointer;
 }
 
 ._attachment-form-submit:disabled {
@@ -197,7 +210,6 @@
 
 ._attachment-form-info-overlay {
   padding: 16px;
-  background: rgba(34, 41, 47, 0.55);
 }
 
 ._attachment-form-info-card {
@@ -240,6 +252,10 @@
   margin-bottom: 16px;
 }
 
+._attachment-form-info-group ._attachment-form-info-value {
+  line-height: 1.45;
+}
+
 ._attachment-form-info-label {
   margin-bottom: 6px;
   color: #aaa;
@@ -262,7 +278,7 @@
     white-space: nowrap;
   }
 
-  ._attachment-form-actions {
+  ._attendance-flow-card ._attachment-form-actions {
     margin-top: 26px;
   }
 }
@@ -674,8 +690,9 @@
   gap: 10px;
 }
 
-._attachment-delete-cancel,
-._attachment-delete-confirm-button {
+/* [dir]: the theme's [dir] button { border-radius: 0 } outranks a single class. */
+[dir] ._attachment-delete-cancel,
+[dir] ._attachment-delete-confirm-button {
   min-height: 44px;
   padding: 0 20px;
   border-radius: 8px;

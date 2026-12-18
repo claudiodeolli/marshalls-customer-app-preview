@@ -33,7 +33,8 @@
   position: relative;
 }
 
-._month-picker-trigger {
+/* [dir]: the theme's [dir] button { border-radius: 0 } outranks a single class. */
+[dir] ._month-picker-trigger {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -41,11 +42,11 @@
   width: 100%;
   min-height: 42px;
   padding: 0 12px;
-  border: 1px solid #d9dce5;
-  border-radius: 12px;
+  border: 1px solid #d8d6de;
+  border-radius: 11px;
   background: #fff;
-  color: #5e5873;
-  font-size: 14px;
+  color: #6e6b7b;
+  font-size: 16px;
   cursor: pointer;
 }
 
@@ -87,7 +88,7 @@
   font-weight: 700;
 }
 
-._month-picker-nav {
+[dir] ._month-picker-nav {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -102,7 +103,7 @@
   cursor: pointer;
 }
 
-._month-picker-nav:hover {
+[dir] ._month-picker-nav:hover {
   background: #f3f2f7;
 }
 
@@ -112,7 +113,7 @@
   gap: 4px;
 }
 
-._month-picker-month {
+[dir] ._month-picker-month {
   min-height: 32px;
   border: 0;
   border-radius: 8px;
@@ -122,11 +123,11 @@
   cursor: pointer;
 }
 
-._month-picker-month:hover {
+[dir] ._month-picker-month:hover {
   background: #f3f2f7;
 }
 
-._month-picker-month--selected {
+[dir] ._month-picker-month--selected {
   background: #0052ff;
   color: #fff;
 }
@@ -227,6 +228,40 @@
   margin-bottom: 14px;
 }
 
+/* Pairs of fields share a line on desktop; on the phone each field keeps its
+   own line. The grid carries the bottom margin so it still collapses with the
+   block below, as a lone field does. */
+@media (min-width: 768px) {
+  [dir] ._dependent-form ._dependent-field-pair {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 28px;
+    margin-bottom: 14px;
+  }
+
+  [dir] ._dependent-form ._dependent-field-pair > .form-group {
+    grid-column: span 6;
+    min-width: 0;
+    margin-bottom: 0;
+  }
+
+  [dir] ._dependent-form ._dependent-field-pair > ._dependent-field--3 {
+    grid-column: span 3;
+  }
+
+  [dir] ._dependent-form ._dependent-field-pair > ._dependent-field--4 {
+    grid-column: span 4;
+  }
+
+  [dir] ._dependent-form ._dependent-field-pair > ._dependent-field--8 {
+    grid-column: span 8;
+  }
+
+  [dir] ._dependent-form ._dependent-field-pair > ._dependent-field--9 {
+    grid-column: span 9;
+  }
+}
+
 ._dependent-warning {
   display: flex;
   align-items: flex-start;
@@ -313,7 +348,8 @@
   list-style: none;
 }
 
-._parentesco-select-option {
+/* [dir]: the theme's [dir] button { border-radius: 0 } outranks a single class. */
+[dir] ._parentesco-select-option {
   display: block;
   width: 100%;
   padding: 8px 10px;
@@ -326,8 +362,8 @@
   cursor: pointer;
 }
 
-._parentesco-select-option:hover,
-._parentesco-select-option--selected {
+[dir] ._parentesco-select-option:hover,
+[dir] ._parentesco-select-option--selected {
   background: #f3f2f7;
 }
 

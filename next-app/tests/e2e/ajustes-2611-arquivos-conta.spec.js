@@ -35,6 +35,14 @@ for (const [viewportName, viewport] of [
       if (await trigger.count() === 0) {
         await page.locator('._filter-card-header').click();
       }
+      // P-261218-C03: the phone opens the device's own month picker.
+      if (viewportName === 'mobile') {
+        await expect(page.getByLabel('Data de envio', { exact: true })).toHaveAttribute('type', 'month');
+        await expect(page.getByLabel('Data de envio', { exact: true })).toBeVisible();
+        await expect(trigger).toBeHidden();
+        return;
+      }
+
       await expect(trigger).toBeVisible();
       await trigger.click();
 

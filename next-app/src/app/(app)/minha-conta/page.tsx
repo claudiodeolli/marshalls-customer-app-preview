@@ -470,48 +470,50 @@ export default function MinhaContaPage(): ReactElement {
 
                 <h6 className="_dependent-form-title">Novo dependente</h6>
 
-                <div className="form-group">
-                  <label className="form-label">
-                    Nome completo <strong style={{ color: '#ea5455' }}>*</strong>
-                  </label>
-                  <input
-                    className={`form-control${dependentFieldErrors.nome === true ? ' is-invalid' : ''}`}
-                    type="text"
-                    placeholder="Nome completo"
-                    maxLength={100}
-                    value={newDependent.nome}
-                    onChange={(event) => updateDependentField('nome', event.target.value)}
-                  />
-                </div>
+                <div className="_dependent-field-pair">
+                  <div className="form-group">
+                    <label className="form-label">
+                      Nome completo <strong style={{ color: '#ea5455' }}>*</strong>
+                    </label>
+                    <input
+                      className={`form-control${dependentFieldErrors.nome === true ? ' is-invalid' : ''}`}
+                      type="text"
+                      placeholder="Nome completo"
+                      maxLength={100}
+                      value={newDependent.nome}
+                      onChange={(event) => updateDependentField('nome', event.target.value)}
+                    />
+                  </div>
 
-                <div className="form-group">
-                  <label className="form-label">
-                    Data de nascimento <strong style={{ color: '#ea5455' }}>*</strong>
-                  </label>
-                  <input
-                    className={`form-control${dependentDateError.length > 0 || dependentFieldErrors.dataNasc === true ? ' is-invalid' : ''}`}
-                    type="text"
-                    placeholder="DD/MM/AAAA"
-                    inputMode="numeric"
-                    value={newDependent.dataNasc}
-                    onChange={(event) => {
-                      const maskedDate = maskDate(event.target.value);
-                      updateDependentField('dataNasc', maskedDate);
-                      setDependentDateError('');
-                      const [, monthPart] = maskedDate.split('/');
+                  <div className="form-group">
+                    <label className="form-label">
+                      Data de nascimento <strong style={{ color: '#ea5455' }}>*</strong>
+                    </label>
+                    <input
+                      className={`form-control${dependentDateError.length > 0 || dependentFieldErrors.dataNasc === true ? ' is-invalid' : ''}`}
+                      type="text"
+                      placeholder="DD/MM/AAAA"
+                      inputMode="numeric"
+                      value={newDependent.dataNasc}
+                      onChange={(event) => {
+                        const maskedDate = maskDate(event.target.value);
+                        updateDependentField('dataNasc', maskedDate);
+                        setDependentDateError('');
+                        const [, monthPart] = maskedDate.split('/');
 
-                      if (monthPart === undefined || monthPart.length !== 2) return;
-                      if (Number(monthPart) > 12) setDependentDateError(BIRTH_DATE_MESSAGES.invalidMonth);
-                    }}
-                    onBlur={() => {
-                      if (newDependent.dataNasc.length === 0) return;
+                        if (monthPart === undefined || monthPart.length !== 2) return;
+                        if (Number(monthPart) > 12) setDependentDateError(BIRTH_DATE_MESSAGES.invalidMonth);
+                      }}
+                      onBlur={() => {
+                        if (newDependent.dataNasc.length === 0) return;
 
-                      setDependentDateError(getBirthDateError(newDependent.dataNasc));
-                    }}
-                  />
-                  {dependentDateError.length > 0 && (
-                    <div className="invalid-feedback d-block">{dependentDateError}</div>
-                  )}
+                        setDependentDateError(getBirthDateError(newDependent.dataNasc));
+                      }}
+                    />
+                    {dependentDateError.length > 0 && (
+                      <div className="invalid-feedback d-block">{dependentDateError}</div>
+                    )}
+                  </div>
                 </div>
 
                 <div className="form-group">
@@ -582,97 +584,105 @@ export default function MinhaContaPage(): ReactElement {
                   </div>
                 </div>
 
-                <div className="form-group">
-                  <label className="form-label">
-                    E-mail <strong style={{ color: '#ea5455' }}>*</strong>
-                  </label>
-                  <EmailInput
-                    className={`form-control${dependentFieldErrors.email === true ? ' is-invalid' : ''}`}
-                    placeholder="email@exemplo.com"
-                    value={newDependent.email}
-                    onChange={(value) => updateDependentField('email', value)}
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label className="form-label">
-                    Telefone <strong style={{ color: '#ea5455' }}>*</strong>
-                  </label>
-                  <div className={dependentFieldErrors.telefone === true ? '_field-invalid' : ''}>
-                    <PhoneInput
-                      countryCode={newDependent.phoneCountry}
-                      onCountryChange={(value) =>
-                        setNewDependent((currentDependent) => ({ ...currentDependent, phoneCountry: value }))
-                      }
-                      value={newDependent.telefone}
-                      onChange={(value) => updateDependentField('telefone', value)}
-                      placeholder="(00) 00000-0000"
+                <div className="_dependent-field-pair">
+                  <div className="form-group">
+                    <label className="form-label">
+                      E-mail <strong style={{ color: '#ea5455' }}>*</strong>
+                    </label>
+                    <EmailInput
+                      className={`form-control${dependentFieldErrors.email === true ? ' is-invalid' : ''}`}
+                      placeholder="email@exemplo.com"
+                      value={newDependent.email}
+                      onChange={(value) => updateDependentField('email', value)}
                     />
+                  </div>
+
+                  <div className="form-group">
+                    <label className="form-label">
+                      Telefone <strong style={{ color: '#ea5455' }}>*</strong>
+                    </label>
+                    <div className={dependentFieldErrors.telefone === true ? '_field-invalid' : ''}>
+                      <PhoneInput
+                        countryCode={newDependent.phoneCountry}
+                        onCountryChange={(value) =>
+                          setNewDependent((currentDependent) => ({ ...currentDependent, phoneCountry: value }))
+                        }
+                        value={newDependent.telefone}
+                        onChange={(value) => updateDependentField('telefone', value)}
+                        placeholder="(00) 00000-0000"
+                      />
+                    </div>
                   </div>
                 </div>
 
                 <h6 className="_dependent-form-title">Endereço</h6>
 
-                <div className="form-group">
-                  <label className="form-label">
-                    CEP <strong style={{ color: '#ea5455' }}>*</strong>
-                  </label>
-                  <input
-                    className={`form-control${dependentCepError.length > 0 || dependentFieldErrors.cep === true ? ' is-invalid' : ''}`}
-                    type="text"
-                    placeholder="00000-000"
-                    inputMode="numeric"
-                    value={newDependent.cep}
-                    onChange={(event) => handleDependentCepChange(event.target.value)}
-                    onBlur={() => {
-                      if (newDependent.cep.replace(/\D/g, '').length === 8) return;
+                <div className="_dependent-field-pair">
+                  <div className="form-group _dependent-field--4">
+                    <label className="form-label">
+                      CEP <strong style={{ color: '#ea5455' }}>*</strong>
+                    </label>
+                    <input
+                      className={`form-control${dependentCepError.length > 0 || dependentFieldErrors.cep === true ? ' is-invalid' : ''}`}
+                      type="text"
+                      placeholder="00000-000"
+                      inputMode="numeric"
+                      value={newDependent.cep}
+                      onChange={(event) => handleDependentCepChange(event.target.value)}
+                      onBlur={() => {
+                        if (newDependent.cep.replace(/\D/g, '').length === 8) return;
 
-                      setDependentCepError(CEP_NOT_FOUND_MESSAGE);
-                    }}
-                  />
-                  {dependentCepError.length > 0 && <div className="invalid-feedback d-block">{dependentCepError}</div>}
+                        setDependentCepError(CEP_NOT_FOUND_MESSAGE);
+                      }}
+                    />
+                    {dependentCepError.length > 0 && (
+                      <div className="invalid-feedback d-block">{dependentCepError}</div>
+                    )}
+                  </div>
+
+                  <div className="form-group _dependent-field--8">
+                    <label className="form-label">
+                      Rua <strong style={{ color: '#ea5455' }}>*</strong>
+                    </label>
+                    <input
+                      className={`form-control${dependentFieldErrors.rua === true ? ' is-invalid' : ''}`}
+                      type="text"
+                      placeholder="Nome da rua"
+                      maxLength={150}
+                      value={newDependent.rua}
+                      onChange={(event) => updateDependentField('rua', event.target.value)}
+                    />
+                  </div>
                 </div>
 
-                <div className="form-group">
-                  <label className="form-label">
-                    Rua <strong style={{ color: '#ea5455' }}>*</strong>
-                  </label>
-                  <input
-                    className={`form-control${dependentFieldErrors.rua === true ? ' is-invalid' : ''}`}
-                    type="text"
-                    placeholder="Nome da rua"
-                    maxLength={150}
-                    value={newDependent.rua}
-                    onChange={(event) => updateDependentField('rua', event.target.value)}
-                  />
-                </div>
+                <div className="_dependent-field-pair">
+                  <div className="form-group _dependent-field--3">
+                    <label className="form-label">
+                      Número <strong style={{ color: '#ea5455' }}>*</strong>
+                    </label>
+                    <input
+                      className={`form-control${dependentFieldErrors.numero === true ? ' is-invalid' : ''}`}
+                      type="text"
+                      placeholder="Nº"
+                      inputMode="numeric"
+                      value={newDependent.numero}
+                      onChange={(event) => updateDependentField('numero', event.target.value.replace(/\D/g, ''))}
+                    />
+                  </div>
 
-                <div className="form-group">
-                  <label className="form-label">
-                    Número <strong style={{ color: '#ea5455' }}>*</strong>
-                  </label>
-                  <input
-                    className={`form-control${dependentFieldErrors.numero === true ? ' is-invalid' : ''}`}
-                    type="text"
-                    placeholder="Nº"
-                    inputMode="numeric"
-                    value={newDependent.numero}
-                    onChange={(event) => updateDependentField('numero', event.target.value.replace(/\D/g, ''))}
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label className="form-label">Complemento</label>
-                  <input
-                    className="form-control"
-                    type="text"
-                    placeholder="Apto, sala..."
-                    maxLength={60}
-                    value={newDependent.compl}
-                    onChange={(event) =>
-                      setNewDependent((currentDependent) => ({ ...currentDependent, compl: event.target.value }))
-                    }
-                  />
+                  <div className="form-group _dependent-field--9">
+                    <label className="form-label">Complemento</label>
+                    <input
+                      className="form-control"
+                      type="text"
+                      placeholder="Apto, sala..."
+                      maxLength={60}
+                      value={newDependent.compl}
+                      onChange={(event) =>
+                        setNewDependent((currentDependent) => ({ ...currentDependent, compl: event.target.value }))
+                      }
+                    />
+                  </div>
                 </div>
 
                 <div className="form-group">
@@ -689,34 +699,36 @@ export default function MinhaContaPage(): ReactElement {
                   />
                 </div>
 
-                <div className="form-group">
-                  <label className="form-label">
-                    Cidade <strong style={{ color: '#ea5455' }}>*</strong>
-                  </label>
-                  <input
-                    className={`form-control${dependentFieldErrors.cidade === true ? ' is-invalid' : ''}`}
-                    type="text"
-                    placeholder="Sua cidade"
-                    maxLength={80}
-                    value={newDependent.cidade}
-                    onChange={(event) => updateDependentField('cidade', event.target.value)}
-                  />
-                </div>
+                <div className="_dependent-field-pair">
+                  <div className="form-group _dependent-field--8">
+                    <label className="form-label">
+                      Cidade <strong style={{ color: '#ea5455' }}>*</strong>
+                    </label>
+                    <input
+                      className={`form-control${dependentFieldErrors.cidade === true ? ' is-invalid' : ''}`}
+                      type="text"
+                      placeholder="Sua cidade"
+                      maxLength={80}
+                      value={newDependent.cidade}
+                      onChange={(event) => updateDependentField('cidade', event.target.value)}
+                    />
+                  </div>
 
-                <div className="form-group">
-                  <label className="form-label">
-                    Estado <strong style={{ color: '#ea5455' }}>*</strong>
-                  </label>
-                  <input
-                    className={`form-control${dependentFieldErrors.estado === true ? ' is-invalid' : ''}`}
-                    type="text"
-                    placeholder="UF"
-                    maxLength={2}
-                    value={newDependent.estado}
-                    onChange={(event) =>
-                      updateDependentField('estado', event.target.value.toUpperCase().replace(/[^A-Z]/g, ''))
-                    }
-                  />
+                  <div className="form-group _dependent-field--4">
+                    <label className="form-label">
+                      Estado <strong style={{ color: '#ea5455' }}>*</strong>
+                    </label>
+                    <input
+                      className={`form-control${dependentFieldErrors.estado === true ? ' is-invalid' : ''}`}
+                      type="text"
+                      placeholder="UF"
+                      maxLength={2}
+                      value={newDependent.estado}
+                      onChange={(event) =>
+                        updateDependentField('estado', event.target.value.toUpperCase().replace(/[^A-Z]/g, ''))
+                      }
+                    />
+                  </div>
                 </div>
 
                 {dependentError.length > 0 && (

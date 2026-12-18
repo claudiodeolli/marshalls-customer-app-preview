@@ -20,6 +20,21 @@ for (const [viewportName, viewport] of [
   test.describe(viewportName, () => {
     test.use({ viewport });
 
+    // P-261126-22 asks for the fields at the width of "Meus dados", which has
+    // two columns on desktop and one on the phone (P-261218-C06).
+    test('os campos têm a mesma largura dos campos de Meus dados', async ({ page }) => {
+      const readNameFieldWidth = async () =>
+        (await page.getByPlaceholder('Nome completo', { exact: true }).boundingBox()).width;
+
+      await page.goto('/meus-dados');
+      await esperarCarregamento(page);
+      const referenceWidth = await readNameFieldWidth();
+      await openDependentForm(page);
+
+      const purpleBorderWidth = 4;
+      expect(Math.abs((await readNameFieldWidth()) - referenceWidth)).toBeLessThanOrEqual(purpleBorderWidth);
+    });
+
     test('o formulário de dependentes usa o bloco roxo contínuo, aviso com bullets e 8 parentescos', async ({ page }) => {
       await openDependentForm(page);
 
@@ -66,15 +81,6 @@ for (const [viewportName, viewport] of [
         { height: '34px', fontSize: '15.5px' },
         { height: '34px', fontSize: '15.5px' },
       ]);
-
-      const widths = await form.evaluate(element => {
-        const input = element.querySelector('input[placeholder="Nome completo"]');
-        return {
-          input: input.getBoundingClientRect().width,
-          form: element.getBoundingClientRect().width,
-        };
-      });
-      expect(widths.input / widths.form).toBeGreaterThan(0.9);
 
       await page.getByTestId('parentesco-trigger').click();
       await expect(page.getByTestId('parentesco-menu')).toBeVisible();

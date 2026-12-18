@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 const { esperarCarregamento } = require('./helpers/esperarCarregamento');
 
-const DESKTOP_VIEWPORT = { width: 1440, height: 900, hasTouch: false, isMobile: false };
+const DESKTOP_VIEWPORT = { viewport: { width: 1440, height: 900 }, hasTouch: false, isMobile: false };
 
 async function openHistoryPage(page) {
   await page.goto('/historico');

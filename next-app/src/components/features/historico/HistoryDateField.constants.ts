@@ -16,3 +16,5 @@ export const MONTH_LABELS: string[] = [
 ];
 
 export const CALENDAR_CELL_COUNT = 42;
+
+export const EMPTY_DATE_LABEL = 'dd/mm/aaaa';

@@ -228,7 +228,7 @@ export default function AttachmentForm({
         {fileError && <small className="_attachment-form-file-error">{fileError}</small>}
       </div>
 
-      <div className="form-group">
+      <div className="form-group _attachment-form-date-group">
         <label className="form-label _attachment-form-label" htmlFor="attachment-form-date">
           Data de envio
         </label>
@@ -253,7 +253,7 @@ export default function AttachmentForm({
         </button>
         <button
           type="button"
-          className="_attachment-form-submit"
+          className="btn btn-primary _attachment-form-submit"
           data-testid="attachment-form-submit"
           disabled={isSubmitting}
           onClick={handleSubmit}
@@ -266,7 +266,7 @@ export default function AttachmentForm({
         <ModalPortal>
           <div
             className="_attachment-form-info-overlay"
-            style={{ ...MODAL_OVERLAY, zIndex: 10006 }}
+            style={{ ...MODAL_OVERLAY, zIndex: 10006, background: 'rgba(34, 41, 47, 0.55)' }}
             onClick={() => setIsInfoModalOpen(false)}
           >
             <div className="_attachment-form-info-card _modal-enter" onClick={(event) => event.stopPropagation()}>
