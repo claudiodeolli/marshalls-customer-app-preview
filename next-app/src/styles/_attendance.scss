@@ -334,7 +334,9 @@
   width: 32px;
   height: 32px;
   border: 0;
-  border-radius: 50%;
+  /* !important: the theme's [dir] button { border-radius: 0 } outranks a
+     single class and left this button square. */
+  border-radius: 50% !important;
   background: transparent;
   color: #fff;
   cursor: pointer;
@@ -435,7 +437,9 @@
   width: 100%;
   padding: 5px 6px;
   border: 0;
-  border-radius: 6px;
+  /* !important: the theme's [dir] button { border-radius: 0 } outranks a
+     single class and left this button square. */
+  border-radius: 6px !important;
   background: transparent;
   color: #4a2a85;
   font-size: 14px;
@@ -526,7 +530,9 @@
   min-height: 44px;
   padding: 0 20px;
   border: 0;
-  border-radius: 10px;
+  /* !important: the theme's [dir] button { border-radius: 0 } outranks a
+     single class and left this button square. */
+  border-radius: 10px !important;
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;

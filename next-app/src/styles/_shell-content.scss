@@ -67,7 +67,9 @@
 ._agend-tz-help {
   width: 18px;
   height: 18px;
-  border-radius: 50%;
+  /* !important: the theme's [dir] button { border-radius: 0 } outranks a
+     single class and left this button square. */
+  border-radius: 50% !important;
   background: #e8e8e8;
   color: #555;
   font-size: 11px;

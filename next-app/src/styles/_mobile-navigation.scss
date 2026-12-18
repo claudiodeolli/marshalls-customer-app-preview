@@ -84,8 +84,10 @@
   height: 32px;
   /* Concave corner drawn as the outside of an ellipse. Its edge gets the
      same line and shadow as the rest of the bar from the surface filter, so
-     it draws no line of its own (that doubled the edge here). */
-  background: radial-gradient(ellipse 32px 30px at 0 0, transparent calc(100% - 0.5px), #fff 100%);
+     it draws no line of its own (that doubled the edge here). The ellipse
+     ends exactly on the top of the bar (31px down), so the curve meets the
+     straight edge without a step. */
+  background: radial-gradient(ellipse 32px 31px at 0 0, transparent calc(100% - 0.5px), #fff 100%);
   pointer-events: none;
 }
 
@@ -282,10 +284,20 @@
   }
 
   /* The header's own bottom-right corner is rounded, so content scrolling
-     under it shows through the corner instead of a painted patch. */
+     under it shows through the corner instead of a painted patch. Its height
+     is fixed so its curve falls exactly under the corner line below: left to
+     the content it came out fractional (70.4px, varying with the phone's font
+     rendering), and the two curves showed as a doubled line. */
   body:has(.app-content .content-wrapper) .header-navbar {
+    height: 71px;
     box-shadow: none;
-    border-bottom-right-radius: 20px 21.4px !important;
+    border-bottom-right-radius: 20px 22px !important;
+  }
+
+  /* The closed side menu waits off-screen at the left; its shadow fell on
+     the left edge and darkened the left curve. */
+  body:not(.menu-open) .main-menu {
+    box-shadow: none !important;
   }
 
   .app-content::before {
@@ -295,14 +307,17 @@
     left: 0;
     right: 20px;
     height: 32px;
-    border-top: 1px solid rgba(30, 44, 80, 0.1);
-    border-left: 1px solid rgba(30, 44, 80, 0.1);
+    /* One solid colour (the tone the straight edge always had over the page)
+       so the line reads the same over the white header and over the page. */
+    border-top: 1px solid #dadfe6;
+    border-left: 1px solid #dadfe6;
     border-radius: 40px 0 0 0 / 32px 0 0 0;
     /* White outside the left curve. The shadow stops 1px above the bottom
        edge: ending exactly on it left a faint seam there on phone screens. */
     box-shadow: 0 -41px 0 40px #fff;
     clip-path: inset(0);
-    z-index: 11;
+    /* Above the header, whose last pixel row holds this border. */
+    z-index: 13;
     pointer-events: none;
   }
 
@@ -316,7 +331,7 @@
     right: 0;
     width: 40px;
     height: 44px;
-    border: 1px solid rgba(30, 44, 80, 0.1);
+    border: 1px solid #dadfe6;
     border-radius: 50%;
     clip-path: inset(50% 0 0 50%);
     z-index: 13;

@@ -31,10 +31,14 @@ for (const [rota, nomeDaTela] of rotasComCurva) {
           largura: cantoDireito.width,
           altura: cantoDireito.height,
           borda: cantoDireito.borderTopWidth,
+          corDaBorda: cantoDireito.borderTopColor,
           recorte: cantoDireito.clipPath,
           fundo: cantoDireito.backgroundColor,
         },
         cantoDaNavbar: getComputedStyle(document.querySelector('.header-navbar')).borderBottomRightRadius,
+        alturaDaNavbar: document.querySelector('.header-navbar').getBoundingClientRect().height,
+        corDaBordaDaCurva: topo.borderTopColor,
+        sombraDoMenuFechado: getComputedStyle(document.querySelector('.main-menu')).boxShadow,
         faixaDaNavbar: getComputedStyle(document.querySelector('.app-content .header-navbar-shadow')).display,
         fundoDaCurva: topo.backgroundColor,
         posicaoDaCurva: topo.position,
@@ -69,7 +73,15 @@ for (const [rota, nomeDaTela] of rotasComCurva) {
     expect(curvas.cantoDireito.borda, 'o canto tem a mesma bordinha de 1px da linha reta').toBe('1px');
     expect(curvas.cantoDireito.recorte, 'só o quarto de baixo à direita aparece').toContain('inset(50%');
     expect(curvas.cantoDireito.fundo, 'o canto não pinta remendo sobre o conteúdo').toBe('rgba(0, 0, 0, 0)');
-    expect(curvas.cantoDaNavbar, 'a navbar arredonda o próprio canto').toBe('20px 21.4px');
+    // Relato de 17/12 à noite: os cantos de cima ainda pareciam mais fortes.
+    // A navbar tem altura fixa e a mesma curva da elipse, para as duas curvas
+    // coincidirem; a linha é de uma cor sólida só, igual em toda a borda; e o
+    // menu lateral fechado não joga sombra no canto esquerdo.
+    expect(curvas.cantoDaNavbar, 'a navbar arredonda o canto igual à elipse').toBe('20px 22px');
+    expect(curvas.alturaDaNavbar, 'a navbar termina onde termina a elipse do canto').toBe(71);
+    expect(curvas.cantoDireito.corDaBorda, 'a linha do canto tem a mesma cor da linha reta').toBe(curvas.corDaBordaDaCurva);
+    expect(curvas.corDaBordaDaCurva, 'a linha é de cor sólida, sem transparência').toBe('rgb(218, 223, 230)');
+    expect(curvas.sombraDoMenuFechado, 'o menu fechado não sombreia o canto esquerdo').toBe('none');
   });
 }
 
