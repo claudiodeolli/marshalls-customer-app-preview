@@ -5,7 +5,8 @@
   "type": "module",
   "description": "Ferramenta local, sob demanda, para o comando /whatsapp-issues: puxa mensagens novas do WhatsApp do cliente e devolve um JSON pronto pra virar issue no GitHub. Não é parte do app Next.js — não roda em produção, não é implantada em lugar nenhum.",
   "scripts": {
-    "fetch": "node fetchNewMessages.mjs"
+    "fetch": "node fetchNewMessages.mjs && node arquivarConversa.mjs",
+    "arquivar": "node arquivarConversa.mjs"
   },
   "dependencies": {
     "@hapi/boom": "^10.0.1",

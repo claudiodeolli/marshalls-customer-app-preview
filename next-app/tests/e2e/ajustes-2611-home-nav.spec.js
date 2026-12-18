@@ -83,7 +83,12 @@ function medirBarra(page) {
           centroDosIcones[item.textContent.trim()] = (icone.left + icone.right) / 2;
         });
         const centro = window.innerWidth / 2;
+        const molduraDoInicio = nav.querySelector('._mob-nav__item--central').getBoundingClientRect();
         return {
+          plantaoAteClube: textos['Clube'].left - textos['Plantão 24h'].right,
+          clubeAteInicio: molduraDoInicio.left - textos['Clube'].right,
+          inicioAteSuporte: textos['Suporte'].left - molduraDoInicio.right,
+          suporteAtePerfil: textos['Perfil'].left - textos['Suporte'].right,
           distanciaDoCentro: {
             plantao: centro - centroDosIcones['Plantão 24h'],
             clube: centro - centroDosIcones['Clube'],
@@ -177,15 +182,18 @@ test.describe('barra inferior de cinco itens', () => {
       expect(item.preenchimento, `o ícone de ${item.rotulo} é traçado`).toBe('none');
     }
 
-    // Call de 17/12: a barra é espelhada em volta do Início pelos ícones.
-    // Clube e Suporte ficam à mesma distância do centro, e Plantão 24h e
-    // Perfil também (74px e 146px numa tela de 390px). Nenhum rótulo encosta
-    // na borda.
-    const distancia = m.espacosDosRotulos.distanciaDoCentro;
-    expect(distancia.clube, 'Clube a 74px do centro').toBeCloseTo(74, 0);
-    expect(distancia.suporte, 'Suporte à mesma distância do centro que o Clube').toBeCloseTo(distancia.clube, 0);
-    expect(distancia.plantao, 'Plantão 24h a 146px do centro').toBeCloseTo(146, 0);
-    expect(distancia.perfil, 'Perfil à mesma distância do centro que o Plantão 24h').toBeCloseTo(distancia.plantao, 0);
+    // WhatsApp de 17/12 (P-261217-W05, opção (a)): a barra é centralizada
+    // pelas pontas dos textos. Plantão 24h e Perfil ficam à mesma distância
+    // das bordas, e Clube e Suporte à mesma distância do Início. O lado
+    // esquerdo divide a sobra em três espaços iguais; o direito usa o mesmo
+    // espaço na borda e junto ao Início.
+    const espacos = m.espacosDosRotulos;
+    expect(espacos.perfilAteBorda, 'Perfil à mesma distância da borda que o Plantão 24h').toBeCloseTo(espacos.bordaAtePlantao, 0);
+    expect(espacos.inicioAteSuporte, 'Suporte à mesma distância do Início que o Clube').toBeCloseTo(espacos.clubeAteInicio, 0);
+    expect(espacos.plantaoAteClube, 'espaços iguais no lado esquerdo').toBeCloseTo(espacos.bordaAtePlantao, 0);
+    expect(espacos.clubeAteInicio, 'espaços iguais no lado esquerdo').toBeCloseTo(espacos.bordaAtePlantao, 0);
+    expect(espacos.bordaAtePlantao, 'em 390px o espaço é de 17,4px').toBeCloseTo(17.4, 0);
+    expect(espacos.suporteAtePerfil, 'a sobra do lado direito fica entre Suporte e Perfil').toBeGreaterThan(espacos.bordaAtePlantao);
     expect(m.espacosDosRotulos.bordaAtePlantao, 'Plantão 24h não encosta na borda').toBeGreaterThan(8);
     expect(m.espacosDosRotulos.perfilAteBorda, 'Perfil não encosta na borda').toBeGreaterThan(8);
 
@@ -209,7 +217,7 @@ test.describe('barra inferior de cinco itens', () => {
     expect(m.inicio.casa, 'a casinha fica acima da linha da barra').toBeLessThanOrEqual(m.caixa.topo);
     expect(m.inicio.rotuloDoInicio, 'a palavra Início fica dentro da barra').toBeGreaterThanOrEqual(m.caixa.topo);
     expect(m.inicio.centroX).toBeCloseTo(m.janela.largura / 2, 0);
-    expect(m.inicio.largura, 'call de 17/12: o Início volta ao tamanho anterior').toBeCloseTo(81, 0);
+    expect(m.inicio.largura, 'WhatsApp de 17/12: o Início fica 2px menor').toBeCloseTo(79, 0);
     // Call de 16/12: menos bicudo e mais "gordinho", como o botão do exemplo —
     // o losango tem lados levemente curvos, desenhado por uma máscara SVG.
     expect(m.inicio.moldura.formato, 'o losango gordinho é desenhado em SVG').toContain('svg');

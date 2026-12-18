@@ -7,6 +7,6 @@ export interface SlotChoiceModalProps {
   onAgendarDepois: () => void;
   mensagem?: ReactNode;
   rotuloPrimario?: string;
-  rotuloSecundario?: string;
+  rotuloSecundario?: ReactNode;
   testId?: string;
 }

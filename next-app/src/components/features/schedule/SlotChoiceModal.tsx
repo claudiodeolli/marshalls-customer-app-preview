@@ -17,7 +17,12 @@ export default function SlotChoiceModal({
     </>
   ),
   rotuloPrimario = 'Escolher agora',
-  rotuloSecundario = 'Escolher depois, continuar para o pagamento',
+  rotuloSecundario = (
+    <>
+      Escolher depois, <br />
+      continuar para o pagamento
+    </>
+  ),
   testId,
 }: SlotChoiceModalProps): ReactElement | null {
   if (!show) {

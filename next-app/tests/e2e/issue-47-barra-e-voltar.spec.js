@@ -195,10 +195,12 @@ test.describe('largura da barra em cada faixa', () => {
     expect(m.navbar.top, 'sem respiro acima').toBeCloseTo(0, 1);
     expect(m.navbar.left, 'encosta na borda esquerda').toBeCloseTo(0, 1);
     expect(m.navbar.right, 'encosta na borda direita').toBeCloseTo(m.larguraJanela, 1);
+    // Pedido P-261217-W01 (f7f5f71): no celular a altura do cabeçalho é fixa
+    // em 71px, para a curva dele coincidir com a curva da linha do canto.
     expect(
       m.navbar.bottom - m.navbar.top,
-      'só as margens mudaram: a altura vem do Navbar.js e continua a mesma'
-    ).toBeCloseTo(70.38, 1);
+      'só as margens mudaram; a altura é a fixada em 17/12'
+    ).toBeCloseTo(71, 1);
   });
 });
 

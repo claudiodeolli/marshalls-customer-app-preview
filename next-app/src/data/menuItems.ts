@@ -1,4 +1,26 @@
-import type { MenuItem, MenuNavigationItem } from '@/models/menu.model';
+import type { MenuIconDefinition, MenuItem, MenuNavigationItem } from '@/models/menu.model';
+
+// Clube and Suporte use the Lucide gift and headset (https://lucide.dev), the
+// same icons as the bottom bar, as the client asked on 17/12. The breadcrumb
+// under the page title follows the menu item, so it shows them too (18/12).
+// License: next-app/LICENSES/lucide-ISC.txt
+export const CLUBE_ICON: MenuIconDefinition = {
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: '2',
+  inner:
+    '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>',
+};
+
+export const SUPORTE_ICON: MenuIconDefinition = {
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: '2',
+  inner:
+    '<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>',
+};
 
 export const menuItems: MenuItem[] = [
   { header: 'Assinante' },
@@ -65,27 +87,13 @@ export const menuItems: MenuItem[] = [
   {
     title: 'Meu Clube',
     href: '/meu-clube',
-    icon: {
-      viewBox: '0 0 24 24',
-      fill: 'currentColor',
-      stroke: 'none',
-      strokeWidth: '0',
-      inner:
-        '<path fill="currentColor" d="m2 22 14-5-9-9zm10.35-5.82L5.3 18.7l2.52-7.05zm2.18-3.65 5.59-5.59c.49-.49 1.28-.49 1.77 0l.59.59 1.06-1.06-.59-.59c-1.07-1.07-2.82-1.07-3.89 0l-5.59 5.59zm-4.47-5.65-.59.59 1.06 1.06.59-.59c1.07-1.07 1.07-2.82 0-3.89l-.59-.59-1.06 1.07.59.59c.48.48.48 1.28 0 1.76m7 5-1.59 1.59 1.06 1.06 1.59-1.59c.49-.49 1.28-.49 1.77 0l1.61 1.61 1.06-1.06-1.61-1.61c-1.08-1.07-2.82-1.07-3.89 0m-2-6-3.59 3.59 1.06 1.06 3.59-3.59c1.07-1.07 1.07-2.82 0-3.89l-1.59-1.59-1.06 1.06 1.59 1.59c.48.49.48 1.29 0 1.77"/>',
-    },
+    icon: CLUBE_ICON,
   },
   { header: 'Suporte' },
   {
     title: 'Canais de contato',
     href: '/canais-de-contato',
-    icon: {
-      viewBox: '0 0 24 24',
-      fill: 'none',
-      stroke: 'currentColor',
-      strokeWidth: '2',
-      inner:
-        '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.73a16 16 0 0 0 5.9 5.9l.91-.92a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.27 16z"/>',
-    },
+    icon: SUPORTE_ICON,
   },
   { header: 'Financeiro' },
   {

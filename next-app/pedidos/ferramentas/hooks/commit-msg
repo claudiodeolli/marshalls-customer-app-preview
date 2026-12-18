@@ -1,0 +1,2 @@
+#!/bin/sh
+exec node next-app/pedidos/ferramentas/validar-mensagem.mjs "$1"

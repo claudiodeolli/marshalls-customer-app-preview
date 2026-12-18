@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import type { ReactElement } from 'react';
 import { useAuth } from '@/lib/AuthContext';
 import {
@@ -70,9 +71,34 @@ function readProfilePhotoUrl(event: Event): string | null {
   return typeof url === 'string' ? url : null;
 }
 
+// P-261217-W06: the menu is rendered at the root of the page so it stays above
+// the thin line under the header (.app-content::before/::after, z-index 13),
+// which the header and everything inside it sit below. It keeps the place it
+// had inside the header: 4px under the avatar button, aligned to its right
+// edge, with the text settings it inherited from that button.
+interface DropdownPosition {
+  top: number;
+  right: number;
+}
+
+const DROPDOWN_OFFSET_PX = 4;
+
+function measureDropdownPosition(anchor: HTMLElement): DropdownPosition {
+  // Measured from the padding box, as absolute positioning inside the button
+  // was: the button has a 2px border.
+  const anchorRect = anchor.getBoundingClientRect();
+  const paddingBoxBottom = anchorRect.top + anchor.clientTop + anchor.clientHeight;
+  const paddingBoxRight = anchorRect.left + anchor.clientLeft + anchor.clientWidth;
+  return {
+    top: paddingBoxBottom + DROPDOWN_OFFSET_PX,
+    right: document.documentElement.clientWidth - paddingBoxRight,
+  };
+}
+
 export default function Navbar({ onHamburgerClick }: NavbarProps): ReactElement {
   const { user, logout } = useAuth();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [dropdownPosition, setDropdownPosition] = useState<DropdownPosition | null>(null);
   const [greeting, setGreeting] = useState('');
   const [profilePhoto, setProfilePhoto] = useState('');
   const dropdownRef = useRef<HTMLLIElement | null>(null);
@@ -109,9 +135,17 @@ export default function Navbar({ onHamburgerClick }: NavbarProps): ReactElement 
       if (!dropdownRef.current.contains(event.target)) setIsDropdownOpen(false);
     }
 
-    document.addEventListener('click', handleClickOutside);
+    function closeDropdown(): void {
+      setIsDropdownOpen(false);
+    }
 
-    return () => document.removeEventListener('click', handleClickOutside);
+    document.addEventListener('click', handleClickOutside);
+    window.addEventListener('resize', closeDropdown);
+
+    return () => {
+      document.removeEventListener('click', handleClickOutside);
+      window.removeEventListener('resize', closeDropdown);
+    };
   }, []);
 
   return (
@@ -165,6 +199,7 @@ export default function Navbar({ onHamburgerClick }: NavbarProps): ReactElement 
               className={`nav-item-user-btn${isDropdownOpen ? ' nav-item-user-btn--open' : ''}`}
               onClick={(event) => {
                 event.stopPropagation();
+                setDropdownPosition(measureDropdownPosition(event.currentTarget));
                 setIsDropdownOpen((currentDropdownOpen) => !currentDropdownOpen);
               }}
             >
@@ -198,46 +233,52 @@ export default function Navbar({ onHamburgerClick }: NavbarProps): ReactElement 
                 )}
               </div>
 
-              {isDropdownOpen && (
-                <div
-                  data-user-dd="1"
-                  className="_dropdown-enter"
-                  style={{
-                    display: 'block',
-                    position: 'absolute',
-                    top: 'calc(100% + 4px)',
-                    right: 0,
-                    background: '#fff',
-                    border: '1px solid #ebe9f1',
-                    borderRadius: '5.012px',
-                    boxShadow: '0 5px 25px rgba(34,41,47,0.1)',
-                    minWidth: '180px',
-                    zIndex: 9999,
-                  }}
-                >
-                  <a
-                    href="#"
-                    className="_sair-link"
+              {isDropdownOpen &&
+                dropdownPosition !== null &&
+                createPortal(
+                  <div
+                    data-user-dd="1"
+                    className="_dropdown-enter"
                     style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      padding: '10.5px 17.92px',
-                      color: '#ea5455',
-                      fontWeight: 500,
-                      textDecoration: 'none',
-                      whiteSpace: 'nowrap',
-                    }}
-                    onClick={(event) => {
-                      event.preventDefault();
-                      setIsDropdownOpen(false);
-                      logout();
+                      display: 'block',
+                      position: 'fixed',
+                      lineHeight: 1,
+                      letterSpacing: 'normal',
+                      textAlign: 'center',
+                      top: `${dropdownPosition.top}px`,
+                      right: `${dropdownPosition.right}px`,
+                      background: '#fff',
+                      border: '1px solid #ebe9f1',
+                      borderRadius: '5.012px',
+                      boxShadow: '0 5px 25px rgba(34,41,47,0.1)',
+                      minWidth: '180px',
+                      zIndex: 9999,
                     }}
                   >
-                    <LogoutIcon />
-                    Sair
-                  </a>
-                </div>
-              )}
+                    <a
+                      href="#"
+                      className="_sair-link"
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        padding: '10.5px 17.92px',
+                        color: '#ea5455',
+                        fontWeight: 500,
+                        textDecoration: 'none',
+                        whiteSpace: 'nowrap',
+                      }}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        setIsDropdownOpen(false);
+                        logout();
+                      }}
+                    >
+                      <LogoutIcon />
+                      Sair
+                    </a>
+                  </div>,
+                  document.body,
+                )}
             </button>
           </li>
         </ul>
