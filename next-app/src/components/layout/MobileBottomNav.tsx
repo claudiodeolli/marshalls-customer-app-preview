@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useRef } from 'react';
 import type { ReactElement } from 'react';
-import { useLabelEdgeGap } from '@/hooks/useLabelEdgeGap';
+import { useCentralItemOffset } from '@/hooks/useCentralItemOffset';
 import { MOBILE_NAVIGATION_ITEMS } from './MobileBottomNav.constants';
 import type { MobileBottomNavigationItem, MobileBottomNavProps } from './MobileBottomNav.interface';
 
@@ -36,8 +36,8 @@ function renderIcon(item: MobileBottomNavigationItem): ReactElement {
 export default function MobileBottomNav({ onNavClick }: MobileBottomNavProps): ReactElement {
   const pathname = usePathname();
   const barRef = useRef<HTMLElement>(null);
-  const startSideRef = useRef<HTMLDivElement>(null);
-  useLabelEdgeGap(barRef, startSideRef);
+  const centralItemRef = useRef<HTMLAnchorElement>(null);
+  useCentralItemOffset(barRef, centralItemRef);
   const normalizedPathname = pathname === '/' ? '/' : pathname.replace(/\/$/, '');
   const isActive = (item: MobileBottomNavigationItem): boolean =>
     normalizedPathname === item.href || normalizedPathname.startsWith(`${item.href}/`);
@@ -59,10 +59,9 @@ export default function MobileBottomNav({ onNavClick }: MobileBottomNavProps): R
       <span className="_mob-nav__surface" aria-hidden="true">
         <span className="_mob-nav__surface-fill" />
       </span>
-      <div className="_mob-nav__side _mob-nav__side--start" ref={startSideRef}>
-        {LEFT_ITEMS.map(renderSideItem)}
-      </div>
+      {LEFT_ITEMS.map(renderSideItem)}
       <Link
+        ref={centralItemRef}
         href={buildHref(CENTRAL_ITEM)}
         className={`_mob-nav__item _mob-nav__item--central${isActive(CENTRAL_ITEM) ? ' _mob-nav__item--active' : ''}`}
         onClick={onNavClick}
@@ -72,7 +71,7 @@ export default function MobileBottomNav({ onNavClick }: MobileBottomNavProps): R
           <span className="_mob-nav__item__label">{CENTRAL_ITEM.label}</span>
         </span>
       </Link>
-      <div className="_mob-nav__side _mob-nav__side--end">{RIGHT_ITEMS.map(renderSideItem)}</div>
+      {RIGHT_ITEMS.map(renderSideItem)}
     </nav>
   );
 }
