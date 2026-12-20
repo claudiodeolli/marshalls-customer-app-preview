@@ -115,8 +115,17 @@ function medirBarra(page) {
   });
 }
 
+function separarEspacosPorLado({ bordaAtePlantao, plantaoAteClube, clubeAteInicio, inicioAteSuporte, suporteAtePerfil, perfilAteBorda }) {
+  return {
+    esquerda: [bordaAtePlantao, plantaoAteClube, clubeAteInicio],
+    direita: [inicioAteSuporte, suporteAtePerfil, perfilAteBorda],
+  };
+}
+
+const diferenca = espacos => Math.max(...espacos) - Math.min(...espacos);
+
 test.describe('barra inferior de cinco itens', () => {
-  test('em 390px a barra tem os cinco itens, encosta nas bordas e deixa o Início elevado entre espaços iguais', async ({ page }) => {
+  test('em 390px a barra tem os cinco itens, encosta nas bordas e deixa o Início elevado no centro exato', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await abrirHome(page);
 
@@ -170,13 +179,14 @@ test.describe('barra inferior de cinco itens', () => {
       expect(item.preenchimento, `o ícone de ${item.rotulo} é traçado`).toBe('none');
     }
 
-    // WhatsApp de 19/12 (P-261219-W01, opção A): os seis espaços da barra são
-    // iguais, das bordas da tela até as pontas dos textos e da moldura.
-    const { bordaAtePlantao, ...outrosEspacos } = m.espacosDosRotulos;
-    expect(bordaAtePlantao, 'em 390px o espaço é de 22px').toBeCloseTo(22, 0);
-    for (const [nome, espaco] of Object.entries(outrosEspacos)) {
-      expect(Math.abs(espaco - bordaAtePlantao), `${nome} igual aos outros espaços`).toBeLessThanOrEqual(0.5);
-    }
+    // WhatsApp de 19/12 (P-261219-W02, opção B): cada lado do Início divide a
+    // própria sobra em três espaços iguais. Os nomes da esquerda são mais
+    // largos, por isso os espaços dela são menores.
+    const { esquerda, direita } = separarEspacosPorLado(m.espacosDosRotulos);
+    expect(esquerda[0], 'em 390px os espaços da esquerda têm 17,4px').toBeCloseTo(17.4, 0);
+    expect(direita[0], 'em 390px os espaços da direita têm 26,6px').toBeCloseTo(26.6, 0);
+    expect(diferenca(esquerda), 'espaços iguais na esquerda').toBeLessThanOrEqual(0.5);
+    expect(diferenca(direita), 'espaços iguais na direita').toBeLessThanOrEqual(0.5);
 
     // Call de 17/12: a barra não tem borda, só a sombra enviada (as três
     // camadas do box-shadow, viradas para cima).
@@ -188,8 +198,7 @@ test.describe('barra inferior de cinco itens', () => {
     expect(m.encaixeDoInicio, 'recorte central da barra para o Início').toContain('svg');
 
     // Início elevado: a moldura é um losango arredondado sobreposto à linha
-    // reta da barra. Com os seis espaços iguais ele fica 13,8px à direita do
-    // centro da janela (P-261219-W01).
+    // reta da barra, no centro exato da janela (P-261219-W02).
     const inicio = m.itens.find(i => i.rotulo === 'Início');
     expect(inicio.href).toBe('/home');
     expect(m.inicio.topo, 'o Início sobe acima da barra').toBeLessThan(m.caixa.topo - 10);
@@ -198,7 +207,7 @@ test.describe('barra inferior de cinco itens', () => {
     // fora, acima da linha reta.
     expect(m.inicio.casa, 'a casinha fica acima da linha da barra').toBeLessThanOrEqual(m.caixa.topo);
     expect(m.inicio.rotuloDoInicio, 'a palavra Início fica dentro da barra').toBeGreaterThanOrEqual(m.caixa.topo);
-    expect(m.inicio.centroX - m.janela.largura / 2).toBeCloseTo(13.8, 0);
+    expect(m.inicio.centroX - m.janela.largura / 2, 'Início no centro exato').toBeCloseTo(0, 1);
     expect(m.inicio.largura, 'WhatsApp de 17/12: o Início fica 2px menor').toBeCloseTo(79, 0);
     // Call de 16/12: menos bicudo e mais "gordinho", como o botão do exemplo —
     // o losango tem lados levemente curvos, desenhado por uma máscara SVG.
@@ -208,22 +217,22 @@ test.describe('barra inferior de cinco itens', () => {
   });
 
   for (const largura of [320, 360, 412, 430, 768]) {
-    test(`em ${largura}px os espaços são iguais e a curva da barra acompanha o Início`, async ({ page }) => {
+    test(`em ${largura}px o Início e a curva ficam no centro e cada lado tem espaços iguais`, async ({ page }) => {
       await page.setViewportSize({ width: largura, height: 844 });
       await abrirHome(page);
 
       const m = await medirBarra(page);
-      const espacos = Object.values(m.espacosDosRotulos);
-      expect(espacos).toHaveLength(6);
-      expect(Math.min(...espacos), 'nada encosta nem sobrepõe').toBeGreaterThan(8);
-      expect(Math.max(...espacos) - Math.min(...espacos), 'espaços iguais').toBeLessThanOrEqual(0.5);
+      const { esquerda, direita } = separarEspacosPorLado(m.espacosDosRotulos);
+      // 320px é o caso mais apertado: sobram 5,7px entre os nomes da esquerda.
+      expect(Math.min(...esquerda, ...direita), 'nada encosta nem sobrepõe').toBeGreaterThan(5);
+      expect(diferenca(esquerda), 'espaços iguais na esquerda').toBeLessThanOrEqual(0.5);
+      expect(diferenca(direita), 'espaços iguais na direita').toBeLessThanOrEqual(0.5);
+      expect(m.inicio.centroX, 'Início no centro exato').toBeCloseTo(largura / 2, 1);
 
-      const deslocamentoDoInicio = m.inicio.centroX - largura / 2;
       const posicaoDaCurva = await page
         .locator('._mob-nav__surface-fill')
         .evaluate(el => getComputedStyle(el).maskPosition);
-      const deslocamentoDaCurva = parseFloat(posicaoDaCurva.match(/50% \+ ([\d.]+)px/)[1]);
-      expect(deslocamentoDaCurva, 'a curva fica embaixo do Início').toBeCloseTo(deslocamentoDoInicio, 1);
+      expect(posicaoDaCurva, 'a curva fica no centro, embaixo do Início').toMatch(/^50% 0(px|%)?,/);
     });
   }
 

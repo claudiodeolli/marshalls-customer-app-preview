@@ -7,14 +7,19 @@
   height: 73.5px;
   z-index: 1025;
   align-items: stretch;
-  /* Request P-261219-W01: the six gaps (screen edges, labels and the Início
-     frame) are equal. The left labels are wider than the right ones, so
-     Início sits a little to the right of the middle of the screen. */
-  justify-content: space-evenly;
   padding: 0;
-  /* MobileBottomNav measures the real value; this one is for Montserrat
-     12px 600, before the script runs. */
-  --mob-nav-central-offset: 13.8px;
+}
+
+/* Request P-261219-W02: Início sits in the exact centre of the bar and each
+   side splits its free space evenly: screen edge, between the two items and
+   up to the Início frame. The left labels are wider, so the gaps are smaller
+   on the left than on the right. */
+._mob-nav__side {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: stretch;
 }
 
 /* The bar surface is its own layer so the centre can be cut out around the
@@ -39,7 +44,7 @@
   border-radius: 34px 0 0 0 / 24px 0 0 0;
   mask:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 123.2 48'%3E%3Cpath d='M0 0H2.0Q11.0 0 13.2 9.3L13.6 10.3L14.0 11.2L14.5 12.2L15.0 13.1L15.5 14.0L16.0 14.9L16.6 15.8L17.2 16.7L17.8 17.5L18.5 18.3L19.1 19.1L19.8 19.9L20.4 20.7L21.1 21.5L21.8 22.2L22.5 23.0L23.2 23.7L23.9 24.4L24.6 25.2L25.3 25.9L26.0 26.6L26.6 27.3L27.3 28.0L28.0 28.7L28.7 29.4L29.4 30.1L30.2 30.8L30.9 31.5L31.6 32.2L32.3 32.9L33.0 33.5L33.8 34.2L34.5 34.9L35.2 35.6L36.0 36.3L36.8 37.0L37.6 37.7L38.4 38.3L39.2 39.0L40.0 39.6L40.8 40.2L41.7 40.8L42.6 41.4L43.5 41.9L44.4 42.4L45.4 42.9L46.3 43.3L47.3 43.7L48.3 44.1L49.3 44.6L50.3 45.0L51.3 45.3L52.3 45.5L53.4 45.7L54.4 45.8L55.5 45.9L56.6 46.0L57.6 46.2L58.7 46.3L59.7 46.4L60.8 46.5L61.9 46.5L62.9 46.4L64.0 46.4L65.1 46.2L66.1 46.1L67.2 46.0L68.2 45.9L69.3 45.7L70.3 45.6L71.4 45.4L72.4 45.2L73.4 44.8L74.4 44.4L75.4 43.9L76.4 43.5L77.3 43.1L78.3 42.6L79.2 42.1L80.1 41.6L81.0 41.1L81.9 40.5L82.8 39.9L83.6 39.3L84.4 38.6L85.2 38.0L86.0 37.3L86.8 36.7L87.6 36.0L88.3 35.3L89.1 34.6L89.8 33.9L90.5 33.2L91.3 32.5L92.0 31.8L92.7 31.1L93.4 30.5L94.1 29.8L94.8 29.1L95.5 28.4L96.2 27.7L96.9 26.9L97.6 26.2L98.3 25.5L99.0 24.8L99.6 24.1L100.3 23.3L101.0 22.6L101.7 21.9L102.4 21.1L103.1 20.3L103.8 19.5L104.4 18.7L105.1 17.9L105.7 17.1L106.3 16.3L106.9 15.4L107.5 14.5L108.0 13.6L108.5 12.7L109.0 11.7L109.4 10.8L109.8 9.8Q112.2 0 121.2 0H123.2Z'/%3E%3C/svg%3E")
-      calc(50% + var(--mob-nav-central-offset)) 0 / 108.2px 42.1px no-repeat,
+      50% 0 / 108.2px 42.1px no-repeat,
     linear-gradient(#000 0 0);
   mask-composite: exclude;
 }
