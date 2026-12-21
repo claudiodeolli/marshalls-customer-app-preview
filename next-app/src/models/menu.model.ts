@@ -14,6 +14,7 @@ export interface MenuNavigationItem {
   title: string;
   href: string;
   icon: MenuIconDefinition;
+  sideMenuIcon?: MenuIconDefinition;
 }
 
 export type MenuItem = MenuSectionHeader | MenuNavigationItem;

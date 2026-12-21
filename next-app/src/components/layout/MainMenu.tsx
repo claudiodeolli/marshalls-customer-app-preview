@@ -192,7 +192,7 @@ export default function MainMenu({ collapsed, onOverlayClick, mobileOpen }: Main
                 onOverlayClick();
               }}
             >
-              <MenuIcon def={item.icon} />
+              <MenuIcon def={item.sideMenuIcon ?? item.icon} />
               <span className="menu-title">{item.title}</span>
             </Link>
           </li>

@@ -19,8 +19,14 @@ export const SUPORTE_ICON: MenuIconDefinition = {
   stroke: 'currentColor',
   strokeWidth: '2',
   inner:
-    '<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>',
+    '<path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/>',
 };
+
+// In the side menu both looked smaller than their neighbours (client, 21/12).
+// A tighter viewBox enlarges the drawing inside the same 20px box, and the
+// stroke shrinks by the same ratio (2 * side / 24) to keep the line as thick.
+const CLUBE_SIDE_MENU_ICON: MenuIconDefinition = { ...CLUBE_ICON, viewBox: '1 1 22 22', strokeWidth: '1.83' };
+const SUPORTE_SIDE_MENU_ICON: MenuIconDefinition = { ...SUPORTE_ICON, viewBox: '0.5 0.5 23 23', strokeWidth: '1.92' };
 
 export const menuItems: MenuItem[] = [
   { header: 'Assinante' },
@@ -88,12 +94,14 @@ export const menuItems: MenuItem[] = [
     title: 'Meu Clube',
     href: '/meu-clube',
     icon: CLUBE_ICON,
+    sideMenuIcon: CLUBE_SIDE_MENU_ICON,
   },
   { header: 'Suporte' },
   {
     title: 'Canais de contato',
     href: '/canais-de-contato',
     icon: SUPORTE_ICON,
+    sideMenuIcon: SUPORTE_SIDE_MENU_ICON,
   },
   { header: 'Financeiro' },
   {

@@ -54,7 +54,7 @@ export default function MobileBottomNav({ onNavClick }: MobileBottomNavProps): R
       <span className="_mob-nav__surface" aria-hidden="true">
         <span className="_mob-nav__surface-fill" />
       </span>
-      <div className="_mob-nav__side">{LEFT_ITEMS.map(renderSideItem)}</div>
+      <div className="_mob-nav__side _mob-nav__side--start">{LEFT_ITEMS.map(renderSideItem)}</div>
       <Link
         href={buildHref(CENTRAL_ITEM)}
         className={`_mob-nav__item _mob-nav__item--central${isActive(CENTRAL_ITEM) ? ' _mob-nav__item--active' : ''}`}
@@ -65,7 +65,7 @@ export default function MobileBottomNav({ onNavClick }: MobileBottomNavProps): R
           <span className="_mob-nav__item__label">{CENTRAL_ITEM.label}</span>
         </span>
       </Link>
-      <div className="_mob-nav__side">{RIGHT_ITEMS.map(renderSideItem)}</div>
+      <div className="_mob-nav__side _mob-nav__side--end">{RIGHT_ITEMS.map(renderSideItem)}</div>
     </nav>
   );
 }

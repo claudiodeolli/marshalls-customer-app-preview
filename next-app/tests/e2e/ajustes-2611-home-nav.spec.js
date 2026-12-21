@@ -117,9 +117,17 @@ function medirBarra(page) {
 
 function separarEspacosPorLado({ bordaAtePlantao, plantaoAteClube, clubeAteInicio, inicioAteSuporte, suporteAtePerfil, perfilAteBorda }) {
   return {
-    esquerda: [bordaAtePlantao, plantaoAteClube, clubeAteInicio],
-    direita: [inicioAteSuporte, suporteAtePerfil, perfilAteBorda],
+    pontas: [bordaAtePlantao, perfilAteBorda],
+    esquerda: [plantaoAteClube, clubeAteInicio],
+    direita: [inicioAteSuporte, suporteAtePerfil],
   };
+}
+
+function medirMargensDoQuadroBranco(page) {
+  return page.locator('._plantao-page .card').evaluate(quadro => {
+    const { left, right } = quadro.getBoundingClientRect();
+    return [left, window.innerWidth - right];
+  });
 }
 
 const diferenca = espacos => Math.max(...espacos) - Math.min(...espacos);
@@ -179,12 +187,14 @@ test.describe('barra inferior de cinco itens', () => {
       expect(item.preenchimento, `o ícone de ${item.rotulo} é traçado`).toBe('none');
     }
 
-    // WhatsApp de 19/12 (P-261219-W02, opção B): cada lado do Início divide a
-    // própria sobra em três espaços iguais. Os nomes da esquerda são mais
-    // largos, por isso os espaços dela são menores.
-    const { esquerda, direita } = separarEspacosPorLado(m.espacosDosRotulos);
-    expect(esquerda[0], 'em 390px os espaços da esquerda têm 17,4px').toBeCloseTo(17.4, 0);
-    expect(direita[0], 'em 390px os espaços da direita têm 26,6px').toBeCloseTo(26.6, 0);
+    // Chamada de 21/12 (P-261221-01, opção 2): as pontas dos textos ficam na
+    // margem do quadro branco e cada lado divide o resto em dois espaços iguais.
+    // Os nomes da esquerda são mais largos, por isso os espaços dela são menores.
+    const { pontas, esquerda, direita } = separarEspacosPorLado(m.espacosDosRotulos);
+    expect(pontas[0], 'em 390px o Plantão começa a 27,3px da borda').toBeCloseTo(27.3, 0);
+    expect(pontas[1], 'em 390px o Perfil termina a 27,3px da borda').toBeCloseTo(27.3, 0);
+    expect(esquerda[0], 'em 390px os espaços da esquerda têm 15,4px').toBeCloseTo(15.4, 0);
+    expect(direita[0], 'em 390px os espaços da direita têm 29,2px').toBeCloseTo(29.2, 0);
     expect(diferenca(esquerda), 'espaços iguais na esquerda').toBeLessThanOrEqual(0.5);
     expect(diferenca(direita), 'espaços iguais na direita').toBeLessThanOrEqual(0.5);
 
@@ -198,7 +208,7 @@ test.describe('barra inferior de cinco itens', () => {
     expect(m.encaixeDoInicio, 'recorte central da barra para o Início').toContain('svg');
 
     // Início elevado: a moldura é um losango arredondado sobreposto à linha
-    // reta da barra, no centro exato da janela (P-261219-W02).
+    // reta da barra, no centro exato da janela (P-261219-W02 e P-261221-01).
     const inicio = m.itens.find(i => i.rotulo === 'Início');
     expect(inicio.href).toBe('/home');
     expect(m.inicio.topo, 'o Início sobe acima da barra').toBeLessThan(m.caixa.topo - 10);
@@ -208,7 +218,7 @@ test.describe('barra inferior de cinco itens', () => {
     expect(m.inicio.casa, 'a casinha fica acima da linha da barra').toBeLessThanOrEqual(m.caixa.topo);
     expect(m.inicio.rotuloDoInicio, 'a palavra Início fica dentro da barra').toBeGreaterThanOrEqual(m.caixa.topo);
     expect(m.inicio.centroX - m.janela.largura / 2, 'Início no centro exato').toBeCloseTo(0, 1);
-    expect(m.inicio.largura, 'WhatsApp de 17/12: o Início fica 2px menor').toBeCloseTo(79, 0);
+    expect(m.inicio.largura, 'chamada de 21/12: o Início fica 13px menor').toBeCloseTo(66, 0);
     // Call de 16/12: menos bicudo e mais "gordinho", como o botão do exemplo —
     // o losango tem lados levemente curvos, desenhado por uma máscara SVG.
     expect(m.inicio.moldura.formato, 'o losango gordinho é desenhado em SVG').toContain('svg');
@@ -223,8 +233,8 @@ test.describe('barra inferior de cinco itens', () => {
 
       const m = await medirBarra(page);
       const { esquerda, direita } = separarEspacosPorLado(m.espacosDosRotulos);
-      // 320px é o caso mais apertado: sobram 5,7px entre os nomes da esquerda.
-      expect(Math.min(...esquerda, ...direita), 'nada encosta nem sobrepõe').toBeGreaterThan(5);
+      // 320px é o caso mais apertado: sobram 7,5px entre os nomes da esquerda.
+      expect(Math.min(...esquerda, ...direita), 'nada encosta nem sobrepõe').toBeGreaterThan(7);
       expect(diferenca(esquerda), 'espaços iguais na esquerda').toBeLessThanOrEqual(0.5);
       expect(diferenca(direita), 'espaços iguais na direita').toBeLessThanOrEqual(0.5);
       expect(m.inicio.centroX, 'Início no centro exato').toBeCloseTo(largura / 2, 1);
@@ -233,6 +243,27 @@ test.describe('barra inferior de cinco itens', () => {
         .locator('._mob-nav__surface-fill')
         .evaluate(el => getComputedStyle(el).maskPosition);
       expect(posicaoDaCurva, 'a curva fica no centro, embaixo do Início').toMatch(/^50% 0(px|%)?,/);
+    });
+  }
+
+  for (const largura of [360, 384, 390, 430, 575, 576, 767, 768, 1199]) {
+    test(`em ${largura}px o Plantão e o Perfil ficam nas bordas do quadro branco`, async ({ page }) => {
+      await page.setViewportSize({ width: largura, height: 844 });
+      await page.goto('/plantao');
+      await expect(page.locator('._mob-nav')).toBeVisible({ timeout: 20000 });
+      await expect(page.locator('._plantao-page .card')).toBeVisible();
+
+      // O quadro entra com animação; só a posição final vale.
+      await page.locator('._plantao-page').evaluate(tela => Promise.all(
+        document.getAnimations()
+          .filter(animacao => animacao.effect.target?.contains(tela) && Number.isFinite(animacao.effect.getComputedTiming().endTime))
+          .map(animacao => animacao.finished)));
+
+      const { pontas } = separarEspacosPorLado((await medirBarra(page)).espacosDosRotulos);
+      const margens = await medirMargensDoQuadroBranco(page);
+      expect(margens[0], 'guarda: o quadro não encosta na borda').toBeGreaterThan(20);
+      expect(Math.abs(pontas[0] - margens[0]), 'Plantão na borda esquerda do quadro').toBeLessThanOrEqual(0.5);
+      expect(Math.abs(pontas[1] - margens[1]), 'Perfil na borda direita do quadro').toBeLessThanOrEqual(0.5);
     });
   }
 
