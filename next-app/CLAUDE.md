@@ -35,6 +35,8 @@ As travas são a memória automática disso:
   teleconsulta, passos do atendimento, menu aberto).
 - `tests/e2e/trava-visual.spec.js`: a parte visível ao abrir cada tela e as
   telas roladas.
+- `tests/e2e/trava-android.spec.js`: as mesmas telas e estados na densidade de um
+  celular Android, com o cabeçalho e a barra inferior quase sem tolerância.
 
 **Um teste de trava que falha é algo aprovado sendo desfeito.** Atualize as fotos ou valores de referência só quando a mudança for
 exatamente o que um pedido pede, e cite o pedido no commit.

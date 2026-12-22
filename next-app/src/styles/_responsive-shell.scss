@@ -17,6 +17,12 @@
     border: 1px solid #d4def1 !important;
   }
 
+  /* The menu starts closed, or it shows until the scripts move it away. The
+     theme's own rule places it on screen, so this selector must outrank it. */
+  [dir='ltr'] body .vertical-layout.vertical-menu-modern .main-menu {
+    transform: translateX(-300px);
+  }
+
   .main-menu._menu-at-bottom {
     border-radius: 0 28px 28px 0 !important;
   }
