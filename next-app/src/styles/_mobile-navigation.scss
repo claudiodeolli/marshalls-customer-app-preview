@@ -287,11 +287,21 @@
      under it shows through the corner instead of a painted patch. Its height
      is fixed so its curve falls exactly under the corner line below: left to
      the content it came out fractional (70.4px, varying with the phone's font
-     rendering), and the two curves showed as a doubled line. */
+     rendering), and the two curves showed as a doubled line.
+     Request P-261221-W01: phones round a 1px border down to whole screen dots
+     (0.71px at 2.8125x), so the last row is a border too, never a fixed 71px;
+     otherwise a white thread shows under the line. */
   body:has(.app-content .content-wrapper) .header-navbar {
-    height: 71px;
+    box-sizing: content-box;
+    height: 70px;
+    border-bottom: 1px solid #fff;
     box-shadow: none;
     border-bottom-right-radius: 20px 22px !important;
+  }
+
+  /* Keeps the header contents where they were when that row was inside it. */
+  body:has(.app-content .content-wrapper) .header-navbar .navbar-container {
+    margin-bottom: -1px;
   }
 
   /* The closed side menu waits off-screen at the left; its shadow fell on
@@ -321,19 +331,22 @@
     pointer-events: none;
   }
 
-  /* Line of the header's rounded corner: the bottom-right quarter of a
-     1px-bordered ellipse, so it has the same width as the straight line and
-     meets it end to end at x = 100% - 20px, without overlapping it. */
+  /* The straight edge and the header's rounded corner in one piece, so there
+     is no joint between them. Its content ends at 70px, where the border of
+     the left curve starts, so both borders fill the same screen dots at any
+     pixel density. Only the lower half shows: the corner is 22px tall. */
   .app-content::after {
     content: '';
     position: fixed;
     top: 27px;
+    left: 40px;
     right: 0;
-    width: 40px;
-    height: 44px;
-    border: 1px solid #dadfe6;
-    border-radius: 50%;
-    clip-path: inset(50% 0 0 50%);
+    box-sizing: content-box;
+    height: 43px;
+    border: solid #dadfe6;
+    border-width: 0 1px 1px 0;
+    border-radius: 0 0 20px 0 / 0 0 22px 0;
+    clip-path: inset(50% -1px -1px 0);
     z-index: 13;
     pointer-events: none;
   }

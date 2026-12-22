@@ -28,10 +28,11 @@ for (const [rota, nomeDaTela] of rotasComCurva) {
         cantoDireito: {
           posicao: cantoDireito.top,
           direita: cantoDireito.right,
-          largura: cantoDireito.width,
+          esquerda: cantoDireito.left,
+          raio: cantoDireito.borderBottomRightRadius,
           altura: cantoDireito.height,
-          borda: cantoDireito.borderTopWidth,
-          corDaBorda: cantoDireito.borderTopColor,
+          borda: cantoDireito.borderBottomWidth,
+          corDaBorda: cantoDireito.borderBottomColor,
           recorte: cantoDireito.clipPath,
           fundo: cantoDireito.backgroundColor,
         },
@@ -63,22 +64,24 @@ for (const [rota, nomeDaTela] of rotasComCurva) {
     expect(curvas.faixaDaNavbar, 'sem faixa reta cortando o conteúdo abaixo da curva').toBe('none');
     expect(curvas.fundoDaCurva, 'o miolo da curva é vazado e o conteúdo some na linha curva').toBe('rgba(0, 0, 0, 0)');
     expect(curvas.sombraDaNavbar, 'a sombra da navbar não pode escurecer a curva').toBe('none');
-    // Call de 17/12: sem borda dupla nos cantos. O canto direito é um quarto
-    // de elipse com borda de 1px, que encosta na linha reta sem sobrepor, e
-    // a própria navbar arredonda o canto, sem remendo pintado por cima.
-    expect(parseFloat(curvas.cantoDireito.posicao), 'a elipse do canto começa acima da linha').toBeCloseTo(27, 0);
+    // Call de 17/12: sem borda dupla nos cantos, e a própria navbar arredonda
+    // o canto, sem remendo pintado por cima. WhatsApp de 21/12
+    // (P-261221-W01): a linha reta e a curva da direita são uma peça só, que
+    // termina nos mesmos 70px em que começa a borda da curva esquerda.
+    expect(parseFloat(curvas.cantoDireito.posicao), 'a peça começa acima da linha').toBeCloseTo(27, 0);
     expect(parseFloat(curvas.cantoDireito.direita), 'o canto direito encosta na borda').toBe(0);
-    expect(parseFloat(curvas.cantoDireito.largura), 'largura da elipse do canto').toBeCloseTo(40, 0);
-    expect(parseFloat(curvas.cantoDireito.altura), 'altura da elipse do canto').toBeCloseTo(44, 0);
+    expect(parseFloat(curvas.cantoDireito.esquerda), 'a peça segue por toda a parte reta').toBeCloseTo(40, 0);
+    expect(parseFloat(curvas.cantoDireito.altura), 'a borda de baixo fica em 70px').toBeCloseTo(43, 0);
+    expect(curvas.cantoDireito.raio, 'a curva tem o mesmo tamanho de antes').toBe('20px 22px');
     expect(curvas.cantoDireito.borda, 'o canto tem a mesma bordinha de 1px da linha reta').toBe('1px');
-    expect(curvas.cantoDireito.recorte, 'só o quarto de baixo à direita aparece').toContain('inset(50%');
+    expect(curvas.cantoDireito.recorte, 'só a metade de baixo aparece').toContain('inset(50%');
     expect(curvas.cantoDireito.fundo, 'o canto não pinta remendo sobre o conteúdo').toBe('rgba(0, 0, 0, 0)');
     // Relato de 17/12 à noite: os cantos de cima ainda pareciam mais fortes.
     // A navbar tem altura fixa e a mesma curva da elipse, para as duas curvas
     // coincidirem; a linha é de uma cor sólida só, igual em toda a borda; e o
     // menu lateral fechado não joga sombra no canto esquerdo.
-    expect(curvas.cantoDaNavbar, 'a navbar arredonda o canto igual à elipse').toBe('20px 22px');
-    expect(curvas.alturaDaNavbar, 'a navbar termina onde termina a elipse do canto').toBe(71);
+    expect(curvas.cantoDaNavbar, 'a navbar arredonda o canto igual à linha').toBe('20px 22px');
+    expect(curvas.alturaDaNavbar, 'a navbar termina onde termina a linha').toBe(71);
     expect(curvas.cantoDireito.corDaBorda, 'a linha do canto tem a mesma cor da linha reta').toBe(curvas.corDaBordaDaCurva);
     expect(curvas.corDaBordaDaCurva, 'a linha é de cor sólida, sem transparência').toBe('rgb(218, 223, 230)');
     expect(curvas.sombraDoMenuFechado, 'o menu fechado não sombreia o canto esquerdo').toBe('none');
