@@ -7,9 +7,9 @@
   height: 73.5px;
   z-index: 1025;
   align-items: stretch;
-  /* Request P-261223-07: the four distances between the icons are the same
-     and Início stays in the middle of the screen. All items have the same
-     width and both side paddings are equal, so equal gaps are enough. */
+  /* Request P-261223-07: the icons are evenly spaced and Início stays in the
+     middle of the screen. All items have the same width and both side
+     paddings are equal, so equal gaps are enough. */
   justify-content: space-between;
   /* MobileBottomNav measures the real value; this one is for Montserrat
      12px 600, before the script runs. */
@@ -19,9 +19,9 @@
      360px the margin shrinks to leave room between the items. */
   --mob-nav-edge: min(27.3px, 50vw - 152px);
   /* The outer labels keep their edges on --mob-nav-edge, but "Plantão" is
-     15px wider than "Perfil". Both labels move by the same amount from their
-     icons, which leaves the two outer icons at the same distance from the
-     edges of the screen. */
+     15px wider than "Perfil", so both move by the same amount. The Perfil
+     icon moves with its label to stay centred on it (P-261223-09); the
+     Plantão icon does not, which keeps its distance to Clube. */
   --mob-nav-outer-label-shift: 3.73px;
   padding: 0 calc(var(--mob-nav-edge) - 2.64px);
 }
@@ -149,9 +149,12 @@
   background: #eef0f7;
 }
 
-._mob-nav__surface + ._mob-nav__item ._mob-nav__item__label,
-._mob-nav__item:last-child ._mob-nav__item__label {
+._mob-nav__surface + ._mob-nav__item ._mob-nav__item__label {
   position: relative;
+  left: var(--mob-nav-outer-label-shift);
+}
+
+._mob-nav__item:last-child {
   left: var(--mob-nav-outer-label-shift);
 }
 
