@@ -7,18 +7,20 @@
   height: 73.5px;
   z-index: 1025;
   align-items: stretch;
-  /* Request P-261223-01: the four gaps between the labels and the Início frame
-     are equal. The left labels are wider than the right ones, so Início sits
-     a little to the right of the middle of the screen. */
+  /* Request P-261223-03: the icons are evenly spaced, whatever the width of
+     their labels. All items have the same width, so equal gaps between them
+     mean equal distances between the icons. */
   justify-content: space-between;
   /* MobileBottomNav measures the real value; this one is for Montserrat
      12px 600, before the script runs. */
-  --mob-nav-central-offset: 13.8px;
+  --mob-nav-central-offset: 10.2px;
   /* Request P-261221-01: "Plantão 24h" starts and "Perfil" ends on the edges
      of the white cards, so this is the side margin of the page content. Below
      360px the margin shrinks to leave room between the items. */
   --mob-nav-edge: min(27.3px, 50vw - 152px);
-  padding: 0 var(--mob-nav-edge);
+  /* The labels are centred on 44px items: "Plantão 24h" overflows its item by
+     13.9px and "Perfil" is 6.4px narrower on each side. */
+  padding: 0 calc(var(--mob-nav-edge) - 6.4px) 0 calc(var(--mob-nav-edge) + 13.9px);
 }
 
 /* The bar surface is its own layer so the centre can be cut out around the
@@ -68,6 +70,7 @@
 ._mob-nav__item {
   position: relative;
   flex: none;
+  width: 44px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -140,11 +143,6 @@
 ._mob-nav__inicio::after {
   inset: 1px;
   background: #eef0f7;
-}
-
-/* As wide as the visible Início frame, so the gaps end at its edge. */
-._mob-nav__item--central {
-  width: 65.5px;
 }
 
 ._mob-nav__item--central._mob-nav__item--active ._mob-nav__inicio {
