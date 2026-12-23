@@ -96,14 +96,14 @@ for (const [nomeDoViewport, viewport] of [
       await abrirAgendamentos(page);
     });
 
-    test('o bloco de fuso usa texto de 12px centralizado com a bolinha desgrudada', async ({ page }) => {
+    test('o bloco de fuso usa texto de 12,5px centralizado com a bolinha desgrudada', async ({ page }) => {
       const campo = page.locator('._agend-tz-field >> visible=true').first();
       const rotulo = campo.locator('._agend-tz-label');
       const texto = rotulo.locator('small');
       const bolinha = rotulo.locator('._agend-tz-help');
       const seletor = campo.getByTestId('timezone-select');
 
-      await expect(texto).toHaveCSS('font-size', '12px');
+      await expect(texto).toHaveCSS('font-size', '12.5px');
       await expect(rotulo).toHaveCSS('justify-content', 'center');
       await expect(bolinha).toBeVisible();
 
