@@ -115,11 +115,10 @@ function medirBarra(page) {
   });
 }
 
-function separarEspacosPorLado({ bordaAtePlantao, plantaoAteClube, clubeAteInicio, inicioAteSuporte, suporteAtePerfil, perfilAteBorda }) {
+function separarEspacos({ bordaAtePlantao, plantaoAteClube, clubeAteInicio, inicioAteSuporte, suporteAtePerfil, perfilAteBorda }) {
   return {
     pontas: [bordaAtePlantao, perfilAteBorda],
-    esquerda: [plantaoAteClube, clubeAteInicio],
-    direita: [inicioAteSuporte, suporteAtePerfil],
+    entreItens: [plantaoAteClube, clubeAteInicio, inicioAteSuporte, suporteAtePerfil],
   };
 }
 
@@ -133,7 +132,7 @@ function medirMargensDoQuadroBranco(page) {
 const diferenca = espacos => Math.max(...espacos) - Math.min(...espacos);
 
 test.describe('barra inferior de cinco itens', () => {
-  test('em 390px a barra tem os cinco itens, encosta nas bordas e deixa o Início elevado no centro exato', async ({ page }) => {
+  test('em 390px a barra tem os cinco itens, encosta nas bordas e reparte os espaços por igual', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await abrirHome(page);
 
@@ -188,15 +187,13 @@ test.describe('barra inferior de cinco itens', () => {
     }
 
     // Chamada de 21/12 (P-261221-01, opção 2): as pontas dos textos ficam na
-    // margem do quadro branco e cada lado divide o resto em dois espaços iguais.
-    // Os nomes da esquerda são mais largos, por isso os espaços dela são menores.
-    const { pontas, esquerda, direita } = separarEspacosPorLado(m.espacosDosRotulos);
+    // margem do quadro branco. 23/12 (P-261223-01): os quatro espaços entre os
+    // itens voltam a ser iguais, como na opção A.
+    const { pontas, entreItens } = separarEspacos(m.espacosDosRotulos);
     expect(pontas[0], 'em 390px o Plantão começa a 27,3px da borda').toBeCloseTo(27.3, 0);
     expect(pontas[1], 'em 390px o Perfil termina a 27,3px da borda').toBeCloseTo(27.3, 0);
-    expect(esquerda[0], 'em 390px os espaços da esquerda têm 15,4px').toBeCloseTo(15.4, 0);
-    expect(direita[0], 'em 390px os espaços da direita têm 29,2px').toBeCloseTo(29.2, 0);
-    expect(diferenca(esquerda), 'espaços iguais na esquerda').toBeLessThanOrEqual(0.5);
-    expect(diferenca(direita), 'espaços iguais na direita').toBeLessThanOrEqual(0.5);
+    expect(entreItens[0], 'em 390px os espaços têm 21px').toBeCloseTo(21, 0);
+    expect(diferenca(entreItens), 'os quatro espaços são iguais').toBeLessThanOrEqual(0.5);
 
     // Call de 17/12: a barra não tem borda, só a sombra enviada (as três
     // camadas do box-shadow, viradas para cima).
@@ -208,7 +205,8 @@ test.describe('barra inferior de cinco itens', () => {
     expect(m.encaixeDoInicio, 'recorte central da barra para o Início').toContain('svg');
 
     // Início elevado: a moldura é um losango arredondado sobreposto à linha
-    // reta da barra, no centro exato da janela (P-261219-W02 e P-261221-01).
+    // reta da barra. Com os espaços iguais ele fica à direita do meio da tela,
+    // porque os nomes da esquerda são mais largos (P-261223-01).
     const inicio = m.itens.find(i => i.rotulo === 'Início');
     expect(inicio.href).toBe('/home');
     expect(m.inicio.topo, 'o Início sobe acima da barra').toBeLessThan(m.caixa.topo - 10);
@@ -217,8 +215,8 @@ test.describe('barra inferior de cinco itens', () => {
     // fora, acima da linha reta.
     expect(m.inicio.casa, 'a casinha fica acima da linha da barra').toBeLessThanOrEqual(m.caixa.topo);
     expect(m.inicio.rotuloDoInicio, 'a palavra Início fica dentro da barra').toBeGreaterThanOrEqual(m.caixa.topo);
-    expect(m.inicio.centroX - m.janela.largura / 2, 'Início no centro exato').toBeCloseTo(0, 1);
-    expect(m.inicio.largura, 'chamada de 21/12: o Início fica 13px menor').toBeCloseTo(66, 0);
+    expect(m.inicio.centroX - m.janela.largura / 2, 'Início uns 14px à direita do meio').toBeCloseTo(13.8, 0);
+    expect(m.inicio.largura, 'pedido de 23/12: o Início cresce de 66 para 72px').toBeCloseTo(72, 0);
     // Call de 16/12: menos bicudo e mais "gordinho", como o botão do exemplo —
     // o losango tem lados levemente curvos, desenhado por uma máscara SVG.
     expect(m.inicio.moldura.formato, 'o losango gordinho é desenhado em SVG').toContain('svg');
@@ -227,22 +225,20 @@ test.describe('barra inferior de cinco itens', () => {
   });
 
   for (const largura of [320, 360, 412, 430, 768]) {
-    test(`em ${largura}px o Início e a curva ficam no centro e cada lado tem espaços iguais`, async ({ page }) => {
+    test(`em ${largura}px os espaços entre os itens são iguais e a curva acompanha o Início`, async ({ page }) => {
       await page.setViewportSize({ width: largura, height: 844 });
       await abrirHome(page);
 
       const m = await medirBarra(page);
-      const { esquerda, direita } = separarEspacosPorLado(m.espacosDosRotulos);
-      // 320px é o caso mais apertado: sobram 7,5px entre os nomes da esquerda.
-      expect(Math.min(...esquerda, ...direita), 'nada encosta nem sobrepõe').toBeGreaterThan(7);
-      expect(diferenca(esquerda), 'espaços iguais na esquerda').toBeLessThanOrEqual(0.5);
-      expect(diferenca(direita), 'espaços iguais na direita').toBeLessThanOrEqual(0.5);
-      expect(m.inicio.centroX, 'Início no centro exato').toBeCloseTo(largura / 2, 1);
+      const { entreItens } = separarEspacos(m.espacosDosRotulos);
+      expect(Math.min(...entreItens), 'nada encosta nem sobrepõe').toBeGreaterThan(7);
+      expect(diferenca(entreItens), 'os quatro espaços são iguais').toBeLessThanOrEqual(0.5);
 
       const posicaoDaCurva = await page
         .locator('._mob-nav__surface-fill')
         .evaluate(el => getComputedStyle(el).maskPosition);
-      expect(posicaoDaCurva, 'a curva fica no centro, embaixo do Início').toMatch(/^50% 0(px|%)?,/);
+      const desvioDaCurva = Number(posicaoDaCurva.match(/^calc\(50% \+ ([\d.]+)px\)/)?.[1]);
+      expect(desvioDaCurva, 'a curva fica embaixo do Início').toBeCloseTo(m.inicio.centroX - largura / 2, 0);
     });
   }
 
@@ -259,7 +255,7 @@ test.describe('barra inferior de cinco itens', () => {
           .filter(animacao => animacao.effect.target?.contains(tela) && Number.isFinite(animacao.effect.getComputedTiming().endTime))
           .map(animacao => animacao.finished)));
 
-      const { pontas } = separarEspacosPorLado((await medirBarra(page)).espacosDosRotulos);
+      const { pontas } = separarEspacos((await medirBarra(page)).espacosDosRotulos);
       const margens = await medirMargensDoQuadroBranco(page);
       expect(margens[0], 'guarda: o quadro não encosta na borda').toBeGreaterThan(20);
       expect(Math.abs(pontas[0] - margens[0]), 'Plantão na borda esquerda do quadro').toBeLessThanOrEqual(0.5);
