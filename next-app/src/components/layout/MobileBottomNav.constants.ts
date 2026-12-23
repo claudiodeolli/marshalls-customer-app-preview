@@ -27,7 +27,7 @@ const PROFILE_ICON: MenuIconDefinition = {
 };
 
 export const MOBILE_NAVIGATION_ITEMS: MobileBottomNavigationItem[] = [
-  { label: 'Plantão 24h', href: '/plantao', icon: plantaoItem.icon },
+  { label: 'Plantão', href: '/plantao', icon: plantaoItem.icon },
   { label: 'Clube', href: '/meu-clube', icon: CLUBE_ICON },
   { label: 'Início', href: '/home', icon: HOME_ICON, central: true },
   { label: 'Suporte', href: '/canais-de-contato', icon: HEADSET_ICON },
