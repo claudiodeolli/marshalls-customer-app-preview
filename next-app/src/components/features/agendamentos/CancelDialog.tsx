@@ -1,17 +1,8 @@
 import type { ReactElement } from 'react';
-import {
-  MODAL_OVERLAY,
-  MODAL_CARD,
-  MODAL_BODY,
-  MODAL_TITLE,
-  MODAL_TEXT,
-  MODAL_TEXT_MUTED,
-  MODAL_ACTIONS,
-  MODAL_BUTTON,
-} from '@/components/ui/modalScale';
+import MessageDialog from '@/components/ui/MessageDialog';
+import { MODAL_TEXT, MODAL_TEXT_MUTED } from '@/components/ui/modalScale';
 import { withEmphasis } from '@/components/ui/emphasis';
 import { getMinutesUntilStart } from '@/lib/appointmentTime';
-import ModalPortal from '@/components/ui/ModalPortal';
 import type { Appointment } from '@/models/appointment.model';
 import {
   MINIMUM_MINUTES_TO_KEEP_REFERRAL,
@@ -75,42 +66,38 @@ export default function CancelDialog({
   const lastParagraphIndex = warning.paragraphs.length - 1;
 
   return (
-    <ModalPortal>
-      <div style={{ ...MODAL_OVERLAY, zIndex: 9998 }}>
-        <div className="card mb-0 _modal-enter _app-modal-card" style={MODAL_CARD}>
-          <div className="card-body" style={MODAL_BODY}>
-            <h5 className="_modal-title" style={MODAL_TITLE}>
-              Cancelar consulta?
-            </h5>
-            <p style={{ ...MODAL_TEXT, marginBottom: '10.5px' }}>
-              Você está prestes a cancelar o agendamento de <strong>{specialtyName}</strong> com o(a) Dr(a).{' '}
-              <strong>{doctorName}</strong>.
-            </p>
-            {warning.paragraphs.map((paragraph, paragraphIndex) => (
-              <p
-                key={paragraphIndex}
-                style={{
-                  ...MODAL_TEXT_MUTED,
-                  marginBottom: !warning.asksForConfirmation && paragraphIndex === lastParagraphIndex ? 0 : '14px',
-                }}
-              >
-                {withEmphasis(paragraph)}
-              </p>
-            ))}
-            {warning.asksForConfirmation && (
-              <p style={{ ...MODAL_TEXT, fontWeight: 700, margin: 0 }}>Deseja continuar com o cancelamento?</p>
-            )}
-            <div style={MODAL_ACTIONS}>
-              <button className="btn btn-outline-secondary" style={MODAL_BUTTON} onClick={onClose}>
-                Voltar
-              </button>
-              <button className="btn btn-danger" style={MODAL_BUTTON} disabled={loading} onClick={onConfirm}>
-                {loading ? 'Aguarde...' : 'Cancelar consulta'}
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </ModalPortal>
+    <MessageDialog
+      title="Cancelar consulta?"
+      titleId="cancelar-titulo"
+      layer={9998}
+      actions={[
+        { label: 'Voltar', variant: 'outline-secondary', onClick: onClose },
+        {
+          label: loading ? 'Aguarde...' : 'Cancelar consulta',
+          variant: 'danger',
+          onClick: onConfirm,
+          isDisabled: loading,
+        },
+      ]}
+    >
+      <p style={{ ...MODAL_TEXT, marginBottom: '10.5px' }}>
+        Você está prestes a cancelar o agendamento de <strong>{specialtyName}</strong> com o(a) Dr(a).{' '}
+        <strong>{doctorName}</strong>.
+      </p>
+      {warning.paragraphs.map((paragraph, paragraphIndex) => (
+        <p
+          key={paragraphIndex}
+          style={{
+            ...MODAL_TEXT_MUTED,
+            marginBottom: !warning.asksForConfirmation && paragraphIndex === lastParagraphIndex ? 0 : '14px',
+          }}
+        >
+          {withEmphasis(paragraph)}
+        </p>
+      ))}
+      {warning.asksForConfirmation && (
+        <p style={{ ...MODAL_TEXT, fontWeight: 700, margin: 0 }}>Deseja continuar com o cancelamento?</p>
+      )}
+    </MessageDialog>
   );
 }

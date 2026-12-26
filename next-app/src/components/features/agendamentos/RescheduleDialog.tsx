@@ -1,15 +1,7 @@
 import type { ReactElement } from 'react';
 import { withEmphasis } from '@/components/ui/emphasis';
-import ModalPortal from '@/components/ui/ModalPortal';
-import {
-  MODAL_OVERLAY,
-  MODAL_CARD,
-  MODAL_BODY,
-  MODAL_TITLE,
-  MODAL_TEXT,
-  MODAL_ACTIONS,
-  MODAL_BUTTON,
-} from '@/components/ui/modalScale';
+import MessageDialog from '@/components/ui/MessageDialog';
+import { MODAL_TEXT } from '@/components/ui/modalScale';
 import { RESCHEDULE_CONTENT_BY_ORIGIN } from './RescheduleDialog.constants';
 import type { RescheduleDialogProps, RescheduleOrigin, RescheduleParagraphValues } from './RescheduleDialog.interface';
 
@@ -37,37 +29,24 @@ export default function RescheduleDialog({
   });
 
   return (
-    <ModalPortal>
-      <div
-        style={MODAL_OVERLAY}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="reagendar-titulo"
-        onClick={(event) => {
-          if (event.target === event.currentTarget) onBack();
-        }}
-      >
-        <div className="card mb-0 _app-modal-card" data-testid="reagendar-confirmacao" style={MODAL_CARD}>
-          <div style={MODAL_BODY}>
-            <h5 id="reagendar-titulo" className="_modal-title" style={MODAL_TITLE}>
-              Reagendar consulta?
-            </h5>
-            {paragraphs.map((paragraph, paragraphIndex) => (
-              <p key={paragraphIndex} style={MODAL_TEXT}>
-                {withEmphasis(paragraph)}
-              </p>
-            ))}
-            <div style={MODAL_ACTIONS}>
-              <button type="button" className="btn btn-outline-secondary" style={MODAL_BUTTON} onClick={onBack}>
-                Voltar
-              </button>
-              <button type="button" className="btn btn-primary" style={MODAL_BUTTON} onClick={onConfirm}>
-                Reagendar consulta
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </ModalPortal>
+    <MessageDialog
+      title="Reagendar consulta?"
+      titleId="reagendar-titulo"
+      testId="reagendar-confirmacao"
+      isAnimated={false}
+      onOverlayClick={(event) => {
+        if (event.target === event.currentTarget) onBack();
+      }}
+      actions={[
+        { label: 'Voltar', variant: 'outline-secondary', onClick: onBack },
+        { label: 'Reagendar consulta', variant: 'primary', onClick: onConfirm },
+      ]}
+    >
+      {paragraphs.map((paragraph, paragraphIndex) => (
+        <p key={paragraphIndex} style={MODAL_TEXT}>
+          {withEmphasis(paragraph)}
+        </p>
+      ))}
+    </MessageDialog>
   );
 }

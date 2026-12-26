@@ -8,14 +8,7 @@ import EmptyState from '@/components/features/agendamentos/EmptyState';
 import { IconAdd, IconArticle, IconClock, IconDoctor, IconHospital } from '@/components/features/agendamentos/icons';
 import SkeletonRow from '@/components/features/agendamentos/SkeletonRow';
 import FilterChip from '@/components/features/encaminhamentos/FilterChip';
-import {
-  MODAL_OVERLAY,
-  MODAL_CARD,
-  MODAL_BODY,
-  MODAL_TEXT_MUTED,
-  MODAL_ACTIONS,
-  MODAL_BUTTON,
-} from '@/components/ui/modalScale';
+import { MODAL_OVERLAY, MODAL_TEXT_MUTED } from '@/components/ui/modalScale';
 import Toast from '@/components/ui/Toast';
 import type { ToastProps } from '@/components/ui/Toast.interface';
 import { generateMockAppointments, mockSpecialties } from '@/data/mockData';
@@ -32,6 +25,7 @@ import SlotChoiceModal from '@/components/features/schedule/SlotChoiceModal';
 import { aplicarReagendamentos } from '@/lib/reagendamentos';
 import { hasReachedChangeLimit, registerConsultationCancellation } from '@/lib/consultationChanges';
 import { getMinutesUntilStart } from '@/lib/appointmentTime';
+import MessageDialog from '@/components/ui/MessageDialog';
 import ModalPortal from '@/components/ui/ModalPortal';
 import usePrimeiraCarga from '@/hooks/usePrimeiraCarga';
 import SkeletonScreen from '@/components/ui/SkeletonScreen';
@@ -1238,31 +1232,20 @@ export default function AgendamentosPage(): ReactElement {
       />
 
       {isBlockedEnterTooltipOpen && (
-        <ModalPortal>
-          <div
-            onClick={() => setIsBlockedEnterTooltipOpen(false)}
-            style={{
-              ...MODAL_OVERLAY,
-              zIndex: 9998,
-              padding: 24,
-            }}
-          >
-            <div className="card mb-0 _modal-enter _app-modal-card" style={MODAL_CARD}>
-              <div className="card-body" style={MODAL_BODY}>
-                <p style={{ ...MODAL_TEXT_MUTED, margin: 0 }}>{AGENDAMENTOS_BLOCKED_ENTER_TOOLTIP}</p>
-                <div style={MODAL_ACTIONS}>
-                  <button
-                    className="btn btn-outline-secondary"
-                    style={MODAL_BUTTON}
-                    onClick={() => setIsBlockedEnterTooltipOpen(false)}
-                  >
-                    Entendi
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </ModalPortal>
+        <MessageDialog
+          layer={9998}
+          overlayPadding={24}
+          onOverlayClick={() => setIsBlockedEnterTooltipOpen(false)}
+          actions={[
+            {
+              label: 'Entendi',
+              variant: 'outline-secondary',
+              onClick: () => setIsBlockedEnterTooltipOpen(false),
+            },
+          ]}
+        >
+          <p style={{ ...MODAL_TEXT_MUTED, margin: 0 }}>{AGENDAMENTOS_BLOCKED_ENTER_TOOLTIP}</p>
+        </MessageDialog>
       )}
 
       <Toast {...toast} />

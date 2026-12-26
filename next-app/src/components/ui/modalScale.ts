@@ -18,6 +18,8 @@ export const MODAL_OVERLAY: CSSProperties = {
 
 export const MODAL_CARD: CSSProperties = { width: '460px', maxWidth: '92vw', borderRadius: '24px' };
 
+export const MODAL_CARD_VIEWPORT_LIMIT: CSSProperties = { maxHeight: 'calc(100dvh - 32px)', overflowY: 'auto' };
+
 export const MODAL_BODY: CSSProperties = { padding: '24.5px' };
 
 export const MODAL_TITLE: CSSProperties = { fontSize: '20px', fontWeight: 700, marginBottom: '14px' };
