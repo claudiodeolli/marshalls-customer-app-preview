@@ -10,6 +10,24 @@
 // passariam despercebidos num teste que só procurasse os rótulos.
 const { test, expect } = require('@playwright/test');
 
+// Sem a fonte do app os textos têm outra largura, e durante a animação de
+// entrada a tela ainda está em escala menor: as duas coisas mudam as medidas.
+async function esperarMedidasFinais(page) {
+  await page.evaluate(() => document.fonts.ready);
+  await expect
+    .poll(() =>
+      page.evaluate(async () => {
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+        const fonteCarregada = document.fonts.check('500 11px Montserrat');
+        const entrando = document
+          .getAnimations()
+          .some((a) => a.playState !== 'finished' && Number.isFinite(a.effect.getComputedTiming().endTime));
+        return fonteCarregada && !entrando;
+      }),
+    )
+    .toBe(true);
+}
+
 async function abrirHome(page, { vazio = false } = {}) {
   if (vazio) {
     await page.addInitScript(() => {
@@ -23,6 +41,7 @@ async function abrirHome(page, { vazio = false } = {}) {
   await page.goto('/');
   await expect(page).toHaveURL(/\/home$/, { timeout: 20000 });
   await expect(page.getByRole('heading', { name: /^Olá, / })).toBeVisible({ timeout: 20000 });
+  await esperarMedidasFinais(page);
 }
 
 function medirBarra(page) {
@@ -79,14 +98,25 @@ function medirBarra(page) {
         });
         const molduraDoInicio = nav.querySelector('._mob-nav__item--central').getBoundingClientRect();
         return {
-          plantaoAteClube: textos['Clube'].left - textos['Plantão 24h'].right,
+          plantaoAteClube: textos['Clube'].left - textos['Plantão'].right,
           clubeAteInicio: molduraDoInicio.left - textos['Clube'].right,
           inicioAteSuporte: textos['Suporte'].left - molduraDoInicio.right,
           suporteAtePerfil: textos['Perfil'].left - textos['Suporte'].right,
-          bordaAtePlantao: textos['Plantão 24h'].left,
+          bordaAtePlantao: textos['Plantão'].left,
           perfilAteBorda: window.innerWidth - textos['Perfil'].right,
         };
       })(),
+      espacosDosIcones: (() => {
+        const icones = [...nav.querySelectorAll('._mob-nav__item svg')].map(svg => svg.getBoundingClientRect());
+        return icones.slice(1).map((icone, indice) => icone.left - icones[indice].right);
+      })(),
+      desvioDoIcone: Object.fromEntries([...nav.querySelectorAll('._mob-nav__item')].map(item => {
+        const faixa = document.createRange();
+        faixa.selectNodeContents(item.querySelector('._mob-nav__item__label'));
+        const texto = faixa.getBoundingClientRect();
+        const icone = item.querySelector('svg').getBoundingClientRect();
+        return [item.textContent.trim(), icone.left + icone.width / 2 - (texto.left + texto.width / 2)];
+      })),
       cantoQueSobe: {
         largura: parseFloat(lift.width),
         altura: parseFloat(lift.height),
@@ -144,7 +174,7 @@ test.describe('barra inferior de cinco itens', () => {
     expect(m.caixa.altura).toBeGreaterThan(60);
 
     expect(m.itens.map(i => i.rotulo)).toEqual([
-      'Plantão 24h', 'Clube', 'Início', 'Suporte', 'Perfil',
+      'Plantão', 'Clube', 'Início', 'Suporte', 'Perfil',
     ]);
 
     // O desenho encosta a barra nas bordas laterais e no rodapé, sobre a
@@ -186,14 +216,16 @@ test.describe('barra inferior de cinco itens', () => {
       expect(item.preenchimento, `o ícone de ${item.rotulo} é traçado`).toBe('none');
     }
 
-    // Chamada de 21/12 (P-261221-01, opção 2): as pontas dos textos ficam na
-    // margem do quadro branco. 23/12 (P-261223-01): os quatro espaços entre os
-    // itens voltam a ser iguais, como na opção A.
-    const { pontas, entreItens } = separarEspacos(m.espacosDosRotulos);
+    // P-261221-01: as pontas dos textos ficam na margem do quadro branco.
+    const { pontas } = separarEspacos(m.espacosDosRotulos);
     expect(pontas[0], 'em 390px o Plantão começa a 27,3px da borda').toBeCloseTo(27.3, 0);
     expect(pontas[1], 'em 390px o Perfil termina a 27,3px da borda').toBeCloseTo(27.3, 0);
-    expect(entreItens[0], 'em 390px os espaços têm 21px').toBeCloseTo(21, 0);
-    expect(diferenca(entreItens), 'os quatro espaços são iguais').toBeLessThanOrEqual(0.5);
+
+    // P-261223-09: cada ícone centralizado com o seu texto, menos o do Plantão.
+    for (const rotulo of ['Clube', 'Início', 'Suporte', 'Perfil']) {
+      expect(Math.abs(m.desvioDoIcone[rotulo]), `ícone de ${rotulo} no centro do texto`).toBeLessThanOrEqual(0.6);
+    }
+    expect(m.desvioDoIcone['Plantão'], 'a cruz do Plantão fica como estava').toBeCloseTo(-3.7, 0);
 
     // Call de 17/12: a barra não tem borda, só a sombra enviada (as três
     // camadas do box-shadow, viradas para cima).
@@ -205,8 +237,7 @@ test.describe('barra inferior de cinco itens', () => {
     expect(m.encaixeDoInicio, 'recorte central da barra para o Início').toContain('svg');
 
     // Início elevado: a moldura é um losango arredondado sobreposto à linha
-    // reta da barra. Com os espaços iguais ele fica à direita do meio da tela,
-    // porque os nomes da esquerda são mais largos (P-261223-01).
+    // reta da barra, no meio exato da tela (P-261223-04).
     const inicio = m.itens.find(i => i.rotulo === 'Início');
     expect(inicio.href).toBe('/home');
     expect(m.inicio.topo, 'o Início sobe acima da barra').toBeLessThan(m.caixa.topo - 10);
@@ -215,8 +246,9 @@ test.describe('barra inferior de cinco itens', () => {
     // fora, acima da linha reta.
     expect(m.inicio.casa, 'a casinha fica acima da linha da barra').toBeLessThanOrEqual(m.caixa.topo);
     expect(m.inicio.rotuloDoInicio, 'a palavra Início fica dentro da barra').toBeGreaterThanOrEqual(m.caixa.topo);
-    expect(m.inicio.centroX - m.janela.largura / 2, 'Início uns 14px à direita do meio').toBeCloseTo(13.8, 0);
-    expect(m.inicio.largura, 'pedido de 23/12: o Início cresce de 66 para 72px').toBeCloseTo(72, 0);
+    expect(Math.abs(m.inicio.centroX - m.janela.largura / 2), 'Início no meio da tela').toBeLessThanOrEqual(0.2);
+    // A moldura visível ocupa 82/90 da caixa.
+    expect((m.inicio.largura * 82) / 90, 'P-261223-06: a moldura do Início mede 72px').toBeCloseTo(72, 0);
     // Call de 16/12: menos bicudo e mais "gordinho", como o botão do exemplo —
     // o losango tem lados levemente curvos, desenhado por uma máscara SVG.
     expect(m.inicio.moldura.formato, 'o losango gordinho é desenhado em SVG').toContain('svg');
@@ -225,20 +257,21 @@ test.describe('barra inferior de cinco itens', () => {
   });
 
   for (const largura of [320, 360, 412, 430, 768]) {
-    test(`em ${largura}px os espaços entre os itens são iguais e a curva acompanha o Início`, async ({ page }) => {
+    test(`em ${largura}px os ícones têm espaços iguais e o Início fica no meio`, async ({ page }) => {
       await page.setViewportSize({ width: largura, height: 844 });
       await abrirHome(page);
 
       const m = await medirBarra(page);
       const { entreItens } = separarEspacos(m.espacosDosRotulos);
-      expect(Math.min(...entreItens), 'nada encosta nem sobrepõe').toBeGreaterThan(7);
-      expect(diferenca(entreItens), 'os quatro espaços são iguais').toBeLessThanOrEqual(0.5);
+      expect(Math.min(...entreItens), 'nada encosta nem sobrepõe').toBeGreaterThan(0);
 
-      const posicaoDaCurva = await page
-        .locator('._mob-nav__surface-fill')
-        .evaluate(el => getComputedStyle(el).maskPosition);
-      const desvioDaCurva = Number(posicaoDaCurva.match(/^calc\(50% \+ ([\d.]+)px\)/)?.[1]);
-      expect(desvioDaCurva, 'a curva fica embaixo do Início').toBeCloseTo(m.inicio.centroX - largura / 2, 0);
+      // P-261223-07 e 09: três espaços idênticos; o do Perfil é 3,7px maior.
+      const [plantaoAteClube, clubeAteInicio, inicioAteSuporte, suporteAtePerfil] = m.espacosDosIcones;
+      expect(plantaoAteClube, 'guarda: os ícones estão separados').toBeGreaterThan(20);
+      expect(diferenca([plantaoAteClube, clubeAteInicio, inicioAteSuporte]), 'três espaços idênticos').toBeLessThanOrEqual(0.5);
+      expect(suporteAtePerfil - inicioAteSuporte, 'o do Perfil é 3,7px maior').toBeCloseTo(3.7, 0);
+
+      expect(Math.abs(m.inicio.centroX - largura / 2), 'Início no meio da tela').toBeLessThanOrEqual(0.2);
     });
   }
 

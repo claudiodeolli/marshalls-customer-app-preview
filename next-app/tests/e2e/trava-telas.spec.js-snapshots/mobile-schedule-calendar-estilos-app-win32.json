@@ -220,7 +220,7 @@
   "paddingLeft": "0px"
  },
  {
-  "element": "a._mob-nav__item \"Plantão 24h\"",
+  "element": "a._mob-nav__item \"Plantão\"",
   "borderTopLeftRadius": "0px",
   "borderTopRightRadius": "0px",
   "borderBottomLeftRadius": "0px",
@@ -447,7 +447,7 @@
   "drawing": "<rect x=\"1\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\" ry=\"2\"></rect><path d=\"M8 7V5.5A1.5 1.5 0 0 1 9.5 4h1A1.5 1.5 0 0 1 12 5.5V7\"></path><path d=\"M6 11v4\"></path><path d=\"M4 13h4\"></path><path d=\"M11 12h5\"></path><path d=\"M11 16h3\"></path>"
  },
  {
-  "icon": "Plantão 24h",
+  "icon": "Plantão",
   "strokeWidth": "30",
   "drawing": "<path fill=\"currentColor\" fill-rule=\"evenodd\" stroke=\"currentColor\" stroke-width=\"30\" stroke-linejoin=\"round\" d=\"M 190,55 L 310,55 A 25,25 0 0 1 335,80 L 335,145 A 20,20 0 0 0 355,165 L 420,165 A 25,25 0 0 1 445,190 L 445,310 A 25,25 0 0 1 420,335 L 355,335 A 20,20 0 0 0 335,355 L 335,420 A 25,25 0 0 1 310,445 L 190,445 A 25,25 0 0 1 165,420 L 165,355 A 20,20 0 0 0 145,335 L 80,335 A 25,25 0 0 1 5"
  },
