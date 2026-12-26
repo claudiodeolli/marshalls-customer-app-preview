@@ -1,4 +1,11 @@
-import { OTHER_SYMPTOM_VALUE, SYMPTOM_OPTIONS, SYMPTOM_SHORTCUT_OPTIONS } from './attendanceFlowConstants';
+import {
+  MEDICATION_VALUES,
+  OTHER_SYMPTOM_VALUE,
+  SYMPTOM_OPTIONS,
+  SYMPTOM_SHORTCUT_OPTIONS,
+} from './attendanceFlowConstants';
+import type { AnamneseView } from './AnamneseStep.interface';
+import type { MedicationView } from './MedicationStep.interface';
 
 const ALL_SHORTCUT_VALUES: string[] = SYMPTOM_SHORTCUT_OPTIONS.map((option) => option.value);
 
@@ -6,18 +13,28 @@ export function isShortcutSymptom(value: string): boolean {
   return ALL_SHORTCUT_VALUES.includes(value);
 }
 
+function isExclusiveSymptom(value: string): boolean {
+  return value === OTHER_SYMPTOM_VALUE || isShortcutSymptom(value);
+}
+
 export function toggleSymptomSelection(selectedValues: string[], toggledValue: string): string[] {
-  if (isShortcutSymptom(toggledValue)) {
-    return selectedValues.includes(toggledValue) ? [] : [toggledValue];
+  if (selectedValues.includes(toggledValue)) {
+    return selectedValues.filter((value) => value !== toggledValue);
   }
 
-  const valuesWithoutShortcut = selectedValues.filter((value) => !isShortcutSymptom(value));
-
-  if (valuesWithoutShortcut.includes(toggledValue)) {
-    return valuesWithoutShortcut.filter((value) => value !== toggledValue);
+  if (isExclusiveSymptom(toggledValue)) {
+    return [toggledValue];
   }
 
-  return [...valuesWithoutShortcut, toggledValue];
+  return [...selectedValues.filter((value) => !isExclusiveSymptom(value)), toggledValue];
+}
+
+export function getLastAnamneseView(selectedSymptoms: string[]): AnamneseView {
+  return selectedSymptoms.some(isShortcutSymptom) ? 'select' : 'review';
+}
+
+export function getLastMedicationView(choice: string): MedicationView {
+  return choice === MEDICATION_VALUES.PREFER_TO_INFORM ? 'select' : 'review';
 }
 
 export function getSymptomLabel(value: string): string {

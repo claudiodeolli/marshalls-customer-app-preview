@@ -11,5 +11,6 @@ export interface SymptomOptionProps {
 export interface AnamneseStepProps {
   initialSymptoms: string[];
   initialDescription: string;
+  initialView: AnamneseView;
   onConfirm: (values: AnamneseValues) => void;
 }

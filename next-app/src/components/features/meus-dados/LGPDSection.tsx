@@ -115,7 +115,7 @@ export default function LGPDSection(): ReactElement {
             }}
           >
             <div
-              className="_modal-enter"
+              className="_modal-enter _privacy-policy-card"
               style={{
                 background: '#fff',
                 borderRadius: '12px',
@@ -124,7 +124,6 @@ export default function LGPDSection(): ReactElement {
                 boxShadow: '0 12px 40px rgba(34,41,47,0.25)',
                 display: 'flex',
                 flexDirection: 'column',
-                maxHeight: '90vh',
               }}
             >
               <div

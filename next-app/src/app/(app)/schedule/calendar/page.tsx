@@ -130,6 +130,7 @@ function ScheduleContent(): ReactElement {
   const rescheduleFromUuid = searchParams.get('reagendarDe') ?? '';
 
   const [referralId, setReferralId] = useState(urlReferral);
+  const [opensAtCalendar] = useState(urlReferral.length > 0 || urlAvulsaSpec.length > 0);
 
   const [isLoadingSpecialties, setIsLoadingSpecialties] = useState(true);
   const [specialties, setSpecialties] = useState<SpecialtyOffer[]>([]);
@@ -577,7 +578,11 @@ function ScheduleContent(): ReactElement {
     setSelectedSlot(snapshot.selectedSlot);
   }, []);
 
-  useHistoricoDeEtapas(currentStage === 'confirmado' ? 'confirmado' : currentStage, stageSnapshot, restoreStage);
+  // With the specialty already in the address, the list shown while it loads is
+  // not a step the person went through: going back must leave this screen.
+  const historyStage = opensAtCalendar && currentStage === 'especialidades' ? 'calendario' : currentStage;
+
+  useHistoricoDeEtapas(historyStage, stageSnapshot, restoreStage);
 
   useEffect(() => {
     const currentSearchParams = new URLSearchParams(window.location.search);

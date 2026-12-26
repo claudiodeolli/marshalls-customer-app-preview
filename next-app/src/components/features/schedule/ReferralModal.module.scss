@@ -103,10 +103,3 @@
     bottom: 100%;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .snake {
-    animation: none;
-    display: none;
-  }
-}

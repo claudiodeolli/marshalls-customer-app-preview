@@ -298,13 +298,15 @@
   box-shadow: 0 24px 60px rgba(17, 24, 39, 0.28);
 }
 
+/* The title starts on the checkbox line: padding of the body plus that of the
+   option, 22px + 6px here and 14px + 4px on phones. */
 ._attendance-flow-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   --attendance-header-padding-x: 18px;
-  padding: 14px var(--attendance-header-padding-x);
+  padding: 14px var(--attendance-header-padding-x) 14px 28px;
   background: linear-gradient(90deg, #003dff 0%, #0052ff 55%, #00b8e6 100%);
   color: #fff;
 }
@@ -666,8 +668,27 @@
   background: #fff;
 }
 
-._attachment-delete-body {
-  padding: 24px;
+/* !important: the theme's phone rule for .card .card-body sets 10.5px. */
+._attachment-delete-card ._attachment-delete-body.card-body {
+  padding: 24px !important;
+}
+
+._privacy-policy-card {
+  max-height: 90vh;
+}
+
+/* dvh leaves out the strip behind the browser's address bar, which vh counts:
+   the same 5% stays free above and below in every phone. */
+@supports (height: 1dvh) {
+  ._privacy-policy-card {
+    max-height: 90dvh;
+  }
+
+  @media (max-width: 575.98px) {
+    ._attendance-flow-overlay ._attendance-flow-card {
+      max-height: 90dvh;
+    }
+  }
 }
 
 ._attachment-delete-title {
@@ -719,12 +740,12 @@
   }
 
   ._attendance-flow-card {
-    max-height: 94vh;
+    max-height: 90vh;
   }
 
   ._attendance-flow-header {
     --attendance-header-padding-x: 14px;
-    padding: 12px var(--attendance-header-padding-x);
+    padding: 12px var(--attendance-header-padding-x) 12px 18px;
   }
 
   ._attendance-flow-header-title h5 {

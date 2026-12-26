@@ -29,12 +29,13 @@ function MedicationOption({ option, isSelected, onSelect }: MedicationOptionProp
 export default function MedicationStep({
   initialChoice,
   initialDescription,
+  initialView,
   onBack,
   onConfirm,
 }: MedicationStepProps): ReactElement {
   const [choice, setChoice] = useState<string>(initialChoice);
   const [description, setDescription] = useState<string>(initialDescription);
-  const [view, setView] = useState<MedicationView>('select');
+  const [view, setView] = useState<MedicationView>(initialView);
 
   function advance(): void {
     if (!choice) {
@@ -52,6 +53,10 @@ export default function MedicationStep({
     }
 
     setView('review');
+  }
+
+  function returnFromReview(): void {
+    setView(choice === MEDICATION_VALUES.YES ? 'describe' : 'select');
   }
 
   function getReviewText(medicationChoice: string, descriptionText: string): string {
@@ -112,7 +117,7 @@ export default function MedicationStep({
             type="button"
             className="_attendance-button _attendance-button--ghost"
             data-testid="medication-review-back"
-            onClick={() => setView('select')}
+            onClick={returnFromReview}
           >
             {ATTENDANCE_FLOW_TEXTS.back}
           </button>
@@ -158,7 +163,12 @@ export default function MedicationStep({
         {ATTENDANCE_FLOW_TEXTS.advance}
       </button>
 
-      <button type="button" className="_attendance-back-link" data-testid="medication-back" onClick={onBack}>
+      <button
+        type="button"
+        className="_attendance-back-link"
+        data-testid="medication-back"
+        onClick={() => onBack({ choice, description })}
+      >
         ← {ATTENDANCE_FLOW_TEXTS.back}
       </button>
     </div>

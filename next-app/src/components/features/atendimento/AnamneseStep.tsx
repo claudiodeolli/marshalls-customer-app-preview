@@ -33,22 +33,30 @@ function SymptomOption({ option, isSelected, onToggle }: SymptomOptionProps): Re
 export default function AnamneseStep({
   initialSymptoms,
   initialDescription,
+  initialView,
   onConfirm,
 }: AnamneseStepProps): ReactElement {
   const [selectedSymptoms, setSelectedSymptoms] = useState<string[]>(initialSymptoms);
   const [otherSymptomDescription, setOtherSymptomDescription] = useState<string>(initialDescription);
-  const [view, setView] = useState<AnamneseView>('select');
+  const [view, setView] = useState<AnamneseView>(initialView);
 
   function toggleSymptom(value: string): void {
-    const nextSymptoms = toggleSymptomSelection(selectedSymptoms, value);
-    setSelectedSymptoms(nextSymptoms);
+    setSelectedSymptoms(toggleSymptomSelection(selectedSymptoms, value));
+  }
 
-    if (isShortcutSymptom(value) && nextSymptoms.length > 0) {
-      onConfirm({ symptoms: nextSymptoms, otherSymptomDescription: '' });
-    }
+  function confirmSelection(): void {
+    onConfirm({
+      symptoms: selectedSymptoms,
+      otherSymptomDescription: selectedSymptoms.includes(OTHER_SYMPTOM_VALUE) ? otherSymptomDescription : '',
+    });
   }
 
   function advanceFromSelection(): void {
+    if (selectedSymptoms.some(isShortcutSymptom)) {
+      confirmSelection();
+      return;
+    }
+
     if (selectedSymptoms.includes(OTHER_SYMPTOM_VALUE)) {
       setView('describe');
       return;
@@ -130,7 +138,7 @@ export default function AnamneseStep({
             type="button"
             className="_attendance-button _attendance-button--confirm"
             data-testid="anamnese-confirm"
-            onClick={() => onConfirm({ symptoms: selectedSymptoms, otherSymptomDescription })}
+            onClick={confirmSelection}
           >
             {ATTENDANCE_FLOW_TEXTS.confirm}
           </button>

@@ -14,6 +14,7 @@ import {
   EMPTY_ANAMNESE,
   EMPTY_MEDICATION,
 } from './attendanceFlowConstants';
+import { getLastAnamneseView, getLastMedicationView } from './attendanceFlowRules';
 import type {
   AnamneseValues,
   AttendanceAttachmentResult,
@@ -58,9 +59,20 @@ export default function AttendanceFlowModal({
   const [currentStep, setCurrentStep] = useState<number>(ATTENDANCE_FLOW_STEPS.ANAMNESE);
   const [anamnese, setAnamnese] = useState<AnamneseValues>(EMPTY_ANAMNESE);
   const [medication, setMedication] = useState<MedicationValues>(EMPTY_MEDICATION);
+  const [isReturning, setIsReturning] = useState<boolean>(false);
+
+  function advanceToStep(step: number): void {
+    setIsReturning(false);
+    setCurrentStep(step);
+  }
+
+  function returnToStep(step: number): void {
+    setIsReturning(true);
+    setCurrentStep(step);
+  }
 
   function resetFlow(): void {
-    setCurrentStep(ATTENDANCE_FLOW_STEPS.ANAMNESE);
+    advanceToStep(ATTENDANCE_FLOW_STEPS.ANAMNESE);
     setAnamnese(EMPTY_ANAMNESE);
     setMedication(EMPTY_MEDICATION);
   }
@@ -78,12 +90,17 @@ export default function AttendanceFlowModal({
 
   function confirmAnamnese(values: AnamneseValues): void {
     setAnamnese(values);
-    setCurrentStep(ATTENDANCE_FLOW_STEPS.MEDICATION);
+    advanceToStep(ATTENDANCE_FLOW_STEPS.MEDICATION);
   }
 
   function confirmMedication(values: MedicationValues): void {
     setMedication({ choice: values.choice, description: values.description });
-    setCurrentStep(ATTENDANCE_FLOW_STEPS.ATTACHMENT);
+    advanceToStep(ATTENDANCE_FLOW_STEPS.ATTACHMENT);
+  }
+
+  function returnToAnamnese(medicationDraft: MedicationValues): void {
+    setMedication(medicationDraft);
+    returnToStep(ATTENDANCE_FLOW_STEPS.ANAMNESE);
   }
 
   function renderStep(): ReactElement {
@@ -92,6 +109,7 @@ export default function AttendanceFlowModal({
         <AnamneseStep
           initialSymptoms={anamnese.symptoms}
           initialDescription={anamnese.otherSymptomDescription}
+          initialView={isReturning ? getLastAnamneseView(anamnese.symptoms) : 'select'}
           onConfirm={confirmAnamnese}
         />
       );
@@ -102,7 +120,8 @@ export default function AttendanceFlowModal({
         <MedicationStep
           initialChoice={medication.choice}
           initialDescription={medication.description}
-          onBack={() => setCurrentStep(ATTENDANCE_FLOW_STEPS.ANAMNESE)}
+          initialView={isReturning ? getLastMedicationView(medication.choice) : 'select'}
+          onBack={returnToAnamnese}
           onConfirm={confirmMedication}
         />
       );
@@ -111,7 +130,7 @@ export default function AttendanceFlowModal({
     return (
       <AttachmentStep
         patientName={paciente ?? ''}
-        onBack={() => setCurrentStep(ATTENDANCE_FLOW_STEPS.MEDICATION)}
+        onBack={() => returnToStep(ATTENDANCE_FLOW_STEPS.MEDICATION)}
         onFinish={finishFlow}
       />
     );

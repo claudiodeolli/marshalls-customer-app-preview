@@ -99,6 +99,7 @@ test.describe('regras dos passos', () => {
     await openAttendanceFlow(page);
 
     await page.getByRole('checkbox', { name: 'Não tenho sintomas, busco orientação' }).click();
+    await page.getByTestId('anamnese-advance').click();
 
     await expect(page.getByTestId('medication-select')).toBeVisible();
     await expect(page.getByTestId('anamnese-review')).toHaveCount(0);
@@ -134,6 +135,7 @@ test.describe('regras dos passos', () => {
     await openAttendanceFlow(page);
 
     await page.getByRole('checkbox', { name: 'Prefiro informar durante a consulta' }).click();
+    await page.getByTestId('anamnese-advance').click();
 
     await expect(page.getByTestId('medication-select')).toBeVisible();
     await expect(page.getByTestId('anamnese-review')).toHaveCount(0);
@@ -165,6 +167,7 @@ test.describe('regras dos passos', () => {
     await expect(page.getByTestId('attachment-select-step')).toBeVisible();
 
     await page.getByTestId('attachment-back').click();
+    await page.getByTestId('medication-review-back').click();
     await expect(page.getByTestId('medication-select')).toBeVisible();
     await expect(page.getByRole('radio', { name: 'Não', exact: true })).toHaveAttribute('aria-checked', 'true');
 

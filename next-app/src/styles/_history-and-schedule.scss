@@ -95,10 +95,13 @@
   pointer-events: none;
 }
 
-._blocked-enter:hover ._blocked-tip,
-._blocked-enter:focus-within ._blocked-tip {
-  opacity: 1;
-  visibility: visible;
+/* Desktop only: a tap also triggers :hover and showed the tip behind the modal. */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  ._blocked-enter:hover ._blocked-tip,
+  ._blocked-enter:focus-within ._blocked-tip {
+    opacity: 1;
+    visibility: visible;
+  }
 }
 
 ._blocked-enter ._blocked-tip::after {

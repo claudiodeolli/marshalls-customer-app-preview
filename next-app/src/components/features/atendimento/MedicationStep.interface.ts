@@ -11,6 +11,7 @@ export interface MedicationOptionProps {
 export interface MedicationStepProps {
   initialChoice: string;
   initialDescription: string;
-  onBack: () => void;
+  initialView: MedicationView;
+  onBack: (draft: MedicationValues) => void;
   onConfirm: (values: MedicationValues) => void;
 }

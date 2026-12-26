@@ -31,9 +31,10 @@ test('Novo Agendamento mostra especialidades e só abre encaminhamentos após a 
     duration: getComputedStyle(element.querySelector('[class*="snake_"]')).animationDuration,
     pointerEvents: getComputedStyle(element.querySelector('[class*="snake_"]')).pointerEvents,
   }))).toEqual({ overflow: 'hidden', duration: '5s', pointerEvents: 'none' });
+  // P-261223-R01: a animação aparece também com "Reduzir Movimento".
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(selectedReferral.locator('[class*="snake_"]').first()).toHaveCSS('display', 'none');
-  await expect(selectedReferral.locator('[class*="snake_"]').first()).toHaveCSS('animation-name', 'none');
+  await expect(selectedReferral.locator('[class*="snake_"]').first()).toHaveCSS('display', 'block');
+  await expect(selectedReferral.locator('[class*="snake_"]').first()).toHaveCSS('animation-duration', '5s');
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await modal.getByRole('button', { name: 'Confirmar' }).click();
 

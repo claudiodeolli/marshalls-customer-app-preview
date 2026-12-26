@@ -143,16 +143,6 @@ for (const [nome, viewport] of [
       expect(tamanho).toBe('14px');
     });
 
-    test('H1/H3 — o tooltip do botão bloqueado aparece no hover', async ({ page }) => {
-      const card = page.locator(`.card:has-text('${BLOQUEADO}')`).first();
-      const dica = card.locator('._blocked-tip >> visible=true').first();
-
-      await expect(dica).toBeHidden();
-      await card.locator('._blocked-enter >> visible=true').first().hover();
-      await expect(dica).toBeVisible();
-      await expect(dica).toContainText('Este botão será liberado faltando 15 minutos');
-    });
-
     test('H5 — botão liberado não tem tooltip', async ({ page }) => {
       const card = page.locator(`.card:has-text('${LIBERADO}')`).first();
       await expect(card.locator('._blocked-tip')).toHaveCount(0);
@@ -196,4 +186,24 @@ test('P6 — no desktop, Reagendar e Cancelar descem até a linha da tag', async
 
   expect(alinhado.abaixoDoEntrar).toBe(true);
   expect(alinhado.alcancaAFaixaDaTag, 'Reagendar/Cancelar devem alcançar a faixa da tag').toBe(true);
+});
+
+// P-261223-R07: o tooltip é só do desktop, onde existe mouse.
+test.describe('desktop com mouse', () => {
+  test.use({ viewport: { width: 1440, height: 900 }, isMobile: false, hasTouch: false });
+
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/agendamentos');
+    await expect(page.locator(`.card:has-text('${BLOQUEADO}')`).first()).toBeVisible({ timeout: 15000 });
+  });
+
+  test('H1/H3 — o tooltip do botão bloqueado aparece no hover', async ({ page }) => {
+    const card = page.locator(`.card:has-text('${BLOQUEADO}')`).first();
+    const dica = card.locator('._blocked-tip >> visible=true').first();
+
+    await expect(dica).toBeHidden();
+    await card.locator('._blocked-enter >> visible=true').first().hover();
+    await expect(dica).toBeVisible();
+    await expect(dica).toContainText('Este botão será liberado faltando 15 minutos');
+  });
 });
